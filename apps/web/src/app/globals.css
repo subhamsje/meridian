@@ -58,25 +58,25 @@ body {
 
 .meridian-liquid-glass-nav,
 .meridian-glass-nav {
-  background: rgba(23, 43, 39, 0.78); /* Semi-transparent Deep Forest */
+  background: rgba(15, 23, 42, 0.85); /* Modern Midnight */
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(214, 208, 195, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.28),
               inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-  color: #F4F1E9;
+  color: #F8FAFC;
 }
 
 /* Light / Canvas Frosted Variant */
 .meridian-liquid-glass-light,
 .meridian-glass-nav-light {
-  background: rgba(244, 241, 233, 0.85); /* Semi-transparent Ivory */
+  background: rgba(251, 249, 244, 0.88); /* Clean Ivory */
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(214, 208, 195, 0.65);
-  box-shadow: 0 4px 20px -2px rgba(23, 43, 39, 0.08),
+  border-bottom: 1px solid rgba(234, 230, 222, 0.85);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05),
               inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-  color: #172B27;
+  color: #111815;
 }
 
 /* Frosted Interactive Control Pills (Spark UI / Aceternity style) */

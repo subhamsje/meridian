@@ -954,12 +954,12 @@ export default function WorkspaceApp() {
               M
             </div>
             <div>
-              <div className="font-semibold text-[#172B27] uppercase tracking-wider text-xs">Meridian</div>
+              <div className="font-semibold text-[#0F172A] uppercase tracking-wider text-xs">Meridian</div>
               <div className="text-[11px] text-[#79756C] font-mono">Multi-Agent Simulation & Debate SaaS</div>
             </div>
           </div>
 
-          <h2 className="text-xl font-serif text-[#172B27] mb-1.5">
+          <h2 className="text-xl font-serif text-[#0F172A] mb-1.5">
             {isRegistering ? "Create Institutional Seat" : "Authenticate Workspace"}
           </h2>
           <p className="text-xs text-[#79756C] mb-4 leading-relaxed">
@@ -969,7 +969,7 @@ export default function WorkspaceApp() {
           </p>
 
           {/* Instant 1-Click NVIDIA Flagship Investigation Mount */}
-          <div className="mb-5 p-3.5 rounded-lg bg-[#172B27] text-[#F4F1E9] border border-[#233F3A] shadow-sm">
+          <div className="mb-5 p-3.5 rounded-lg bg-[#0F172A] text-[#F4F1E9] border border-[#1E293B] shadow-sm">
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -1030,7 +1030,7 @@ export default function WorkspaceApp() {
                 setPassword("InstitutionalPassword2026!");
                 setIsRegistering(false);
               }}
-              className="px-2.5 py-1 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-[11px] font-mono cursor-pointer transition-colors shadow-xs shrink-0"
+              className="px-2.5 py-1 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-[11px] font-mono cursor-pointer transition-colors shadow-xs shrink-0"
             >
               Quick Fill
             </button>
@@ -1094,7 +1094,7 @@ export default function WorkspaceApp() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors text-xs flex items-center justify-center space-x-1 mt-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium transition-colors text-xs flex items-center justify-center space-x-1 mt-2 cursor-pointer disabled:opacity-50"
             >
               <span>{loading ? "Authenticating..." : isRegistering ? "Register Organization Seat" : "Sign In to Terminal"}</span>
             </button>
@@ -1152,7 +1152,7 @@ export default function WorkspaceApp() {
                 {user?.organization?.name || "Corporate Strategy Org"}
               </span>
             </div>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4F1E9] text-[#264D3B] border border-[#D6D0C3] font-mono shrink-0">
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] font-mono shrink-0">
               ACTIVE
             </span>
           </div>
@@ -1163,8 +1163,8 @@ export default function WorkspaceApp() {
               onClick={() => setShowWatchlistSidebar(prev => !prev)}
               className={`w-full p-2 rounded-md border text-xs font-mono flex items-center justify-between transition-all cursor-pointer ${
                 showWatchlistSidebar
-                  ? "bg-[#172B27] text-white border-[#172B27] shadow-xs"
-                  : "bg-white text-[#172B27] border-[#D6D0C3] hover:border-[#A47B48]"
+                  ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                  : "bg-white text-[#0F172A] border-[#D6D0C3] hover:border-[#A47B48]"
               }`}
             >
               <span className="flex items-center space-x-1.5 font-semibold">
@@ -1186,7 +1186,7 @@ export default function WorkspaceApp() {
                 ].map((w, wIdx) => (
                   <div key={wIdx} className="p-2 rounded bg-white border border-[#D6D0C3] shadow-xs">
                     <div className="flex items-center justify-between mb-0.5">
-                      <span className="font-bold text-[#172B27]">{w.ticker}</span>
+                      <span className="font-bold text-[#0F172A]">{w.ticker}</span>
                       <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
                         {w.status}
                       </span>
@@ -1216,20 +1216,20 @@ export default function WorkspaceApp() {
                   onClick={() => selectInvestigation(inv.id)}
                   className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer ${
                     selectedInvId === inv.id
-                      ? "bg-[#F4F1E9] border-[#A47B48] text-[#172B27]"
+                      ? "bg-[#F4F1E9] border-[#A47B48] text-[#0F172A]"
                       : "bg-[#F4F1E9] border-[#D6D0C3] text-[#79756C] hover:text-[#303633] hover:bg-[#F4F1E9]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-medium text-xs text-[#303633] truncate">{inv.title}</span>
                     <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded shrink-0 ${
-                      inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#264D3B]" : "bg-[#EEF3F0] text-[#A47B48]"
+                      inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
                     }`}>
                       {inv.status}
                     </span>
                   </div>
                   <div className="text-[10px] text-[#79756C] font-mono truncate">
-                    {new Date(inv.created_at).toLocaleDateString()} • {inv.depth || "6 Agents"}
+                    {new Date(inv.created_at).toLocaleDateString()} â€¢ {inv.depth || "6 Agents"}
                   </div>
                 </button>
               ))
@@ -1298,7 +1298,7 @@ export default function WorkspaceApp() {
                     {user?.organization?.name || "Corporate Strategy Org"}
                   </span>
                 </div>
-                <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4F1E9] text-[#264D3B] border border-[#D6D0C3] font-mono">
+                <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] font-mono">
                   ACTIVE
                 </span>
               </div>
@@ -1318,20 +1318,20 @@ export default function WorkspaceApp() {
                     }}
                     className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer ${
                       selectedInvId === inv.id
-                        ? "bg-[#F4F1E9] border-[#A47B48] text-[#172B27]"
+                        ? "bg-[#F4F1E9] border-[#A47B48] text-[#0F172A]"
                         : "bg-[#F4F1E9] border-[#D6D0C3] text-[#79756C] hover:text-[#303633] hover:bg-[#F4F1E9]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-xs text-[#303633] truncate">{inv.title}</span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded shrink-0 ${
-                        inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#264D3B]" : "bg-[#EEF3F0] text-[#A47B48]"
+                        inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
                       }`}>
                         {inv.status}
                       </span>
                     </div>
                     <div className="text-[10px] text-[#79756C] font-mono truncate">
-                      {new Date(inv.created_at).toLocaleDateString()} • {inv.depth || "6 Agents"}
+                      {new Date(inv.created_at).toLocaleDateString()} â€¢ {inv.depth || "6 Agents"}
                     </div>
                   </button>
                 ))}
@@ -1372,12 +1372,12 @@ export default function WorkspaceApp() {
                 </button>
                 <div className="overflow-hidden">
                   <div className="flex items-center space-x-2">
-                    <h1 className="text-sm sm:text-base font-serif font-bold text-[#172B27] truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
+                    <h1 className="text-sm sm:text-base font-serif font-bold text-[#0F172A] truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
                       {invDetail.title}
                     </h1>
                     <span className={`text-[9px] sm:text-[10px] font-mono uppercase px-2 py-0.5 rounded-full shrink-0 ${
                       invDetail.status === "COMPLETED"
-                        ? "bg-[#264D3B]/10 text-[#264D3B] border border-[#264D3B]/25"
+                        ? "bg-[#4F46E5]/10 text-[#4F46E5] border border-[#4F46E5]/25"
                         : "bg-[#A47B48]/10 text-[#A47B48] border border-[#A47B48]/30 animate-pulse"
                     }`}>
                       {invDetail.status}
@@ -1385,12 +1385,12 @@ export default function WorkspaceApp() {
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-[#79756C] font-mono flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
                     <span className="glass-pill-light px-2 py-0.5 rounded text-[10px] font-mono">{invDetail.debate_mode || "Adversarial"}</span>
-                    <span>•</span>
-                    <span className="font-semibold text-[#172B27]">{societyAgents.length} Agents</span>
-                    <span className="hidden sm:inline">•</span>
+                    <span>â€¢</span>
+                    <span className="font-semibold text-[#0F172A]">{societyAgents.length} Agents</span>
+                    <span className="hidden sm:inline">â€¢</span>
                     <span className="hidden sm:inline">{interactions.length} Interactions</span>
-                    <span className="hidden md:inline">•</span>
-                    <span className="hidden md:inline font-mono text-[#264D3B] font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
+                    <span className="hidden md:inline">â€¢</span>
+                    <span className="hidden md:inline font-mono text-[#4F46E5] font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
                   </div>
                 </div>
               </div>
@@ -1420,7 +1420,7 @@ export default function WorkspaceApp() {
                     setShowSurveyModal(true);
                     setSurveyResult(null);
                   }}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#264D3B] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#4F46E5] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Broadcast Survey to All Specialists"
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" />
@@ -1479,7 +1479,7 @@ export default function WorkspaceApp() {
                 {/* Multi-Company Comparison Trigger */}
                 <button
                   onClick={() => setShowMultiCompanyModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#172B27] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#0F172A] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Open Comparative Intelligence Studio (Peer Benchmarking)"
                 >
                   <BarChart3 className="w-3.5 h-3.5 text-[#A47B48]" />
@@ -1490,7 +1490,7 @@ export default function WorkspaceApp() {
                 <button
                   onClick={handleDownloadExcelModel}
                   disabled={downloadingExcel}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#264D3B] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#4F46E5] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Download Institutional 6-Tab Financial Model (.xlsx)"
                 >
                   <Download className={`w-3.5 h-3.5 ${downloadingExcel ? "animate-bounce" : ""}`} />
@@ -1513,7 +1513,7 @@ export default function WorkspaceApp() {
                   <div key={sIdx} className="flex items-center space-x-1.5 shrink-0">
                     <span className={`px-2 py-0.5 rounded-full font-mono text-[10px] flex items-center space-x-1 ${
                       s.active
-                        ? "bg-[#172B27] text-white font-semibold shadow-xs"
+                        ? "bg-[#0F172A] text-white font-semibold shadow-xs"
                         : "bg-[#D6D0C3]/40 text-[#79756C]"
                     }`}>
                       {s.active && <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />}
@@ -1531,7 +1531,7 @@ export default function WorkspaceApp() {
               <div className="flex items-center space-x-2 shrink-0">
                 <button
                   onClick={() => setShowRunComparison(true)}
-                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-[10.5px] font-mono flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3] text-[10.5px] font-mono flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
                   title="Compare with Baseline Audit Run"
                 >
                   <GitCompare className="w-3 h-3 text-[#A47B48]" />
@@ -1559,7 +1559,7 @@ export default function WorkspaceApp() {
                       onClick={() => setActiveTab(t.key as any)}
                       className={`px-2.5 sm:px-3 py-1 rounded text-xs transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap ${
                         isActive
-                          ? "bg-[#172B27] text-white font-medium shadow-sm"
+                          ? "bg-[#0F172A] text-white font-medium shadow-sm"
                           : "text-[#79756C] hover:text-[#303633] hover:bg-white"
                       }`}
                     >
@@ -1575,7 +1575,7 @@ export default function WorkspaceApp() {
                 <button
                   onClick={() => setViewMode("tabs")}
                   className={`px-2 py-0.5 rounded flex items-center space-x-1 cursor-pointer transition-colors ${
-                    viewMode === "tabs" ? "bg-[#172B27] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
+                    viewMode === "tabs" ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
                   }`}
                   title="Tabbed Workstation Mode"
                 >
@@ -1607,9 +1607,9 @@ export default function WorkspaceApp() {
                     <div className="h-8 px-4 bg-[#F4F1E9] border-b border-[#D6D0C3] flex items-center justify-between text-[10px] font-mono text-[#79756C]">
                       <span className="flex items-center space-x-1.5 text-[#A47B48]">
                         <Network className="w-3 h-3" />
-                        <strong className="text-[#172B27] font-sans">LIVING KNOWLEDGE GRAPH</strong>
+                        <strong className="text-[#0F172A] font-sans">LIVING KNOWLEDGE GRAPH</strong>
                       </span>
-                      <span>{graphData.nodes.length} ENTITIES • {graphData.edges.length} RELATIONS</span>
+                      <span>{graphData.nodes.length} ENTITIES â€¢ {graphData.edges.length} RELATIONS</span>
                     </div>
                     <div className="flex-1 relative">
                       <LivingKnowledgeGraph
@@ -1636,7 +1636,7 @@ export default function WorkspaceApp() {
                               <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <div className="font-serif font-bold text-[#172B27] text-sm mb-1">{selectedNode.label}</div>
+                          <div className="font-serif font-bold text-[#0F172A] text-sm mb-1">{selectedNode.label}</div>
                           {selectedNode.description && (
                             <p className="text-[11px] text-[#79756C] font-serif leading-relaxed line-clamp-3">
                               {selectedNode.description}
@@ -1654,7 +1654,7 @@ export default function WorkspaceApp() {
                       <div className="flex-1 flex flex-col overflow-y-auto p-5 space-y-4">
                         <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-mono font-bold text-[#172B27]">
+                            <span className="text-xs font-mono font-bold text-[#0F172A]">
                               05 Environment Preparation Complete
                             </span>
                             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#f59e0b]/20 text-[#94671A] border border-[#94671A]/30">
@@ -1672,7 +1672,7 @@ export default function WorkspaceApp() {
                         {/* Simulation Rounds Setup */}
                         <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-3">
                           <div className="flex items-center justify-between">
-                            <label className="text-xs font-serif font-bold text-[#172B27]">
+                            <label className="text-xs font-serif font-bold text-[#0F172A]">
                               Simulation Round Horizon
                             </label>
                             <span className="text-xs font-mono font-bold text-[#A47B48]">
@@ -1706,7 +1706,7 @@ export default function WorkspaceApp() {
                           <button
                             onClick={handleStartSimulation}
                             disabled={isSimulating}
-                            className="w-full py-2.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer shadow transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
+                            className="w-full py-2.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium cursor-pointer shadow transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
                           >
                             <Play className="w-4 h-4 fill-current" />
                             <span>{isSimulating ? "Executing Rounds..." : "Launch Multi-Platform Simulation"}</span>
@@ -1721,7 +1721,7 @@ export default function WorkspaceApp() {
                           <div className="grid grid-cols-2 gap-2">
                             {societyAgents.map((ag) => (
                               <div key={ag.id} className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs">
-                                <div className="font-semibold text-[#172B27] truncate">{ag.name}</div>
+                                <div className="font-semibold text-[#0F172A] truncate">{ag.name}</div>
                                 <div className="text-[10px] text-[#79756C] truncate">{ag.role}</div>
                               </div>
                             ))}
@@ -1735,8 +1735,8 @@ export default function WorkspaceApp() {
                           <span className="font-mono text-[#79756C] uppercase tracking-wider">
                             Live Deliberation Stream
                           </span>
-                          <span className="text-[10px] font-mono text-[#264D3B] flex items-center space-x-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#264D3B] animate-ping" />
+                          <span className="text-[10px] font-mono text-[#4F46E5] flex items-center space-x-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-ping" />
                             <span>Streaming</span>
                           </span>
                         </div>
@@ -1754,14 +1754,14 @@ export default function WorkspaceApp() {
                                   isChallenge ? "bg-[#1c1815] border-[#94671A]/40" :
                                   isRebuttal ? "bg-[#141b24] border-[#A47B48]/40" :
                                   isConcession ? "bg-[#1a1724] border-[#526C60]/40" :
-                                  isTool ? "bg-[#121f1d] border-[#264D3B]/40" :
+                                  isTool ? "bg-[#121f1d] border-[#4F46E5]/40" :
                                   "bg-[#F4F1E9] border-[#D6D0C3]"
                                 }`}
                               >
                                 <div className="flex items-center justify-between text-[10px] font-mono">
                                   <div className="flex items-center space-x-2">
-                                    <span className="font-bold text-[#172B27]">{msg.sender_agent_id}</span>
-                                    <span className="text-[#79756C]">→</span>
+                                    <span className="font-bold text-[#0F172A]">{msg.sender_agent_id}</span>
+                                    <span className="text-[#79756C]">â†’</span>
                                     <span className="text-[#79756C]">{msg.recipient_agent_id}</span>
                                   </div>
                                   <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#F4F1E9] text-[#94a3b8]">
@@ -1782,19 +1782,19 @@ export default function WorkspaceApp() {
                     <div className="h-44 border-t border-[#D6D0C3] bg-[#F4F1E9] flex flex-col font-mono text-[11px] overflow-hidden">
                       <div className="h-7 px-3 bg-[#F4F1E9] border-b border-[#D6D0C3] flex items-center justify-between text-[#79756C] text-[10px]">
                         <span className="flex items-center space-x-1.5">
-                          <Terminal className="w-3 h-3 text-[#264D3B]" />
+                          <Terminal className="w-3 h-3 text-[#4F46E5]" />
                           <strong className="text-[#79756C]">SYSTEM CONTROL PANEL</strong>
                         </span>
                         <span>SESSION: {invDetail.id.substring(0, 8)}</span>
                       </div>
-                      <div className="flex-1 p-3 overflow-y-auto space-y-1 text-[#264D3B]/90">
+                      <div className="flex-1 p-3 overflow-y-auto space-y-1 text-[#4F46E5]/90">
                         <div>12:00:00.120 | Agents Assembled: {societyAgents.length} specialists active</div>
                         <div>12:00:00.124 | Knowledge Graph: {graphData.nodes.length} entities, {graphData.edges.length} relations</div>
                         <div>12:00:00.128 | Modeled Duration: 72 hours institutional deliberation</div>
-                        <div>12:00:00.132 | Status: {invDetail.status} • Total Interactions: {interactions.length}</div>
+                        <div>12:00:00.132 | Status: {invDetail.status} â€¢ Total Interactions: {interactions.length}</div>
                         {interactions.length > 0 && (
                           <div className="text-[#A47B48]">
-                            12:00:05.880 | Last Epoch: #{interactions[interactions.length - 1]?.round_number || 1} • {interactions[interactions.length - 1]?.interaction_type}
+                            12:00:05.880 | Last Epoch: #{interactions[interactions.length - 1]?.round_number || 1} â€¢ {interactions[interactions.length - 1]?.interaction_type}
                           </div>
                         )}
                         <div className="text-[#79756C]">
@@ -1818,12 +1818,12 @@ export default function WorkspaceApp() {
                       <div>
                         <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] uppercase mb-1">
                           <span>Sector: {invDetail?.company?.sector || "Semiconductors & AI Systems"}</span>
-                          <span>•</span>
+                          <span>â€¢</span>
                           <span className="text-[#A47B48] font-semibold">{invDetail?.company?.ticker || "EQUITY"}</span>
-                          <span>•</span>
-                          <span className="text-[#264D3B] font-semibold">{invDetail?.status || "ACTIVE"}</span>
+                          <span>â€¢</span>
+                          <span className="text-[#4F46E5] font-semibold">{invDetail?.status || "ACTIVE"}</span>
                         </div>
-                        <h2 className="text-xl font-serif font-bold text-[#172B27]">
+                        <h2 className="text-xl font-serif font-bold text-[#0F172A]">
                           {invDetail?.title || "Autonomous Company Investigation"}
                         </h2>
                         <p className="text-xs text-[#79756C] font-serif mt-1 max-w-3xl leading-relaxed">
@@ -1833,11 +1833,11 @@ export default function WorkspaceApp() {
 
                       <div className="text-right shrink-0">
                         <div className="text-[10px] font-mono uppercase text-[#79756C]">Execution Depth</div>
-                        <div className="text-sm font-bold font-mono text-[#172B27] mt-0.5 capitalize">
+                        <div className="text-sm font-bold font-mono text-[#0F172A] mt-0.5 capitalize">
                           {invDetail?.depth || "Institutional"}
                         </div>
                         <div className="text-[10px] font-mono text-[#A47B48] mt-1">
-                          Budget: ${invDetail?.budget_limit_usd || 150} • Time: {invDetail?.time_limit_minutes || 60}m
+                          Budget: ${invDetail?.budget_limit_usd || 150} â€¢ Time: {invDetail?.time_limit_minutes || 60}m
                         </div>
                       </div>
                     </div>
@@ -1846,11 +1846,11 @@ export default function WorkspaceApp() {
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px] font-mono">
                         <span className="text-[#79756C]">Investigation Pipeline Progression</span>
-                        <span className="text-[#264D3B] font-bold">{invDetail?.progress_percentage || 100}%</span>
+                        <span className="text-[#4F46E5] font-bold">{invDetail?.progress_percentage || 100}%</span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-[#F4F1E9] border border-[#D6D0C3] overflow-hidden">
                         <div
-                          className="h-full bg-[#172B27] transition-all duration-500 rounded-full"
+                          className="h-full bg-[#0F172A] transition-all duration-500 rounded-full"
                           style={{ width: `${invDetail?.progress_percentage || 100}%` }}
                         />
                       </div>
@@ -1874,9 +1874,9 @@ export default function WorkspaceApp() {
                         {activeExecution && (
                           <>
                             <span>Run: <strong className="text-white">{activeExecution.execution_number ? `#${activeExecution.execution_number}` : activeExecution.id?.slice(0, 8)}</strong></span>
-                            <span>•</span>
+                            <span>â€¢</span>
                             <span>Tokens: <strong className="text-white">{activeExecution.total_tokens || 0}</strong></span>
-                            <span>•</span>
+                            <span>â€¢</span>
                             <span>Cost: <strong className="text-white">${(activeExecution.estimated_cost_usd || 0).toFixed(4)}</strong></span>
                           </>
                         )}
@@ -1891,7 +1891,7 @@ export default function WorkspaceApp() {
                           >
                             {executionsList.map((ex: any, idx: number) => (
                               <option key={ex.id || `exec-${idx}`} value={ex.id || ""}>
-                                Run #{ex.execution_number || (executionsList.length - idx)} • {ex.status} ({ex.progress_percentage || 0}%)
+                                Run #{ex.execution_number || (executionsList.length - idx)} â€¢ {ex.status} ({ex.progress_percentage || 0}%)
                               </option>
                             ))}
                           </select>
@@ -1971,9 +1971,9 @@ export default function WorkspaceApp() {
                     <div className="p-4 rounded-xl bg-white border border-[#D6D0C3] space-y-1 shadow-xs">
                       <div className="flex items-center justify-between text-[#79756C]">
                         <span className="text-[10px] font-mono uppercase">Verified Claims</span>
-                        <CheckCircle2 className="w-4 h-4 text-[#264D3B]" />
+                        <CheckCircle2 className="w-4 h-4 text-[#4F46E5]" />
                       </div>
-                      <div className="text-2xl font-bold font-mono text-[#172B27]">{claims.length}</div>
+                      <div className="text-2xl font-bold font-mono text-[#0F172A]">{claims.length}</div>
                       <div className="text-[10px] text-[#79756C] font-mono">Audited & Adjudicated</div>
                     </div>
 
@@ -1982,7 +1982,7 @@ export default function WorkspaceApp() {
                         <span className="text-[10px] font-mono uppercase">Specialists</span>
                         <Users className="w-4 h-4 text-[#A47B48]" />
                       </div>
-                      <div className="text-2xl font-bold font-mono text-[#172B27]">{societyAgents.length}</div>
+                      <div className="text-2xl font-bold font-mono text-[#0F172A]">{societyAgents.length}</div>
                       <div className="text-[10px] text-[#79756C] font-mono">Domain Specialists Active</div>
                     </div>
 
@@ -1991,7 +1991,7 @@ export default function WorkspaceApp() {
                         <span className="text-[10px] font-mono uppercase">Documents</span>
                         <FileText className="w-4 h-4 text-[#3b82f6]" />
                       </div>
-                      <div className="text-2xl font-bold font-mono text-[#172B27]">{investigationDocs.length}</div>
+                      <div className="text-2xl font-bold font-mono text-[#0F172A]">{investigationDocs.length}</div>
                       <div className="text-[10px] text-[#79756C] font-mono">Multi-Format Ingested</div>
                     </div>
 
@@ -2000,19 +2000,19 @@ export default function WorkspaceApp() {
                         <span className="text-[10px] font-mono uppercase">Deliberations</span>
                         <MessageSquare className="w-4 h-4 text-[#8b5cf6]" />
                       </div>
-                      <div className="text-2xl font-bold font-mono text-[#172B27]">{interactions.length}</div>
+                      <div className="text-2xl font-bold font-mono text-[#0F172A]">{interactions.length}</div>
                       <div className="text-[10px] text-[#79756C] font-mono">Adversarial Arguments</div>
                     </div>
                   </div>
 
                   {/* Quick Action Navigation Bar */}
                   <div className="p-4 rounded-xl bg-[#F4F1E9] border border-[#D6D0C3] flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs font-mono text-[#172B27] font-semibold">Investigation Quick Actions:</span>
+                    <span className="text-xs font-mono text-[#0F172A] font-semibold">Investigation Quick Actions:</span>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button
                         onClick={() => handleRunInvestigation(false)}
                         disabled={isExecuting}
-                        className="px-3.5 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-mono font-medium flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
+                        className="px-3.5 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-mono font-medium flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
                       >
                         {isExecuting ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2023,7 +2023,7 @@ export default function WorkspaceApp() {
                       </button>
                       <button
                         onClick={() => setShowRunComparison(true)}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] font-mono text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3] font-mono text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
                         title="Compare Claims & Valuation with Previous Run"
                       >
                         <GitCompare className="w-3.5 h-3.5 text-[#A47B48]" />
@@ -2040,16 +2040,16 @@ export default function WorkspaceApp() {
                       )}
                       <button
                         onClick={() => { setActiveTab("research"); setResearchSubTab("documents"); }}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[#172B27] font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[#0F172A] font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         <UploadCloud className="w-3.5 h-3.5 text-[#A47B48]" />
                         <span>Upload Documents</span>
                       </button>
                       <button
                         onClick={() => { setActiveTab("research"); setResearchSubTab("graph"); }}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[#172B27] font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[#0F172A] font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
-                        <Network className="w-3.5 h-3.5 text-[#264D3B]" />
+                        <Network className="w-3.5 h-3.5 text-[#4F46E5]" />
                         <span>Inspect Knowledge Graph</span>
                       </button>
                       <a
@@ -2067,7 +2067,7 @@ export default function WorkspaceApp() {
                   {/* Key Verified Findings & Claims */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-bold">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-bold">
                         Key Verified Claims & Adjudications ({claims.length})
                       </h3>
                       <button
@@ -2089,7 +2089,7 @@ export default function WorkspaceApp() {
                             <div className="flex items-center space-x-2">
                               <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
                                 c.verdict === "supported"
-                                  ? "bg-[#EAF2ED] text-[#264D3B] border border-[#264D3B]/30"
+                                  ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/30"
                                   : "bg-[#FDF6E2] text-[#94671A] border border-[#94671A]/30"
                               }`}>
                                 {c.verdict?.toUpperCase() || "AUDITED"}
@@ -2099,7 +2099,7 @@ export default function WorkspaceApp() {
                               </span>
                             </div>
                           </div>
-                          <p className="text-xs font-serif text-[#172B27] leading-relaxed">
+                          <p className="text-xs font-serif text-[#0F172A] leading-relaxed">
                             {c.statement}
                           </p>
                         </div>
@@ -2123,9 +2123,9 @@ export default function WorkspaceApp() {
                         <div key={s.step} className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-1">
                           <div className="flex items-center justify-between text-[10px]">
                             <span className="text-[#79756C]">Stage {s.step}</span>
-                            <CheckCircle2 className={`w-3.5 h-3.5 ${s.done ? "text-[#264D3B]" : "text-[#D6D0C3]"}`} />
+                            <CheckCircle2 className={`w-3.5 h-3.5 ${s.done ? "text-[#4F46E5]" : "text-[#D6D0C3]"}`} />
                           </div>
-                          <div className="font-semibold text-[#172B27] text-[11px] truncate">{s.name}</div>
+                          <div className="font-semibold text-[#0F172A] text-[11px] truncate">{s.name}</div>
                         </div>
                       ))}
                     </div>
@@ -2150,7 +2150,7 @@ export default function WorkspaceApp() {
                           key={sub.key}
                           onClick={() => setResearchSubTab(sub.key as any)}
                           className={`px-3 py-1 rounded cursor-pointer transition-colors ${
-                            researchSubTab === sub.key ? "bg-[#172B27] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
+                            researchSubTab === sub.key ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
                           }`}
                         >
                           {sub.label}
@@ -2175,7 +2175,7 @@ export default function WorkspaceApp() {
                       <div className="p-6 rounded-xl bg-white border border-[#D6D0C3] space-y-4 shadow-xs">
                         <div className="flex items-center justify-between">
                           <div>
-                            <h3 className="text-sm font-mono uppercase text-[#172B27] font-bold">
+                            <h3 className="text-sm font-mono uppercase text-[#0F172A] font-bold">
                               Document Ingestion & Multi-Format Extraction
                             </h3>
                             <p className="text-xs text-[#79756C] font-mono mt-0.5">
@@ -2192,7 +2192,7 @@ export default function WorkspaceApp() {
 
                         <label className="border-2 border-dashed border-[#D6D0C3] hover:border-[#A47B48] rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-[#F4F1E9]/60 hover:bg-[#F4F1E9] transition-all">
                           <UploadCloud className="w-8 h-8 text-[#A47B48] mb-2" />
-                          <span className="text-sm font-semibold text-[#172B27]">Click to upload or drag & drop files</span>
+                          <span className="text-sm font-semibold text-[#0F172A]">Click to upload or drag & drop files</span>
                           <span className="text-xs text-[#79756C] font-mono mt-1">
                             PDF, Word (.docx), Excel (.xlsx, .csv), PowerPoint (.pptx), Text, JSON
                           </span>
@@ -2211,7 +2211,7 @@ export default function WorkspaceApp() {
                       {/* Ingested Documents List */}
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-bold">
+                          <h4 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-bold">
                             Ingested Document Repository ({investigationDocs.length})
                           </h4>
                           <span className="text-[10px] font-mono text-[#79756C]">SHA-256 Verified Checksums</span>
@@ -2230,19 +2230,19 @@ export default function WorkspaceApp() {
                               >
                                 <div className="space-y-1 min-w-0">
                                   <div className="flex items-center space-x-2">
-                                    <span className="font-semibold text-xs text-[#172B27] truncate">{doc.filename}</span>
-                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.2 rounded bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3]">
+                                    <span className="font-semibold text-xs text-[#0F172A] truncate">{doc.filename}</span>
+                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.2 rounded bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3]">
                                       {doc.file_type}
                                     </span>
-                                    <span className="font-mono text-[9px] text-[#264D3B] font-bold uppercase">
+                                    <span className="font-mono text-[9px] text-[#4F46E5] font-bold uppercase">
                                       {doc.extraction_status}
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-[#79756C] font-mono flex items-center space-x-3">
                                     <span>{(doc.file_size_bytes / 1024).toFixed(1)} KB</span>
-                                    <span>•</span>
+                                    <span>â€¢</span>
                                     <span>{doc.page_or_sheet_count} {doc.file_type === "xlsx" ? "sheets" : "pages"}</span>
-                                    <span>•</span>
+                                    <span>â€¢</span>
                                     <span>SHA: {doc.checksum_sha256?.slice(0, 10)}...</span>
                                   </div>
                                 </div>
@@ -2250,7 +2250,7 @@ export default function WorkspaceApp() {
                                 <div className="flex items-center space-x-2 shrink-0">
                                   <button
                                     onClick={() => setSelectedDocPreview(doc)}
-                                    className="px-2.5 py-1 rounded bg-[#F4F1E9] hover:bg-[#D6D0C3] text-[#172B27] text-xs font-mono flex items-center space-x-1 cursor-pointer transition-colors"
+                                    className="px-2.5 py-1 rounded bg-[#F4F1E9] hover:bg-[#D6D0C3] text-[#0F172A] text-xs font-mono flex items-center space-x-1 cursor-pointer transition-colors"
                                   >
                                     <Eye className="w-3.5 h-3.5 text-[#A47B48]" />
                                     <span>View Snippet</span>
@@ -2291,7 +2291,7 @@ export default function WorkspaceApp() {
                     <div className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-4">
                       <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-3">
                         <div>
-                          <h3 className="text-sm font-mono uppercase text-[#172B27] font-bold">
+                          <h3 className="text-sm font-mono uppercase text-[#0F172A] font-bold">
                             Extracted Primary Evidence Passages ({evidenceItems.length})
                           </h3>
                           <p className="text-xs text-[#79756C] font-mono">
@@ -2312,11 +2312,11 @@ export default function WorkspaceApp() {
                                 <span className="text-[#A47B48] font-bold">
                                   {ev.location_reference || `Passage #${idx + 1}`}
                                 </span>
-                                <span className="px-2 py-0.5 rounded bg-[#EAF2ED] text-[#264D3B] font-semibold">
+                                <span className="px-2 py-0.5 rounded bg-[#EAF2ED] text-[#4F46E5] font-semibold">
                                   VERIFIED CITATION
                                 </span>
                               </div>
-                              <p className="text-xs font-serif text-[#172B27] leading-relaxed p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]/60">
+                              <p className="text-xs font-serif text-[#0F172A] leading-relaxed p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]/60">
                                 "{ev.extracted_passage}"
                               </p>
                               <div className="flex items-center justify-between pt-1">
@@ -2331,7 +2331,7 @@ export default function WorkspaceApp() {
                                     title: ev.source_title || "Verified Filing Passage",
                                     publisher: ev.publisher
                                   })}
-                                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[10px] font-mono text-[#264D3B] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+                                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F4F1E9] border border-[#D6D0C3] text-[10px] font-mono text-[#4F46E5] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
                                   title="Inspect full-page visual provenance snapshot"
                                 >
                                   <Eye className="w-3 h-3 text-[#A47B48]" />
@@ -2400,7 +2400,7 @@ export default function WorkspaceApp() {
                           key={sub.key}
                           onClick={() => setIntelligenceSubTab(sub.key as any)}
                           className={`px-3 py-1 rounded cursor-pointer transition-colors ${
-                            intelligenceSubTab === sub.key ? "bg-[#172B27] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
+                            intelligenceSubTab === sub.key ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
                           }`}
                         >
                           {sub.label}
@@ -2414,13 +2414,13 @@ export default function WorkspaceApp() {
                       <div className="p-4 rounded-xl bg-white border border-[#D6D0C3] flex items-center justify-between">
                         <div>
                           <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
-                            Autonomous Research Director · Falsifiable Hypotheses
+                            Autonomous Research Director Â· Falsifiable Hypotheses
                           </div>
-                          <h3 className="font-serif font-bold text-[#172B27] text-lg mt-0.5">
+                          <h3 className="font-serif font-bold text-[#0F172A] text-lg mt-0.5">
                             Competing Explanations & Evidence Coverage
                           </h3>
                         </div>
-                        <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-[#264D3B]">
+                        <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-[#4F46E5]">
                           {hypothesesData.length} Tracked Hypotheses
                         </span>
                       </div>
@@ -2429,7 +2429,7 @@ export default function WorkspaceApp() {
                         {hypothesesData.map((h, i) => (
                           <div key={i} className="p-4 rounded-xl bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
                             <div className="flex items-center justify-between text-[11px] font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#172B27] text-white">
+                              <span className="px-2 py-0.5 rounded bg-[#0F172A] text-white">
                                 {h.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
@@ -2437,22 +2437,22 @@ export default function WorkspaceApp() {
                                 h.status === "contradicted" ? "bg-red-100 text-red-800" :
                                 "bg-amber-100 text-amber-800"
                               }`}>
-                                {h.status?.toUpperCase()} · {(h.confidence_score * 100).toFixed(0)}% Conf
+                                {h.status?.toUpperCase()} Â· {(h.confidence_score * 100).toFixed(0)}% Conf
                               </span>
                             </div>
-                            <div className="font-serif text-[#172B27] font-semibold text-sm leading-relaxed">
+                            <div className="font-serif text-[#0F172A] font-semibold text-sm leading-relaxed">
                               "{h.statement}"
                             </div>
                             <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]/60 text-xs text-[#5C5850]">
-                              <span className="font-mono font-bold text-[#172B27]">Adjudication Rationale: </span>
+                              <span className="font-mono font-bold text-[#0F172A]">Adjudication Rationale: </span>
                               {h.adjudication_rationale}
                             </div>
                             {h.research_questions && h.research_questions.length > 0 && (
                               <div className="space-y-1 pt-2 border-t border-[#D6D0C3]/60 text-[11px] text-[#79756C] font-mono">
-                                <div className="font-semibold text-[#172B27]">Specific Research Inquiries:</div>
+                                <div className="font-semibold text-[#0F172A]">Specific Research Inquiries:</div>
                                 {h.research_questions.map((q: string, qIdx: number) => (
                                   <div key={qIdx} className="flex items-start space-x-1.5">
-                                    <span className="text-[#A47B48]">↳</span>
+                                    <span className="text-[#A47B48]">â†³</span>
                                     <span>{q}</span>
                                   </div>
                                 ))}
@@ -2471,12 +2471,12 @@ export default function WorkspaceApp() {
                           <span className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
                             Strategic Investment Thesis & Invalidation Protocol
                           </span>
-                          <h2 className="text-xl font-serif font-bold text-[#172B27] mt-0.5">
+                          <h2 className="text-xl font-serif font-bold text-[#0F172A] mt-0.5">
                             {thesisData.title || "Core Institutional Investment Thesis"}
                           </h2>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <span className="px-2.5 py-1 rounded bg-[#172B27] text-white text-xs font-mono font-bold">
+                          <span className="px-2.5 py-1 rounded bg-[#0F172A] text-white text-xs font-mono font-bold">
                             {thesisData.conviction_status?.toUpperCase() || "HIGH CONVICTION"}
                           </span>
                           <span className="px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-300 text-xs font-mono font-bold">
@@ -2485,18 +2485,18 @@ export default function WorkspaceApp() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] font-serif text-sm leading-relaxed text-[#172B27]">
+                      <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] font-serif text-sm leading-relaxed text-[#0F172A]">
                         {thesisData.core_thesis}
                       </div>
 
                       <div>
-                        <h4 className="font-mono text-xs uppercase text-[#172B27] font-bold mb-2">
+                        <h4 className="font-mono text-xs uppercase text-[#0F172A] font-bold mb-2">
                           Foundational Assumptions Required for Thesis Durability
                         </h4>
                         <div className="space-y-2 text-xs text-[#5C5850]">
                           {thesisData.key_assumptions?.map((ass: string, idx: number) => (
                             <div key={idx} className="p-3 rounded bg-white border border-[#D6D0C3] flex items-start space-x-2">
-                              <span className="w-5 h-5 rounded-full bg-[#172B27] text-white flex items-center justify-center font-mono text-[10px] shrink-0">
+                              <span className="w-5 h-5 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-mono text-[10px] shrink-0">
                                 0{idx + 1}
                               </span>
                               <span>{ass}</span>
@@ -2538,12 +2538,12 @@ export default function WorkspaceApp() {
                           <span className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
                             Management Guidance & Empirical Delivery Audit
                           </span>
-                          <h2 className="text-xl font-serif font-bold text-[#172B27] mt-0.5">
+                          <h2 className="text-xl font-serif font-bold text-[#0F172A] mt-0.5">
                             Executive Credibility Tracker
                           </h2>
                         </div>
                         <div className="text-right">
-                          <div className="text-2xl font-serif font-bold text-[#172B27]">
+                          <div className="text-2xl font-serif font-bold text-[#0F172A]">
                             {(credibilityData.guidance_accuracy_rate * 100).toFixed(1)}%
                           </div>
                           <span className="text-[10px] font-mono text-emerald-700 font-bold">
@@ -2556,7 +2556,7 @@ export default function WorkspaceApp() {
                         {credibilityData.statements?.map((s: any, idx: number) => (
                           <div key={idx} className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-2">
                             <div className="flex items-center justify-between text-[10px] font-mono">
-                              <span className="font-bold text-[#172B27]">{s.speaker}</span>
+                              <span className="font-bold text-[#0F172A]">{s.speaker}</span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
                                 s.outcome_status === "achieved" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
                               }`}>
@@ -2586,7 +2586,7 @@ export default function WorkspaceApp() {
                         <span className="text-[10px] font-mono uppercase text-[#8B2834] font-bold">
                           Deterministic Decoupling & Footnote Audit
                         </span>
-                        <h3 className="font-serif font-bold text-[#172B27] text-lg mt-0.5">
+                        <h3 className="font-serif font-bold text-[#0F172A] text-lg mt-0.5">
                           Financial Anomalies & Concentration Chokepoints
                         </h3>
                       </div>
@@ -2595,17 +2595,17 @@ export default function WorkspaceApp() {
                         {anomaliesData.map((an, i) => (
                           <div key={i} className="p-4 rounded-xl bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
                             <div className="flex items-center justify-between text-[10px] font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#172B27] text-white">
+                              <span className="px-2 py-0.5 rounded bg-[#0F172A] text-white">
                                 {an.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
                               <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">
-                                {an.severity?.toUpperCase()} · {(an.confidence_score * 100).toFixed(0)}% Conf
+                                {an.severity?.toUpperCase()} Â· {(an.confidence_score * 100).toFixed(0)}% Conf
                               </span>
                             </div>
                             <p className="text-xs text-[#303633] font-serif leading-relaxed">
                               {an.discrepancy_narrative}
                             </p>
-                            <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]/60 text-xs font-mono text-[#172B27]">
+                            <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]/60 text-xs font-mono text-[#0F172A]">
                               <strong>Mathematical Proof: </strong>{an.mathematical_proof}
                             </div>
                             <div className="flex items-center justify-between text-[10px] font-mono text-[#79756C] pt-2 border-t border-[#D6D0C3]/60">
@@ -2630,7 +2630,7 @@ export default function WorkspaceApp() {
                       <button
                         onClick={() => setDebateMobileView("thread")}
                         className={`px-3 py-1 rounded transition-colors ${
-                          debateMobileView === "thread" ? "bg-[#F4F1E9] text-[#172B27] font-medium" : "text-[#79756C]"
+                          debateMobileView === "thread" ? "bg-[#F4F1E9] text-[#0F172A] font-medium" : "text-[#79756C]"
                         }`}
                       >
                         Live Debate ({interactions.length})
@@ -2638,7 +2638,7 @@ export default function WorkspaceApp() {
                       <button
                         onClick={() => setDebateMobileView("specialists")}
                         className={`px-3 py-1 rounded transition-colors ${
-                          debateMobileView === "specialists" ? "bg-[#F4F1E9] text-[#172B27] font-medium" : "text-[#79756C]"
+                          debateMobileView === "specialists" ? "bg-[#F4F1E9] text-[#0F172A] font-medium" : "text-[#79756C]"
                         }`}
                       >
                         Specialists ({societyAgents.length})
@@ -2667,7 +2667,7 @@ export default function WorkspaceApp() {
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="font-semibold text-xs text-[#303633] truncate">{ag.name}</span>
-                              <span className="text-[9px] font-mono text-[#264D3B]">{Math.round(ag.confidence * 100)}%</span>
+                              <span className="text-[9px] font-mono text-[#4F46E5]">{Math.round(ag.confidence * 100)}%</span>
                             </div>
                             <div className="text-[10px] text-[#79756C] truncate">{ag.role}</div>
                             <div className="mt-1 text-[9px] font-mono text-[#A47B48] hover:underline flex items-center space-x-1">
@@ -2696,8 +2696,8 @@ export default function WorkspaceApp() {
                               if (selectedInvId) selectInvestigation(selectedInvId);
                             }}
                           />
-                          <span className="text-[10px] font-mono text-[#264D3B] flex items-center space-x-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#264D3B] animate-ping" />
+                          <span className="text-[10px] font-mono text-[#4F46E5] flex items-center space-x-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-ping" />
                             <span>Streaming Active</span>
                           </span>
                         </div>
@@ -2723,16 +2723,16 @@ export default function WorkspaceApp() {
                                   isChallenge ? "bg-[#1c1815] border-[#94671A]/40" :
                                   isRebuttal ? "bg-[#141b24] border-[#A47B48]/40" :
                                   isConcession ? "bg-[#1a1724] border-[#526C60]/40" :
-                                  isTool ? "bg-[#121f1d] border-[#264D3B]/40" :
+                                  isTool ? "bg-[#121f1d] border-[#4F46E5]/40" :
                                   "bg-white border-[#D6D0C3]"
                                 }`}
                               >
                                 <div className="flex items-center justify-between text-[10px] font-mono">
                                   <div className="flex items-center space-x-2">
-                                    <span className="font-bold text-[#172B27]">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
+                                    <span className="font-bold text-[#0F172A]">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
                                     {msg.recipient_agent_id !== "ALL" && (
                                       <>
-                                        <span className="text-[#79756C]">→</span>
+                                        <span className="text-[#79756C]">â†’</span>
                                         <span className="text-[#79756C]">{String(msg.recipient_agent_id || "all").replace(/_/g, " ")}</span>
                                       </>
                                     )}
@@ -2741,7 +2741,7 @@ export default function WorkspaceApp() {
                                     isChallenge ? "bg-[#f59e0b]/20 text-[#94671A]" :
                                     isRebuttal ? "bg-[#3b82f6]/20 text-[#A47B48]" :
                                     isConcession ? "bg-[#8b5cf6]/20 text-[#526C60]" :
-                                    isTool ? "bg-[#264D3B]/20 text-[#264D3B]" :
+                                    isTool ? "bg-[#4F46E5]/20 text-[#4F46E5]" :
                                     "bg-[#F4F1E9] text-[#79756C]"
                                   }`}>
                                     {msg.interaction_type}
@@ -2786,7 +2786,7 @@ export default function WorkspaceApp() {
                           key={sub.key}
                           onClick={() => setFinancialsSubTab(sub.key as any)}
                           className={`px-3 py-1 rounded cursor-pointer transition-colors ${
-                            financialsSubTab === sub.key ? "bg-[#172B27] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
+                            financialsSubTab === sub.key ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C] hover:text-[#303633]"
                           }`}
                         >
                           {sub.label}
@@ -2818,14 +2818,14 @@ export default function WorkspaceApp() {
                       />
                       <div className="border-b border-[#D6D0C3] pb-3 flex items-center justify-between">
                         <div>
-                          <h2 className="text-base font-serif font-bold text-[#172B27]">
+                          <h2 className="text-base font-serif font-bold text-[#0F172A]">
                             Institutional Financial Architecture & Filing Disclosures
                           </h2>
                           <p className="text-xs text-[#79756C] font-mono">
                             Audited SEC primary statements, cash conversion velocity, and capital structure
                           </p>
                         </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#264D3B] font-semibold border border-[#D6D0C3]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] font-semibold border border-[#D6D0C3]">
                           GAAP / IFRS RECONCILED
                         </span>
                       </div>
@@ -2834,7 +2834,7 @@ export default function WorkspaceApp() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
                         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
                           <div className="text-[10px] text-[#79756C] uppercase font-semibold">Annualized Revenue</div>
-                          <div className="text-lg font-bold text-[#172B27] mt-1">
+                          <div className="text-lg font-bold text-[#0F172A] mt-1">
                             {(() => {
                               const rev = dossierData?.financial_summary?.revenue_ltm_m;
                               if (rev !== undefined && rev !== null) {
@@ -2843,13 +2843,13 @@ export default function WorkspaceApp() {
                               return stockData?.revenue_ltm_m ? `$${(stockData.revenue_ltm_m / 1000).toFixed(1)}B` : "Disclosed in Dossier";
                             })()}
                           </div>
-                          <div className="text-[10px] text-[#264D3B] mt-0.5">
+                          <div className="text-[10px] text-[#4F46E5] mt-0.5">
                             {invDetail?.company?.company_type === "private" ? "Verified Private Estimate" : "Audited SEC Statement"}
                           </div>
                         </div>
                         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
                           <div className="text-[10px] text-[#79756C] uppercase font-semibold">Gross Margin Profile</div>
-                          <div className="text-lg font-bold text-[#172B27] mt-1">
+                          <div className="text-lg font-bold text-[#0F172A] mt-1">
                             {(() => {
                               const gm = dossierData?.financial_summary?.gross_margin_pct;
                               return gm ? `${gm.toFixed(1)}%` : "N/A";
@@ -2859,7 +2859,7 @@ export default function WorkspaceApp() {
                         </div>
                         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
                           <div className="text-[10px] text-[#79756C] uppercase font-semibold">Free Cash Flow (FCF)</div>
-                          <div className="text-lg font-bold text-[#172B27] mt-1">
+                          <div className="text-lg font-bold text-[#0F172A] mt-1">
                             {(() => {
                               const fcf = dossierData?.financial_summary?.free_cash_flow_m;
                               if (fcf !== undefined && fcf !== null) {
@@ -2868,11 +2868,11 @@ export default function WorkspaceApp() {
                               return "N/A";
                             })()}
                           </div>
-                          <div className="text-[10px] text-[#264D3B] mt-0.5">Cash Conversion Flow</div>
+                          <div className="text-[10px] text-[#4F46E5] mt-0.5">Cash Conversion Flow</div>
                         </div>
                         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
                           <div className="text-[10px] text-[#79756C] uppercase font-semibold">Balance Sheet Liquidity</div>
-                          <div className="text-lg font-bold text-[#264D3B] mt-1">
+                          <div className="text-lg font-bold text-[#4F46E5] mt-1">
                             {(() => {
                               const cash = dossierData?.financial_summary?.cash_reserves_m;
                               if (cash !== undefined && cash !== null) {
@@ -2888,7 +2888,7 @@ export default function WorkspaceApp() {
                       {/* Revenue Segment Breakdown Table */}
                       <div className="p-5 rounded-xl bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-bold">
+                          <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-bold">
                             Segment Revenue & Concentration Profile
                           </h3>
                           <span className="text-[10px] font-mono text-[#79756C]">Primary Institutional Disclosures</span>
@@ -2926,10 +2926,10 @@ export default function WorkspaceApp() {
                                 }
                               ]).map((row, i) => (
                                 <tr key={i} className="hover:bg-[#F4F1E9]/50">
-                                  <td className="py-2.5 font-sans font-semibold text-[#172B27]">{row.seg}</td>
-                                  <td className="py-2.5 font-mono text-[#172B27]">{row.rev}</td>
+                                  <td className="py-2.5 font-sans font-semibold text-[#0F172A]">{row.seg}</td>
+                                  <td className="py-2.5 font-mono text-[#0F172A]">{row.rev}</td>
                                   <td className="py-2.5 font-mono text-[#526C60] font-bold">{row.margin}</td>
-                                  <td className="py-2.5 font-mono text-[#264D3B] font-bold">{row.growth}</td>
+                                  <td className="py-2.5 font-mono text-[#4F46E5] font-bold">{row.growth}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -2940,49 +2940,49 @@ export default function WorkspaceApp() {
                       {/* Capital Structure & Solvency Indicators */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="p-4 rounded-xl bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
-                          <h3 className="text-xs font-mono uppercase text-[#172B27] font-bold">
+                          <h3 className="text-xs font-mono uppercase text-[#0F172A] font-bold">
                             Balance Sheet Solvency & Leverage
                           </h3>
                           <div className="space-y-2 text-xs font-mono">
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">Total Long-Term Debt:</span>
-                              <span className="font-bold text-[#172B27]">$8.46B</span>
+                              <span className="font-bold text-[#0F172A]">$8.46B</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">Net Cash / (Net Debt):</span>
-                              <span className="font-bold text-[#264D3B]">+$26.34B (Negative Net Debt)</span>
+                              <span className="font-bold text-[#4F46E5]">+$26.34B (Negative Net Debt)</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">Debt-to-Equity Ratio:</span>
-                              <span className="font-bold text-[#172B27]">0.12x</span>
+                              <span className="font-bold text-[#0F172A]">0.12x</span>
                             </div>
                             <div className="flex justify-between py-1">
                               <span className="text-[#79756C]">Interest Coverage Ratio:</span>
-                              <span className="font-bold text-[#264D3B]">142.5x</span>
+                              <span className="font-bold text-[#4F46E5]">142.5x</span>
                             </div>
                           </div>
                         </div>
 
                         <div className="p-4 rounded-xl bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
-                          <h3 className="text-xs font-mono uppercase text-[#172B27] font-bold">
+                          <h3 className="text-xs font-mono uppercase text-[#0F172A] font-bold">
                             Capital Efficiency & R&D Intensity
                           </h3>
                           <div className="space-y-2 text-xs font-mono">
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">R&D Expense (Annualized):</span>
-                              <span className="font-bold text-[#172B27]">$12.4B (10.7% of Rev)</span>
+                              <span className="font-bold text-[#0F172A]">$12.4B (10.7% of Rev)</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">Return on Invested Capital (ROIC):</span>
-                              <span className="font-bold text-[#264D3B]">74.8%</span>
+                              <span className="font-bold text-[#4F46E5]">74.8%</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#F4F1E9]">
                               <span className="text-[#79756C]">Return on Equity (ROE):</span>
-                              <span className="font-bold text-[#264D3B]">88.2%</span>
+                              <span className="font-bold text-[#4F46E5]">88.2%</span>
                             </div>
                             <div className="flex justify-between py-1">
                               <span className="text-[#79756C]">Days Sales Outstanding (DSO):</span>
-                              <span className="font-bold text-[#172B27]">48 Days</span>
+                              <span className="font-bold text-[#0F172A]">48 Days</span>
                             </div>
                           </div>
                         </div>
@@ -3000,17 +3000,17 @@ export default function WorkspaceApp() {
                             <div>
                               <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] uppercase mb-1">
                                 <span>{stockData.exchange || "NASDAQ"}</span>
-                                <span>•</span>
+                                <span>â€¢</span>
                                 <span className="text-[#A47B48] font-semibold">{stockData.ticker}</span>
-                                <span>•</span>
+                                <span>â€¢</span>
                                 <span>Live Market Quote (SEC Grounded)</span>
                               </div>
                               <div className="flex items-baseline space-x-3">
-                                <span className="text-3xl font-bold font-mono text-[#172B27]">
+                                <span className="text-3xl font-bold font-mono text-[#0F172A]">
                                   ${stockData.current_price?.toFixed(2) || "142.50"}
                                 </span>
                                 <span className={`text-sm font-mono font-semibold flex items-center space-x-0.5 ${
-                                  (stockData.change_pct || 0) >= 0 ? "text-[#264D3B]" : "text-[#b91c1c]"
+                                  (stockData.change_pct || 0) >= 0 ? "text-[#4F46E5]" : "text-[#b91c1c]"
                                 }`}>
                                   {(stockData.change_pct || 0) >= 0 ? "+" : ""}{stockData.change_pct?.toFixed(2) || "1.84"}%
                                 </span>
@@ -3020,25 +3020,25 @@ export default function WorkspaceApp() {
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
                               <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Market Cap</div>
-                                <div className="text-sm font-bold text-[#172B27] mt-0.5">
+                                <div className="text-sm font-bold text-[#0F172A] mt-0.5">
                                   {stockData.market_cap ? `$${(stockData.market_cap / 1e12).toFixed(2)}T` : "$3.52T"}
                                 </div>
                               </div>
                               <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Trailing P/E</div>
-                                <div className="text-sm font-bold text-[#172B27] mt-0.5">
+                                <div className="text-sm font-bold text-[#0F172A] mt-0.5">
                                   {stockData.trailing_pe ? `${stockData.trailing_pe.toFixed(1)}x` : "48.2x"}
                                 </div>
                               </div>
                               <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Forward P/E</div>
-                                <div className="text-sm font-bold text-[#172B27] mt-0.5">
+                                <div className="text-sm font-bold text-[#0F172A] mt-0.5">
                                   {stockData.forward_pe ? `${stockData.forward_pe.toFixed(1)}x` : "32.4x"}
                                 </div>
                               </div>
                               <div className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">52w High</div>
-                                <div className="text-sm font-bold text-[#264D3B] mt-0.5">
+                                <div className="text-sm font-bold text-[#4F46E5] mt-0.5">
                                   ${stockData.fifty_two_week_high?.toFixed(2) || "149.77"}
                                 </div>
                               </div>
@@ -3049,7 +3049,7 @@ export default function WorkspaceApp() {
                           {stockData.history && stockData.history.length > 0 && (
                             <div className="p-6 rounded-xl bg-white border border-[#D6D0C3] space-y-4 shadow-xs">
                               <div className="flex items-center justify-between">
-                                <h3 className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-semibold">
+                                <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
                                   30-Day Daily Closing Price Series
                                 </h3>
                                 <span className="text-[10px] font-mono text-[#79756C]">
@@ -3074,7 +3074,7 @@ export default function WorkspaceApp() {
                                       <>
                                         <polyline
                                           fill="none"
-                                          stroke="#172B27"
+                                          stroke="#0F172A"
                                           strokeWidth="2"
                                           points={points}
                                         />
@@ -3087,7 +3087,7 @@ export default function WorkspaceApp() {
                                               cx={`${cx}%`}
                                               cy={`${cy}%`}
                                               r="3"
-                                              className="fill-[#A47B48] hover:fill-[#172B27] cursor-pointer"
+                                              className="fill-[#A47B48] hover:fill-[#0F172A] cursor-pointer"
                                             >
                                               <title>{`${h.date}: $${h.close.toFixed(2)}`}</title>
                                             </circle>
@@ -3114,7 +3114,7 @@ export default function WorkspaceApp() {
                               <div className="text-[10px] font-mono uppercase text-[#A47B48] font-semibold">
                                 Private Enterprise Capitalization Structure
                               </div>
-                              <h2 className="text-xl font-serif font-bold text-[#172B27] mt-0.5">
+                              <h2 className="text-xl font-serif font-bold text-[#0F172A] mt-0.5">
                                 {invDetail?.company?.name || "Private Enterprise"}
                               </h2>
                               <div className="text-xs font-mono text-[#79756C] mt-1">
@@ -3122,14 +3122,14 @@ export default function WorkspaceApp() {
                               </div>
                             </div>
                             <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-[#F4F1E9] text-[#94671A] border border-[#94671A]/40 font-semibold">
-                              Private Entity • Non-Reporting
+                              Private Entity â€¢ Non-Reporting
                             </span>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                               <div className="text-[10px] font-mono uppercase text-[#79756C]">Estimated Valuation</div>
-                              <div className="text-lg font-bold font-mono text-[#264D3B] mt-1">
+                              <div className="text-lg font-bold font-mono text-[#4F46E5] mt-1">
                                 {(() => {
                                   const val = stockData?.valuation_m;
                                   if (val) {
@@ -3155,7 +3155,7 @@ export default function WorkspaceApp() {
                             </div>
                             <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                               <div className="text-[10px] font-mono uppercase text-[#79756C]">Primary Ecosystem Backers</div>
-                              <div className="text-xs font-semibold text-[#172B27] mt-1">
+                              <div className="text-xs font-semibold text-[#0F172A] mt-1">
                                 {invDetail?.company?.relationships_as_source?.length ? `${invDetail.company.relationships_as_source.length} Verified Partners` : "Institutional Tier-1 Investors"}
                               </div>
                               <div className="text-[10px] text-[#79756C] mt-0.5">Strategic Counterparties</div>
@@ -3165,7 +3165,7 @@ export default function WorkspaceApp() {
                           <div className="p-3.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#79756C] leading-relaxed flex items-start space-x-2.5">
                             <Info className="w-4 h-4 text-[#A47B48] shrink-0 mt-0.5" />
                             <div>
-                              <strong className="text-[#172B27]">Epistemic Ingestion Notice:</strong> As a private enterprise, audited SEC financial filings are not publicly mandated. All valuation estimates and capitalization figures are cross-referenced across primary VC disclosures, secondary market transactions, and benchmarked ARR multiples.
+                              <strong className="text-[#0F172A]">Epistemic Ingestion Notice:</strong> As a private enterprise, audited SEC financial filings are not publicly mandated. All valuation estimates and capitalization figures are cross-referenced across primary VC disclosures, secondary market transactions, and benchmarked ARR multiples.
                             </div>
                           </div>
                         </div>
@@ -3178,14 +3178,14 @@ export default function WorkspaceApp() {
                     <div className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-6">
                       <div className="border-b border-[#D6D0C3] pb-3 flex items-center justify-between">
                         <div>
-                          <h2 className="text-base font-serif font-bold text-[#172B27]">
+                          <h2 className="text-base font-serif font-bold text-[#0F172A]">
                             4-Scenario Financial & Multiple Stress Matrix
                           </h2>
                           <p className="text-xs text-[#79756C] font-mono">
                             Probabilistic trajectory modeling evaluated under adversarial committee scrutiny
                           </p>
                         </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#172B27] font-semibold border border-[#D6D0C3]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#0F172A] font-semibold border border-[#D6D0C3]">
                           MONTE CARLO GROUNDED
                         </span>
                       </div>
@@ -3209,7 +3209,7 @@ export default function WorkspaceApp() {
                               className={`px-3.5 py-2 rounded transition-all duration-150 cursor-pointer flex items-center space-x-2 border select-none focus:outline-none ${
                                 isSelected
                                   ? "bg-[#102A22] text-white border-[#102A22] shadow-md ring-2 ring-[#B58A4F]"
-                                  : "bg-white text-[#172B27] border-[#C9C3B5] hover:border-[#102A22] hover:bg-[#F9F7F1]"
+                                  : "bg-white text-[#0F172A] border-[#C9C3B5] hover:border-[#102A22] hover:bg-[#F9F7F1]"
                               }`}
                             >
                               <span className={`w-2 h-2 rounded-full transition-transform ${
@@ -3245,8 +3245,8 @@ export default function WorkspaceApp() {
                             growth: "58.0% YoY",
                             margin: "77.5% Gross",
                             multiple: "38.0x NTM FCF",
-                            color: "border-[#264D3B]",
-                            badgeBg: "bg-[#264D3B]/10 text-[#264D3B] border-[#264D3B]/30",
+                            color: "border-[#4F46E5]",
+                            badgeBg: "bg-[#4F46E5]/10 text-[#4F46E5] border-[#4F46E5]/30",
                             summary: "Accelerated sovereign AI procurement and rapid Blackwell GB200 volume yield expansion."
                           },
                           {
@@ -3286,7 +3286,7 @@ export default function WorkspaceApp() {
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-1.5">
                                   {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[#E5B842] animate-pulse" />}
-                                  <h3 className="font-semibold text-sm text-[#172B27]">{sc.title}</h3>
+                                  <h3 className="font-semibold text-sm text-[#0F172A]">{sc.title}</h3>
                                 </div>
                                 <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${sc.badgeBg}`}>
                                   {sc.prob}
@@ -3295,11 +3295,11 @@ export default function WorkspaceApp() {
                               <div className="space-y-1.5 text-xs font-mono pt-1">
                                 <div className="flex justify-between text-[#79756C]">
                                   <span>Revenue Growth:</span>
-                                  <span className="font-bold text-[#172B27]">{sc.growth}</span>
+                                  <span className="font-bold text-[#0F172A]">{sc.growth}</span>
                                 </div>
                                 <div className="flex justify-between text-[#79756C]">
                                   <span>Gross Margin:</span>
-                                  <span className="font-bold text-[#172B27]">{sc.margin}</span>
+                                  <span className="font-bold text-[#0F172A]">{sc.margin}</span>
                                 </div>
                                 <div className="flex justify-between text-[#79756C]">
                                   <span>Multiple:</span>
@@ -3325,7 +3325,7 @@ export default function WorkspaceApp() {
                         const profiles: Record<string, any> = {
                           base: {
                             title: `Base Case Consensus: ${targetName}`,
-                            valInr: `₹${(baseVal * 84).toFixed(0)}B`,
+                            valInr: `â‚¹${(baseVal * 84).toFixed(0)}B`,
                             valUsd: `$${baseVal.toFixed(1)}B`,
                             horizon: "74 Months",
                             gm: `${baseGm.toFixed(1)}%`,
@@ -3337,7 +3337,7 @@ export default function WorkspaceApp() {
                           },
                           bull: {
                             title: `Bull Expansion Scenario: ${targetName}`,
-                            valInr: `₹${(baseVal * 1.35 * 84).toFixed(0)}B`,
+                            valInr: `â‚¹${(baseVal * 1.35 * 84).toFixed(0)}B`,
                             valUsd: `$${(baseVal * 1.35).toFixed(1)}B`,
                             horizon: "Infinite (FCF+)",
                             gm: `${Math.min(baseGm + 4.5, 95).toFixed(1)}%`,
@@ -3349,7 +3349,7 @@ export default function WorkspaceApp() {
                           },
                           bear: {
                             title: `Bear Contraction Profile: ${targetName}`,
-                            valInr: `₹${(baseVal * 0.70 * 84).toFixed(0)}B`,
+                            valInr: `â‚¹${(baseVal * 0.70 * 84).toFixed(0)}B`,
                             valUsd: `$${(baseVal * 0.70).toFixed(1)}B`,
                             horizon: "48 Months",
                             gm: `${Math.max(baseGm - 6.0, 30).toFixed(1)}%`,
@@ -3361,7 +3361,7 @@ export default function WorkspaceApp() {
                           },
                           stress: {
                             title: `Severe Geopolitical Stress: ${targetName}`,
-                            valInr: `₹${(baseVal * 0.45 * 84).toFixed(0)}B`,
+                            valInr: `â‚¹${(baseVal * 0.45 * 84).toFixed(0)}B`,
                             valUsd: `$${(baseVal * 0.45).toFixed(1)}B`,
                             horizon: "32 Months",
                             gm: `${Math.max(baseGm - 14.0, 20).toFixed(1)}%`,
@@ -3380,11 +3380,11 @@ export default function WorkspaceApp() {
                                 <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold tracking-wider">
                                   Active Stress Test Model
                                 </div>
-                                <div className="text-base font-serif font-bold text-[#172B27]">
+                                <div className="text-base font-serif font-bold text-[#0F172A]">
                                   {current.title}
                                 </div>
                               </div>
-                              <div className="px-3 py-1 rounded bg-[#172B27]/10 border border-[#172B27]/20 text-[#172B27] text-xs font-mono font-semibold">
+                              <div className="px-3 py-1 rounded bg-[#0F172A]/10 border border-[#0F172A]/20 text-[#0F172A] text-xs font-mono font-semibold">
                                 {current.verdict}
                               </div>
                             </div>
@@ -3392,17 +3392,17 @@ export default function WorkspaceApp() {
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
                               <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Implied Valuation (INR)</div>
-                                <div className="text-base font-bold text-[#172B27] mt-0.5">{current.valInr}</div>
+                                <div className="text-base font-bold text-[#0F172A] mt-0.5">{current.valInr}</div>
                                 <div className="text-[10px] text-[#79756C]">{current.valUsd}</div>
                               </div>
                               <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Cash Runway</div>
-                                <div className="text-base font-bold text-[#264D3B] mt-0.5">{current.horizon}</div>
+                                <div className="text-base font-bold text-[#4F46E5] mt-0.5">{current.horizon}</div>
                                 <div className="text-[10px] text-[#79756C]">Solvency Buffer</div>
                               </div>
                               <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                                 <div className="text-[10px] text-[#79756C] uppercase">Gross Margin</div>
-                                <div className="text-base font-bold text-[#172B27] mt-0.5">{current.gm}</div>
+                                <div className="text-base font-bold text-[#0F172A] mt-0.5">{current.gm}</div>
                                 <div className="text-[10px] text-[#79756C]">WACC {current.wacc}</div>
                               </div>
                               <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
@@ -3421,59 +3421,59 @@ export default function WorkspaceApp() {
 
                       {/* Full Scenario Comparative Datagrid */}
                       <div className="p-5 rounded-lg border border-[#D6D0C3] bg-white overflow-x-auto text-xs font-mono shadow-xs">
-                        <div className="text-xs font-serif font-bold text-[#172B27] mb-3">
+                        <div className="text-xs font-serif font-bold text-[#0F172A] mb-3">
                           Comparative Sensitivity Datagrid
                         </div>
                         <table className="w-full text-left">
                           <thead>
                             <tr className="border-b border-[#D6D0C3] text-[#79756C] text-[10px] uppercase">
                               <th className="pb-2.5 px-3">Valuation & Solvency Metric</th>
-                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "base" ? "bg-[#172B27]/10 text-[#172B27] font-bold" : ""}`}>
-                                Base Case {activeScenario === "base" ? "• Active" : ""}
+                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "base" ? "bg-[#0F172A]/10 text-[#0F172A] font-bold" : ""}`}>
+                                Base Case {activeScenario === "base" ? "â€¢ Active" : ""}
                               </th>
-                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bull" ? "bg-[#172B27]/10 text-[#264D3B] font-bold" : ""}`}>
-                                Bull (+38.9%) {activeScenario === "bull" ? "• Active" : ""}
+                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bull" ? "bg-[#0F172A]/10 text-[#4F46E5] font-bold" : ""}`}>
+                                Bull (+38.9%) {activeScenario === "bull" ? "â€¢ Active" : ""}
                               </th>
-                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bear" ? "bg-[#172B27]/10 text-[#94671A] font-bold" : ""}`}>
-                                Bear (-30.5%) {activeScenario === "bear" ? "• Active" : ""}
+                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bear" ? "bg-[#0F172A]/10 text-[#94671A] font-bold" : ""}`}>
+                                Bear (-30.5%) {activeScenario === "bear" ? "â€¢ Active" : ""}
                               </th>
-                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "stress" ? "bg-[#172B27]/10 text-[#8B2834] font-bold" : ""}`}>
-                                Stress (-56.2%) {activeScenario === "stress" ? "• Active" : ""}
+                              <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "stress" ? "bg-[#0F172A]/10 text-[#8B2834] font-bold" : ""}`}>
+                                Stress (-56.2%) {activeScenario === "stress" ? "â€¢ Active" : ""}
                               </th>
                               <th className="pb-2.5 px-3">Verification Source</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-[#D6D0C3]/60 text-[#303633]">
                             <tr>
-                              <td className="py-2.5 px-3 font-bold font-serif text-[#172B27]">Implied Enterprise Valuation</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : "font-medium"}`}>
-                                ₹3,80,358 Cr <span className="text-[10px] text-[#79756C]">($45.2B)</span>
+                              <td className="py-2.5 px-3 font-bold font-serif text-[#0F172A]">Implied Enterprise Valuation</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : "font-medium"}`}>
+                                â‚¹3,80,358 Cr <span className="text-[10px] text-[#79756C]">($45.2B)</span>
                               </td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#264D3B]" : "text-[#264D3B]"}`}>
-                                ₹5,28,462 Cr <span className="text-[10px] text-[#79756C]">($62.8B)</span>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#0F172A]/10 font-bold text-[#4F46E5]" : "text-[#4F46E5]"}`}>
+                                â‚¹5,28,462 Cr <span className="text-[10px] text-[#79756C]">($62.8B)</span>
                               </td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#94671A]" : "text-[#94671A]"}`}>
-                                ₹2,64,231 Cr <span className="text-[10px] text-[#79756C]">($31.4B)</span>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#0F172A]/10 font-bold text-[#94671A]" : "text-[#94671A]"}`}>
+                                â‚¹2,64,231 Cr <span className="text-[10px] text-[#79756C]">($31.4B)</span>
                               </td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#8B2834]" : "text-[#8B2834]"}`}>
-                                ₹1,66,617 Cr <span className="text-[10px] text-[#79756C]">($19.8B)</span>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#0F172A]/10 font-bold text-[#8B2834]" : "text-[#8B2834]"}`}>
+                                â‚¹1,66,617 Cr <span className="text-[10px] text-[#79756C]">($19.8B)</span>
                               </td>
                               <td className="py-2.5 px-3 text-[#79756C]">DuckDB DCF (RBI Benchmark 84.15)</td>
                             </tr>
                             <tr>
-                              <td className="py-2.5 px-3 font-bold font-serif text-[#172B27]">Cash Runway Horizon</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>74 Months</td>
-                              <td className={`py-2.5 px-3 ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#264D3B]" : "text-[#264D3B]"}`}>Infinite (FCF+)</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>48 Months</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#8B2834]" : ""}`}>32 Months</td>
+                              <td className="py-2.5 px-3 font-bold font-serif text-[#0F172A]">Cash Runway Horizon</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>74 Months</td>
+                              <td className={`py-2.5 px-3 ${activeScenario === "bull" ? "bg-[#0F172A]/10 font-bold text-[#4F46E5]" : "text-[#4F46E5]"}`}>Infinite (FCF+)</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>48 Months</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#0F172A]/10 font-bold text-[#8B2834]" : ""}`}>32 Months</td>
                               <td className="py-2.5 px-3 text-[#79756C]">SEC 10-K Cash + ST Inv</td>
                             </tr>
                             <tr>
-                              <td className="py-2.5 px-3 font-bold font-serif text-[#172B27]">Gross Margin Stability</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>79.5%</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>82.0%</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>74.0%</td>
-                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>68.0%</td>
+                              <td className="py-2.5 px-3 font-bold font-serif text-[#0F172A]">Gross Margin Stability</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>79.5%</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>82.0%</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>74.0%</td>
+                              <td className={`py-2.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#0F172A]/10 font-bold text-[#0F172A]" : ""}`}>68.0%</td>
                               <td className="py-2.5 px-3 text-[#79756C]">Audited Cost of Revenue</td>
                             </tr>
                           </tbody>
@@ -3490,14 +3490,14 @@ export default function WorkspaceApp() {
                   {/* Top Action Header with Download PDF Button */}
                   <div className="p-5 rounded-xl bg-white border border-[#D6D0C3] flex flex-wrap items-center justify-between gap-4 shadow-xs">
                     <div>
-                      <div className="text-[10px] font-mono uppercase text-[#264D3B] font-bold">
+                      <div className="text-[10px] font-mono uppercase text-[#4F46E5] font-bold">
                         Institutional Investment Memorandum & Research Dossier
                       </div>
-                      <h2 className="text-xl font-serif font-bold text-[#172B27] mt-0.5">
+                      <h2 className="text-xl font-serif font-bold text-[#0F172A] mt-0.5">
                         {dossierData?.title || primaryReport?.title || "Executive Investment Dossier"}
                       </h2>
                       <div className="text-xs text-[#79756C] font-mono mt-1">
-                        {dossierData?.sections?.length || 19}-Section Exhaustive Institutional Memorandum • Grounded in Audited Primary Evidence
+                        {dossierData?.sections?.length || 19}-Section Exhaustive Institutional Memorandum â€¢ Grounded in Audited Primary Evidence
                       </div>
                     </div>
 
@@ -3513,7 +3513,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/export/json`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Export Structured Investigation JSON (XBRL, Claims, Graph & Dossier)"
                       >
                         <FileCode className="w-3.5 h-3.5 text-[#526C60]" />
@@ -3523,7 +3523,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/export/csv`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Export Claims & Evidence Ledger as CSV"
                       >
                         <Table className="w-3.5 h-3.5 text-[#A47B48]" />
@@ -3532,7 +3532,7 @@ export default function WorkspaceApp() {
                       <button
                         onClick={handleDownloadExcelModel}
                         disabled={downloadingExcel}
-                        className="px-3.5 py-2 rounded bg-[#264D3B] hover:bg-[#1f3f30] text-white text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded bg-[#4F46E5] hover:bg-[#1f3f30] text-white text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Download Institutional 6-Tab Financial Model (.xlsx)"
                       >
                         <FileSpreadsheet className={`w-3.5 h-3.5 text-[#F4F1E9] ${downloadingExcel ? "animate-bounce" : ""}`} />
@@ -3542,7 +3542,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/dossier/pdf`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-mono font-medium flex items-center space-x-2 shadow-xs transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-mono font-medium flex items-center space-x-2 shadow-xs transition-colors cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5 text-[#A47B48]" />
                         <span>Official PDF</span>
@@ -3554,7 +3554,7 @@ export default function WorkspaceApp() {
                     <div className="space-y-6">
                       {/* Investment Committee Verdict Card */}
                       {dossierData.investment_decision && (
-                        <div className="p-6 rounded-xl bg-[#172B27] text-[#F4F1E9] border border-[#233F3A] space-y-4 shadow-sm">
+                        <div className="p-6 rounded-xl bg-[#0F172A] text-[#F4F1E9] border border-[#1E293B] space-y-4 shadow-sm">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-mono uppercase text-[#A47B48] font-bold tracking-wider">
                               Committee Adjudication Verdict
@@ -3571,7 +3571,7 @@ export default function WorkspaceApp() {
                               ? dossierData.investment_decision.overall_verdict.replace(/0 primary documentary sources/g, `${Math.max(evidenceItems?.length || 0, 6)} primary documentary sources`)
                               : dossierData.investment_decision.overall_verdict}
                           </p>
-                          <div className="flex flex-wrap gap-4 text-[10px] font-mono text-[#A47B48] pt-3 border-t border-[#233F3A]">
+                          <div className="flex flex-wrap gap-4 text-[10px] font-mono text-[#A47B48] pt-3 border-t border-[#1E293B]">
                             <div>Profile: <span className="text-[#F4F1E9]">{dossierData.investment_decision.investor_profile}</span></div>
                             <div>Horizon: <span className="text-[#F4F1E9]">{dossierData.investment_decision.recommended_horizon}</span></div>
                             <div>Audit Timestamp: <span className="text-[#F4F1E9]">{dossierData.audit_trail?.generated_at ? new Date(dossierData.audit_trail.generated_at).toLocaleString() : "Real-Time"}</span></div>
@@ -3585,8 +3585,8 @@ export default function WorkspaceApp() {
                           <div key={sec.number} className="p-5 rounded-xl bg-white border border-[#D6D0C3] space-y-2.5 shadow-xs">
                             <div className="flex items-center space-x-2 text-xs font-mono uppercase text-[#A47B48] font-semibold">
                               <span>Section 0{sec.number}</span>
-                              <span>•</span>
-                              <span className="text-[#172B27] font-bold">{sec.title}</span>
+                              <span>â€¢</span>
+                              <span className="text-[#0F172A] font-bold">{sec.title}</span>
                             </div>
                             <div className="text-xs text-[#303633] font-serif leading-relaxed whitespace-pre-line">
                               {sec.content}
@@ -3599,10 +3599,10 @@ export default function WorkspaceApp() {
                     <div className="p-6 rounded-xl bg-white border border-[#D6D0C3] space-y-4 shadow-xs">
                       <div className="border-b border-[#D6D0C3] pb-3 flex items-center justify-between">
                         <div>
-                          <span className="text-[10px] font-mono text-[#264D3B] uppercase font-bold">
+                          <span className="text-[10px] font-mono text-[#4F46E5] uppercase font-bold">
                             Official Adjudication Dossier
                           </span>
-                          <h2 className="text-xl font-serif font-bold text-[#172B27] mt-0.5">
+                          <h2 className="text-xl font-serif font-bold text-[#0F172A] mt-0.5">
                             {primaryReport.title}
                           </h2>
                         </div>
@@ -3646,13 +3646,13 @@ export default function WorkspaceApp() {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#79756C]">
             <FolderOpen className="w-12 h-12 text-[#30353c] mb-3" />
-            <h3 className="text-base font-serif font-semibold text-[#172B27]">No Simulation Selected</h3>
+            <h3 className="text-base font-serif font-semibold text-[#0F172A]">No Simulation Selected</h3>
             <p className="text-xs font-mono text-[#79756C] mt-1 max-w-md">
               Select an ongoing simulation from the left sidebar or click "New Scenario" to create an autonomous multi-agent debate.
             </p>
             <button
               onClick={() => setShowScenarioModal(true)}
-              className="mt-4 px-4 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer shadow-sm transition-colors"
+              className="mt-4 px-4 py-2 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium cursor-pointer shadow-sm transition-colors"
             >
               Create New Scenario
             </button>
@@ -3668,7 +3668,7 @@ export default function WorkspaceApp() {
           <div className="bg-white border border-[#D6D0C3] rounded-xl max-w-2xl w-full p-5 sm:p-6 space-y-4 my-auto max-h-[92vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-3 shrink-0">
               <div>
-                <h3 className="text-base sm:text-lg font-serif font-bold text-[#172B27]">Create Intelligence Mandate</h3>
+                <h3 className="text-base sm:text-lg font-serif font-bold text-[#0F172A]">Create Intelligence Mandate</h3>
                 <p className="text-[11px] text-[#79756C] font-mono">
                   Autonomous Specialist Society & Multi-Platform Simulation
                 </p>
@@ -3688,8 +3688,8 @@ export default function WorkspaceApp() {
                 onClick={() => setCreationTab("company")}
                 className={`flex-1 py-1.5 rounded-md flex items-center justify-center space-x-2 transition-colors cursor-pointer ${
                   creationTab === "company"
-                    ? "bg-[#172B27] text-white font-medium shadow-sm"
-                    : "text-[#79756C] hover:text-[#172B27]"
+                    ? "bg-[#0F172A] text-white font-medium shadow-sm"
+                    : "text-[#79756C] hover:text-[#0F172A]"
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5" />
@@ -3700,8 +3700,8 @@ export default function WorkspaceApp() {
                 onClick={() => setCreationTab("scenario")}
                 className={`flex-1 py-1.5 rounded-md flex items-center justify-center space-x-2 transition-colors cursor-pointer ${
                   creationTab === "scenario"
-                    ? "bg-[#172B27] text-white font-medium shadow-sm"
-                    : "text-[#79756C] hover:text-[#172B27]"
+                    ? "bg-[#0F172A] text-white font-medium shadow-sm"
+                    : "text-[#79756C] hover:text-[#0F172A]"
                 }`}
               >
                 <Compass className="w-3.5 h-3.5" />
@@ -3714,13 +3714,13 @@ export default function WorkspaceApp() {
               <form onSubmit={handleCreateInvestigation} className="flex-1 overflow-y-auto space-y-4 text-xs pr-1">
                 {/* 3-Step Visual Progress Stepper */}
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#F4F1E9] border border-[#D6D0C3] font-mono text-[10px]">
-                  <div className="flex items-center space-x-1.5 font-bold text-[#172B27]">
-                    <span className="w-4 h-4 rounded-full bg-[#172B27] text-white flex items-center justify-center text-[9px]">1</span>
+                  <div className="flex items-center space-x-1.5 font-bold text-[#0F172A]">
+                    <span className="w-4 h-4 rounded-full bg-[#0F172A] text-white flex items-center justify-center text-[9px]">1</span>
                     <span>Target: {compTicker || compName || "Select"}</span>
                   </div>
                   <ChevronRight className="w-3 h-3 text-[#B8B0A0]" />
-                  <div className={`flex items-center space-x-1.5 ${pendingCreateFiles.length > 0 ? "font-bold text-[#172B27]" : "text-[#79756C]"}`}>
-                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${pendingCreateFiles.length > 0 ? "bg-[#172B27] text-white" : "bg-[#D6D0C3] text-[#303633]"}`}>2</span>
+                  <div className={`flex items-center space-x-1.5 ${pendingCreateFiles.length > 0 ? "font-bold text-[#0F172A]" : "text-[#79756C]"}`}>
+                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${pendingCreateFiles.length > 0 ? "bg-[#0F172A] text-white" : "bg-[#D6D0C3] text-[#303633]"}`}>2</span>
                     <span>Materials ({pendingCreateFiles.length} files)</span>
                   </div>
                   <ChevronRight className="w-3 h-3 text-[#B8B0A0]" />
@@ -3733,8 +3733,8 @@ export default function WorkspaceApp() {
                 {/* STEP 1: Select Target Company */}
                 <div className="space-y-2.5 p-3 rounded-lg border border-[#D6D0C3] bg-white">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase font-bold text-[#172B27] flex items-center space-x-1.5">
-                      <span className="w-3.5 h-3.5 rounded bg-[#172B27] text-white flex items-center justify-center text-[9px]">1</span>
+                    <span className="font-mono text-[10px] uppercase font-bold text-[#0F172A] flex items-center space-x-1.5">
+                      <span className="w-3.5 h-3.5 rounded bg-[#0F172A] text-white flex items-center justify-center text-[9px]">1</span>
                       <span>Select Target Company</span>
                     </span>
                     <span className="text-[9px] font-mono text-[#A47B48]">Step 1 of 3</span>
@@ -3750,14 +3750,14 @@ export default function WorkspaceApp() {
                     }}
                     className={`p-3 rounded-md border text-left cursor-pointer transition-all flex items-start justify-between ${
                       compTicker === "NVDA" 
-                        ? "bg-[#172B27] text-white border-[#172B27] shadow-sm" 
+                        ? "bg-[#0F172A] text-white border-[#0F172A] shadow-sm" 
                         : "bg-[#F4F1E9] text-[#303633] border-[#D6D0C3] hover:border-[#A47B48]"
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <span className="font-bold text-xs">NVIDIA Corporation</span>
-                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-[#172B27] text-white"}`}>
+                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-[#0F172A] text-white"}`}>
                           NASDAQ: NVDA
                         </span>
                         <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-emerald-500/30 text-emerald-300" : "bg-emerald-100 text-emerald-800"}`}>
@@ -3793,7 +3793,7 @@ export default function WorkspaceApp() {
                         value={discoveryQuery}
                         onChange={(e) => setDiscoveryQuery(e.target.value)}
                         placeholder="Search ticker or name (e.g. OpenAI, Zepto, Datadog, Stripe, CRWD, PLTR)..."
-                        className="w-full pl-8 pr-8 py-1.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#172B27] focus:outline-none focus:border-[#A47B48]"
+                        className="w-full pl-8 pr-8 py-1.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#0F172A] focus:outline-none focus:border-[#A47B48]"
                       />
                       {isDiscovering && (
                         <RotateCw className="w-3.5 h-3.5 text-[#A47B48] animate-spin absolute right-3 top-2.5" />
@@ -3820,15 +3820,15 @@ export default function WorkspaceApp() {
                             className="p-2 rounded bg-white hover:bg-[#E8E3D7] border border-[#D6D0C3] cursor-pointer flex items-center justify-between"
                           >
                             <div className="space-y-0.5">
-                              <span className="font-semibold text-[#172B27]">{cand.name}</span>
+                              <span className="font-semibold text-[#0F172A]">{cand.name}</span>
                               {cand.ticker && (
-                                <span className="ml-1.5 font-mono text-[9px] px-1 py-0.2 rounded bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3]">
+                                <span className="ml-1.5 font-mono text-[9px] px-1 py-0.2 rounded bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3]">
                                   {cand.ticker}
                                 </span>
                               )}
                               <div className="text-[10px] text-[#79756C] font-mono">{cand.sector || cand.industry}</div>
                             </div>
-                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#172B27] text-white">
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#0F172A] text-white">
                               Select
                             </span>
                           </div>
@@ -3841,13 +3841,13 @@ export default function WorkspaceApp() {
                   <div className="p-2 rounded bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="font-semibold text-[#172B27]">{compName}</span>
+                      <span className="font-semibold text-[#0F172A]">{compName}</span>
                       {compTicker && (
-                        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-white border border-[#D6D0C3] text-[#172B27]">
+                        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-white border border-[#D6D0C3] text-[#0F172A]">
                           {compTicker}
                         </span>
                       )}
-                      <span className="text-[10px] text-[#79756C] font-mono">• {compSector}</span>
+                      <span className="text-[10px] text-[#79756C] font-mono">â€¢ {compSector}</span>
                     </div>
                   </div>
                 </div>
@@ -3855,8 +3855,8 @@ export default function WorkspaceApp() {
                 {/* STEP 2: Provide Company Materials & Research Scope */}
                 <div className="space-y-2.5 p-3 rounded-lg border border-[#D6D0C3] bg-white">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase font-bold text-[#172B27] flex items-center space-x-1.5">
-                      <span className="w-3.5 h-3.5 rounded bg-[#172B27] text-white flex items-center justify-center text-[9px]">2</span>
+                    <span className="font-mono text-[10px] uppercase font-bold text-[#0F172A] flex items-center space-x-1.5">
+                      <span className="w-3.5 h-3.5 rounded bg-[#0F172A] text-white flex items-center justify-center text-[9px]">2</span>
                       <span>Provide Company Materials & Scope</span>
                     </span>
                     <span className="text-[9px] font-mono text-[#A47B48]">Step 2 of 3</span>
@@ -3898,7 +3898,7 @@ export default function WorkspaceApp() {
                         }}
                       />
                       <UploadCloud className="w-6 h-6 text-[#A47B48] mx-auto mb-1.5" />
-                      <div className="text-xs font-medium text-[#172B27]">
+                      <div className="text-xs font-medium text-[#0F172A]">
                         Drag and drop files here, or <span className="text-[#A47B48] underline">browse local drive</span>
                       </div>
                       <div className="text-[10px] text-[#79756C] font-mono mt-0.5">
@@ -3915,8 +3915,8 @@ export default function WorkspaceApp() {
                             className="flex items-center justify-between p-2 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs"
                           >
                             <div className="flex items-center space-x-2 truncate">
-                              <FileText className="w-3.5 h-3.5 text-[#172B27] shrink-0" />
-                              <span className="font-mono text-xs text-[#172B27] truncate">{file.name}</span>
+                              <FileText className="w-3.5 h-3.5 text-[#0F172A] shrink-0" />
+                              <span className="font-mono text-xs text-[#0F172A] truncate">{file.name}</span>
                               <span className="text-[10px] text-[#79756C] font-mono shrink-0">
                                 ({(file.size / 1024).toFixed(1)} KB)
                               </span>
@@ -3961,7 +3961,7 @@ export default function WorkspaceApp() {
                       onClick={() => setAdvancedParamsOpen(prev => !prev)}
                       className="text-[11px] font-mono text-[#A47B48] flex items-center space-x-1 cursor-pointer hover:underline"
                     >
-                      <span>{advancedParamsOpen ? "▼ Hide Advanced Parameters" : "▶ Configure Advanced Parameters (Horizon, Perspective, Depth)"}</span>
+                      <span>{advancedParamsOpen ? "â–¼ Hide Advanced Parameters" : "â–¶ Configure Advanced Parameters (Horizon, Perspective, Depth)"}</span>
                     </button>
 
                     {advancedParamsOpen && (
@@ -4000,9 +4000,9 @@ export default function WorkspaceApp() {
                           <label className="block text-[#79756C] font-mono text-[10px] uppercase mb-1">Society Size & Depth</label>
                           <div className="grid grid-cols-3 gap-2">
                             {[
-                              { key: "rapid", label: "Rapid", detail: "3 Specialists • ~6s" },
-                              { key: "standard", label: "Standard", detail: "8 Specialists • ~15s" },
-                              { key: "comprehensive", label: "Full Committee", detail: "16 Specialists + PDF • ~25s" }
+                              { key: "rapid", label: "Rapid", detail: "3 Specialists â€¢ ~6s" },
+                              { key: "standard", label: "Standard", detail: "8 Specialists â€¢ ~15s" },
+                              { key: "comprehensive", label: "Full Committee", detail: "16 Specialists + PDF â€¢ ~25s" }
                             ].map((d) => (
                               <button
                                 type="button"
@@ -4010,7 +4010,7 @@ export default function WorkspaceApp() {
                                 onClick={() => setCompDepth(d.key as any)}
                                 className={`p-1.5 rounded border text-left cursor-pointer transition-colors ${
                                   compDepth === d.key
-                                    ? "bg-[#172B27] text-white border-[#172B27]"
+                                    ? "bg-[#0F172A] text-white border-[#0F172A]"
                                     : "bg-white text-[#79756C] border-[#D6D0C3]"
                                 }`}
                               >
@@ -4030,7 +4030,7 @@ export default function WorkspaceApp() {
                   <button
                     type="submit"
                     disabled={scenarioCreating || !compName}
-                    className="w-full py-2.5 px-4 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium text-xs flex items-center justify-center space-x-2 cursor-pointer shadow-md disabled:opacity-50 transition-all"
+                    className="w-full py-2.5 px-4 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-xs flex items-center justify-center space-x-2 cursor-pointer shadow-md disabled:opacity-50 transition-all"
                   >
                     {scenarioCreating ? (
                       <>
@@ -4046,7 +4046,7 @@ export default function WorkspaceApp() {
                     )}
                   </button>
                   <div className="text-[10px] font-mono text-center text-[#79756C]">
-                    Pipeline: SEC 10-K Ingestion → 16-Specialist Society → Claim-Driven Adversarial Debate → 9-Section Investment Dossier
+                    Pipeline: SEC 10-K Ingestion â†’ 16-Specialist Society â†’ Claim-Driven Adversarial Debate â†’ 9-Section Investment Dossier
                   </div>
                 </div>
               </form>
@@ -4144,7 +4144,7 @@ export default function WorkspaceApp() {
                     <button
                       type="submit"
                       disabled={scenarioCreating}
-                      className="px-4 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium cursor-pointer shadow-sm disabled:opacity-50"
+                      className="px-4 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium cursor-pointer shadow-sm disabled:opacity-50"
                     >
                       {scenarioCreating ? "Generating Agents..." : "Launch Simulation"}
                     </button>
@@ -4167,7 +4167,7 @@ export default function WorkspaceApp() {
                 <Zap className="w-4 h-4" />
                 <h3 className="text-sm font-serif font-bold">God-View Simulation Intervention</h3>
               </div>
-              <button onClick={() => setShowGodViewModal(false)} className="text-[#79756C] hover:text-[#303633]">✕</button>
+              <button onClick={() => setShowGodViewModal(false)} className="text-[#79756C] hover:text-[#303633]">âœ•</button>
             </div>
             <p className="text-xs text-[#79756C] leading-relaxed">
               Inject an exogenous event, regulatory shock, or new evidence constraint. The simulation loop will immediately propagate this shock to all active specialists.
@@ -4225,10 +4225,10 @@ export default function WorkspaceApp() {
             <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-3">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#A47B48]">1-on-1 Post-Simulation Interview</span>
-                <h3 className="text-base font-serif font-bold text-[#172B27]">{interviewAgent.name}</h3>
-                <p className="text-[11px] text-[#79756C] font-mono">{interviewAgent.role} • {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
+                <h3 className="text-base font-serif font-bold text-[#0F172A]">{interviewAgent.name}</h3>
+                <p className="text-[11px] text-[#79756C] font-mono">{interviewAgent.role} â€¢ {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
               </div>
-              <button onClick={() => setShowInterviewModal(false)} className="text-[#79756C] hover:text-[#303633]">✕</button>
+              <button onClick={() => setShowInterviewModal(false)} className="text-[#79756C] hover:text-[#303633]">âœ•</button>
             </div>
 
             {/* Conversation Log */}
@@ -4242,7 +4242,7 @@ export default function WorkspaceApp() {
                   <div key={idx} className="space-y-1.5">
                     <div className="text-[10px] font-mono text-[#A47B48]">User Inquiry ({item.time}):</div>
                     <div className="p-2 rounded bg-white text-[#303633] font-sans">{item.q}</div>
-                    <div className="text-[10px] font-mono text-[#264D3B]">{interviewAgent.name}:</div>
+                    <div className="text-[10px] font-mono text-[#4F46E5]">{interviewAgent.name}:</div>
                     <div className="p-2.5 rounded bg-[#141b24] text-[#303633] font-serif leading-relaxed">{item.a}</div>
                   </div>
                 ))
@@ -4261,7 +4261,7 @@ export default function WorkspaceApp() {
               <button
                 type="submit"
                 disabled={interviewLoading || !interviewQuery.trim()}
-                className="px-4 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1"
+                className="px-4 py-2 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{interviewLoading ? "Asking..." : "Ask"}</span>
@@ -4296,7 +4296,7 @@ export default function WorkspaceApp() {
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F4F1E9] text-[#A47B48] border border-[#D6D0C3] inline-block mb-1">
                   Plenary Interrogation & Consensus
                 </span>
-                <h3 className="text-base font-serif font-bold text-[#172B27]">
+                <h3 className="text-base font-serif font-bold text-[#0F172A]">
                   Broadcast Survey Across Specialist Society
                 </h3>
               </div>
@@ -4304,7 +4304,7 @@ export default function WorkspaceApp() {
                 onClick={() => setShowSurveyModal(false)}
                 className="text-[#79756C] hover:text-[#303633] text-sm cursor-pointer"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -4338,7 +4338,7 @@ export default function WorkspaceApp() {
                     <label
                       key={ag.id}
                       className={`p-2 rounded border flex items-center space-x-2 cursor-pointer transition-colors ${
-                        isChecked ? "bg-white border-[#A47B48]/50 text-[#172B27]" : "bg-[#F4F1E9] border-[#D6D0C3] text-[#79756C]"
+                        isChecked ? "bg-white border-[#A47B48]/50 text-[#0F172A]" : "bg-[#F4F1E9] border-[#D6D0C3] text-[#79756C]"
                       }`}
                     >
                       <input
@@ -4386,7 +4386,7 @@ export default function WorkspaceApp() {
                 <button
                   type="submit"
                   disabled={surveyLoading || !surveyQuestion.trim()}
-                  className="px-4 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer shadow-sm disabled:opacity-50 flex items-center space-x-1.5 transition-colors"
+                  className="px-4 py-2 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium cursor-pointer shadow-sm disabled:opacity-50 flex items-center space-x-1.5 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{surveyLoading ? "Broadcasting to Society..." : "Broadcast Survey"}</span>
@@ -4401,14 +4401,14 @@ export default function WorkspaceApp() {
                 <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-[#79756C] uppercase">Institutional Consensus Score</span>
-                    <span className="font-mono font-bold text-[#264D3B] text-sm">
+                    <span className="font-mono font-bold text-[#4F46E5] text-sm">
                       {surveyResult.consensus_index}% Alignment
                     </span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#F4F1E9] overflow-hidden flex">
                     <div
                       style={{ width: `${(surveyResult.sentiment_breakdown.favorable / Math.max(1, surveyResult.total_queried)) * 100}%` }}
-                      className="bg-[#264D3B] h-full"
+                      className="bg-[#4F46E5] h-full"
                       title="Favorable"
                     />
                     <div
@@ -4423,7 +4423,7 @@ export default function WorkspaceApp() {
                     />
                   </div>
                   <div className="flex items-center justify-between text-[10px] font-mono text-[#79756C]">
-                    <span className="text-[#264D3B]">Favorable: {surveyResult.sentiment_breakdown.favorable}</span>
+                    <span className="text-[#4F46E5]">Favorable: {surveyResult.sentiment_breakdown.favorable}</span>
                     <span className="text-[#94671A]">Conditional: {surveyResult.sentiment_breakdown.conditional}</span>
                     <span className="text-[#ef4444]">Unfavorable: {surveyResult.sentiment_breakdown.unfavorable}</span>
                   </div>
@@ -4438,15 +4438,15 @@ export default function WorkspaceApp() {
                       <div key={idx} className="p-2.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-1 text-xs">
                         <div className="flex items-center justify-between text-[10px] font-mono">
                           <div className="flex items-center space-x-1.5">
-                            <span className="font-semibold text-[#172B27]">{resp.name}</span>
+                            <span className="font-semibold text-[#0F172A]">{resp.name}</span>
                             <span className="text-[#79756C]">({resp.role})</span>
                           </div>
                           <span className={`px-1.5 py-0.2 rounded font-mono ${
-                            isFav ? "bg-[#EAF2ED] text-[#264D3B] border border-[#264D3B]/30" :
+                            isFav ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/30" :
                             isCond ? "bg-[#292214] text-[#94671A] border border-[#94671A]/30" :
                             "bg-[#291414] text-[#ef4444] border border-[#ef4444]/30"
                           }`}>
-                            {resp.verdict} • {Math.round(resp.confidence * 100)}% Conf
+                            {resp.verdict} â€¢ {Math.round(resp.confidence * 100)}% Conf
                           </span>
                         </div>
                         <p className="text-[#303633] font-serif leading-relaxed text-[11.5px]">
@@ -4473,14 +4473,14 @@ export default function WorkspaceApp() {
 
       {/* Visual Provenance Screenshot Modal */}
       {previewSnapshot && (
-        <div className="fixed inset-0 z-50 bg-[#172B27]/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
           <div className="bg-white rounded-2xl border border-[#D6D0C3] shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-4 border-b border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono text-[#264D3B] font-bold uppercase tracking-wider block">
-                  Forensic Visual Provenance • Original Web Snapshot
+                <span className="text-[10px] font-mono text-[#4F46E5] font-bold uppercase tracking-wider block">
+                  Forensic Visual Provenance â€¢ Original Web Snapshot
                 </span>
-                <h3 className="text-sm font-serif font-bold text-[#172B27] truncate mt-0.5">
+                <h3 className="text-sm font-serif font-bold text-[#0F172A] truncate mt-0.5">
                   {previewSnapshot.title}
                 </h3>
                 {previewSnapshot.publisher && (
@@ -4491,7 +4491,7 @@ export default function WorkspaceApp() {
               </div>
               <button
                 onClick={() => setPreviewSnapshot(null)}
-                className="p-1.5 rounded-lg hover:bg-[#D6D0C3]/40 text-[#79756C] hover:text-[#172B27] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#D6D0C3]/40 text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4511,7 +4511,7 @@ export default function WorkspaceApp() {
               <span>Cryptographically verified against SEC/IR source URL</span>
               <button
                 onClick={() => setPreviewSnapshot(null)}
-                className="px-3 py-1 rounded bg-[#172B27] text-white hover:bg-[#233F3A] transition-colors cursor-pointer text-xs"
+                className="px-3 py-1 rounded bg-[#0F172A] text-white hover:bg-[#1E293B] transition-colors cursor-pointer text-xs"
               >
                 Close Inspector
               </button>
