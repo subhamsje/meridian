@@ -136,7 +136,7 @@ export function NumberTicker({
 interface AnimatedGradientBadgeProps {
   children: React.ReactNode;
   className?: string;
-  variant?: "forest" | "amber" | "emerald" | "rose";
+  variant?: "forest" | "amber" | "indigo" | "rose";
 }
 
 export function AnimatedGradientBadge({
@@ -146,9 +146,9 @@ export function AnimatedGradientBadge({
 }: AnimatedGradientBadgeProps) {
   const colorMap = {
     amber: "from-amber-500/40 via-yellow-400/20 to-amber-600/40 text-amber-200 border-amber-400/30",
-    emerald: "from-emerald-500/40 via-teal-400/20 to-emerald-600/40 text-emerald-200 border-emerald-400/30",
+    indigo: "from-[#4F46E5]/40 via-indigo-400/20 to-[#4338CA]/40 text-[#C7D2FE] border-[#818CF8]/30",
     rose: "from-rose-500/40 via-pink-400/20 to-rose-600/40 text-rose-200 border-rose-400/30",
-    forest: "from-emerald-800/40 via-[#0F172A] to-emerald-900/40 text-[#F4F1E9] border-emerald-600/30"
+    forest: "from-[#0F172A]/40 via-[#0F172A] to-[#0F172A]/40 text-[#F4F1E9] border-[#818CF8]/30"
   };
 
   return (

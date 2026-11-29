@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #172B27;
+  --color-forest: #0F172A;
   --color-ivory: #F4F1E9;
   --color-stone: #D6D0C3;
   --color-stone-light: #E8E3D7;
@@ -9,15 +9,15 @@
   --color-brass: #A47B48;
   --color-brass-light: #C29B68;
   --color-brass-dark: #876233;
-  --color-sage: #526C60;
-  --color-sage-light: #728E81;
-  --color-sage-dark: #3A4F45;
+  --color-sage: #64748B;
+  --color-sage-light: #818CF8;
+  --color-sage-dark: #334155;
   --color-graphite: #303633;
   --color-graphite-light: #4A524D;
   --color-graphite-dark: #1E2220;
   --color-paper: #FFFFFF;
 
-  --color-success: #264D3B;
+  --color-success: #4F46E5;
   --color-warning: #94671A;
   --color-error: #8B2834;
   --color-neutral: #79756C;
@@ -33,9 +33,9 @@
   --surface: #FFFFFF;
   --surface-stone: #E8E3D7;
   --border-stone: #D6D0C3;
-  --forest: #172B27;
+  --forest: #0F172A;
   --brass: #A47B48;
-  --sage: #526C60;
+  --sage: #64748B;
   --graphite: #303633;
 }
 
@@ -110,7 +110,7 @@ body {
 
 /* Spotlight & Shimmer Glow Utilities */
 .shimmer-badge {
-  background: linear-gradient(110deg, #172B27, 45%, #233F3A, 55%, #172B27);
+  background: linear-gradient(110deg, #0F172A, 45%, #1E293B, 55%, #0F172A);
   background-size: 200% 100%;
   animation: shimmer 3s infinite linear;
 }
@@ -125,9 +125,9 @@ body {
 
 /* Institutional Top Navigation Bar (Deep Forest executive finish) */
 .editorial-nav-bar {
-  background: #172B27;
+  background: #0F172A;
   color: #F4F1E9;
-  border-bottom: 1px solid #233F3A;
+  border-bottom: 1px solid #1E293B;
   box-shadow: 0 1px 3px rgba(23, 43, 39, 0.08);
 }
 
@@ -136,7 +136,7 @@ body {
   background: rgba(244, 241, 233, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #172B27;
+  color: #0F172A;
   border-bottom: 1px solid #D6D0C3;
 }
 
@@ -218,30 +218,30 @@ body {
 
 /* Deep Forest Surface (Executive cards, high-contrast summaries) */
 .surface-forest {
-  background: #172B27;
+  background: #0F172A;
   color: #F4F1E9;
-  border: 1px solid #233F3A;
+  border: 1px solid #1E293B;
 }
 
 /* Editorial Button - Primary */
 .btn-editorial-primary {
-  background: #172B27;
+  background: #0F172A;
   color: #FFFFFF;
-  border: 1px solid #172B27;
+  border: 1px solid #0F172A;
   border-radius: 4px;
   font-family: var(--font-sans);
   font-weight: 500;
   transition: all 0.15s ease;
 }
 .btn-editorial-primary:hover {
-  background: #233F3A;
-  border-color: #233F3A;
+  background: #1E293B;
+  border-color: #1E293B;
 }
 
 /* Editorial Button - Secondary */
 .btn-editorial-secondary {
   background: #FFFFFF;
-  color: #172B27;
+  color: #0F172A;
   border: 1px solid #D6D0C3;
   border-radius: 4px;
   font-family: var(--font-sans);

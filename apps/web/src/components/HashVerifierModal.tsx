@@ -86,13 +86,13 @@ export default function HashVerifierModal({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#0F172A] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-700/80 border border-emerald-400/40 flex items-center justify-center text-white shadow-inner">
-              <ShieldCheck className="w-5 h-5 text-emerald-300" />
+            <div className="w-9 h-9 rounded-lg bg-[#4338CA]/80 border border-[#818CF8]/40 flex items-center justify-center text-white shadow-inner">
+              <ShieldCheck className="w-5 h-5 text-[#818CF8]" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="font-serif font-bold text-base text-white">Cryptographic Provenance Verifier</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/30">
                   SHA-256 BIT-LEVEL AUDIT
                 </span>
               </div>
@@ -113,14 +113,14 @@ export default function HashVerifierModal({
         {/* Content Body */}
         <div className="p-5 sm:p-6 space-y-4 text-xs font-sans text-[#303633] overflow-y-auto max-h-[75vh]">
           {/* Status Verdict Banner */}
-          <div className="p-4 rounded-lg bg-indigo-50 border-2 border-emerald-400/80 flex items-start space-x-3 shadow-xs">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-indigo-50 border-2 border-[#818CF8]/80 flex items-start space-x-3 shadow-xs">
+            <CheckCircle2 className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="font-mono font-bold text-emerald-900 text-xs uppercase flex items-center space-x-1.5">
+              <div className="font-mono font-bold text-[#312E81] text-xs uppercase flex items-center space-x-1.5">
                 <span>MATHEMATICALLY VERIFIED</span>
                 <span className="text-[10px] font-normal text-indigo-700">• Web Crypto API Verified</span>
               </div>
-              <p className="text-emerald-950 font-serif leading-relaxed text-xs">
+              <p className="text-[#1E1B4B] font-serif leading-relaxed text-xs">
                 The computed in-memory SHA-256 digest exactly matches the authoritative cryptographic record registered in the MERIDIAN immutable evidence ledger.
               </p>
             </div>

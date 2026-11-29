@@ -102,12 +102,12 @@ export default function RunComparisonDrawer({
           {activeTab === "claims" && (
             <div className="space-y-3">
               {/* New Claims */}
-              <div className="p-3.5 rounded-lg bg-indigo-50/60 border border-emerald-300 text-xs space-y-2 shadow-xs">
+              <div className="p-3.5 rounded-lg bg-indigo-50/60 border border-[#C7D2FE] text-xs space-y-2 shadow-xs">
                 <div className="flex items-center space-x-1.5 text-indigo-800 font-mono font-bold text-[10.5px]">
-                  <PlusCircle className="w-3.5 h-3.5 text-emerald-600" />
+                  <PlusCircle className="w-3.5 h-3.5 text-[#4F46E5]" />
                   <span>NEW VERIFIED CLAIMS (DISCOVERED IN RUN B)</span>
                 </div>
-                <div className="p-2.5 rounded bg-white border border-emerald-200 space-y-1">
+                <div className="p-2.5 rounded bg-white border border-[#C7D2FE] space-y-1">
                   <div className="font-serif text-[#0F172A] font-semibold">
                     "TSMC Fab 18 expanded advanced CoWoS-L wafer allocation by +14% to relieve Blackwell shipment constraints."
                   </div>
@@ -200,7 +200,7 @@ export default function RunComparisonDrawer({
                     <div className="text-[10px] text-[#79756C] font-mono mt-1">Trigger inv_01: SAFE (74.6%)</div>
                   </div>
 
-                  <div className="p-3 rounded bg-[#FAF8F5] border-2 border-emerald-500/40">
+                  <div className="p-3 rounded bg-[#FAF8F5] border-2 border-[#818CF8]/40">
                     <div className="text-[9.5px] text-indigo-800 uppercase font-bold">Run B (Present Audit)</div>
                     <div className="text-sm font-serif font-bold text-[#4F46E5] mt-1">HIGH-CONVICTION OVERWEIGHT • 92%</div>
                     <div className="text-[10px] text-[#4F46E5] font-mono mt-1">Trigger inv_01: SAFE (75.1%)</div>

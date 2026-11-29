@@ -282,7 +282,7 @@ export default function TemporalGraphPlayback({
                 </div>
                 <span
                   className={`px-1.5 py-0.2 rounded text-[10px] ${
-                    rel.historical_status === "active" ? "text-emerald-400" : "text-zinc-500 line-through"
+                    rel.historical_status === "active" ? "text-[#818CF8]" : "text-zinc-500 line-through"
                   }`}
                 >
                   {rel.historical_status}

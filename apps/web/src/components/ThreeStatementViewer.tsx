@@ -181,7 +181,7 @@ export default function ThreeStatementViewer({
             <h2 className="text-base font-serif font-bold text-[#0F172A]">
               SEC XBRL Standardized 3-Statement Engine
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-emerald-300 font-bold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-[#C7D2FE] font-bold">
               100% SEC EDGAR XBRL GROUNDED
             </span>
           </div>
@@ -356,7 +356,7 @@ export default function ThreeStatementViewer({
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5 mb-1.5 text-[10px] text-[#A47B48] font-bold uppercase">
             <span>Primary SEC XBRL Fact</span>
-            <span className="text-emerald-400">AUDITED</span>
+            <span className="text-[#818CF8]">AUDITED</span>
           </div>
           <div className="text-xs font-serif font-bold text-white mb-0.5">{hoveredCell.label}</div>
           <div className="text-[10px] text-white/70 space-y-1 mt-1">
@@ -375,7 +375,7 @@ export default function ThreeStatementViewer({
           <div className="max-w-md w-full bg-white rounded-xl border border-[#D6D0C3] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-3">
               <div className="flex items-center space-x-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-5 h-5 text-[#4F46E5]" />
                 <h3 className="font-serif font-bold text-base text-[#0F172A]">SEC XBRL Primary Citation</h3>
               </div>
               <button 

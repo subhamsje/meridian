@@ -972,8 +972,8 @@ export default function WorkspaceApp() {
           <div className="mb-5 p-3.5 rounded-lg bg-[#0F172A] text-[#F4F1E9] border border-[#1E293B] shadow-sm">
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[#818CF8] font-semibold">
                   Institutional Flagship Demo
                 </span>
               </div>
@@ -1187,7 +1187,7 @@ export default function WorkspaceApp() {
                   <div key={wIdx} className="p-2 rounded bg-white border border-[#D6D0C3] shadow-xs">
                     <div className="flex items-center justify-between mb-0.5">
                       <span className="font-bold text-[#0F172A]">{w.ticker}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-indigo-800 border border-emerald-300">
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-800 border border-[#C7D2FE]">
                         {w.status}
                       </span>
                     </div>
@@ -1516,7 +1516,7 @@ export default function WorkspaceApp() {
                         ? "bg-[#0F172A] text-white font-semibold shadow-xs"
                         : "bg-[#D6D0C3]/40 text-[#79756C]"
                     }`}>
-                      {s.active && <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />}
+                      {s.active && <CheckCircle2 className="w-2.5 h-2.5 text-[#818CF8]" />}
                       <span>{s.stage}</span>
                     </span>
                     {sIdx < 4 && <ChevronRight className="w-3 h-3 text-[#79756C]/50" />}
@@ -1861,7 +1861,7 @@ export default function WorkspaceApp() {
                   <div className="p-5 rounded-xl bg-[#0E231C] text-[#F7F5EF] border border-[#1E4337] shadow-sm space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E4337] pb-3">
                       <div className="flex items-center space-x-2">
-                        <span className={`w-2.5 h-2.5 rounded-full ${isExecuting ? "bg-amber-400 animate-ping" : "bg-emerald-400"}`}></span>
+                        <span className={`w-2.5 h-2.5 rounded-full ${isExecuting ? "bg-amber-400 animate-ping" : "bg-[#4F46E5]"}`}></span>
                         <span className="font-mono text-xs uppercase tracking-wider text-[#A47B48] font-bold">
                           Autonomous Investigation Control Room
                         </span>
@@ -1945,7 +1945,7 @@ export default function WorkspaceApp() {
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-[#14392E] overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-[#B58A4F] to-emerald-400 transition-all duration-300"
+                          className="h-full bg-gradient-to-r from-[#B58A4F] to-[#818CF8] transition-all duration-300"
                           style={{ width: `${activeExecution?.progress_percentage ?? 100}%` }}
                         />
                       </div>
@@ -2433,7 +2433,7 @@ export default function WorkspaceApp() {
                                 {h.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
-                                h.status === "supported" ? "bg-emerald-100 text-indigo-800" :
+                                h.status === "supported" ? "bg-indigo-50 text-indigo-800" :
                                 h.status === "contradicted" ? "bg-red-100 text-red-800" :
                                 "bg-amber-100 text-amber-800"
                               }`}>
@@ -2514,7 +2514,7 @@ export default function WorkspaceApp() {
                             <div key={idx} className="p-3.5 rounded bg-red-50/40 border border-red-200 text-xs space-y-2">
                               <div className="flex items-center justify-between text-[10px] font-mono">
                                 <span className="font-bold text-[#8B2834]">{trig.trigger_id}</span>
-                                <span className="px-1.5 py-0.5 rounded bg-white text-indigo-800 border border-emerald-300 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-white text-indigo-800 border border-[#C7D2FE] font-bold">
                                   {trig.status?.toUpperCase()}
                                 </span>
                               </div>
@@ -2558,7 +2558,7 @@ export default function WorkspaceApp() {
                             <div className="flex items-center justify-between text-[10px] font-mono">
                               <span className="font-bold text-[#0F172A]">{s.speaker}</span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
-                                s.outcome_status === "achieved" ? "bg-emerald-100 text-indigo-800" : "bg-amber-100 text-amber-800"
+                                s.outcome_status === "achieved" ? "bg-indigo-50 text-indigo-800" : "bg-amber-100 text-amber-800"
                               }`}>
                                 {s.outcome_status?.toUpperCase()}
                               </span>
@@ -3760,7 +3760,7 @@ export default function WorkspaceApp() {
                         <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-[#0F172A] text-white"}`}>
                           NASDAQ: NVDA
                         </span>
-                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-indigo-500/30 text-emerald-300" : "bg-emerald-100 text-indigo-800"}`}>
+                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-indigo-500/30 text-[#818CF8]" : "bg-indigo-50 text-indigo-800"}`}>
                           CIK: 0001045810
                         </span>
                       </div>
@@ -3770,7 +3770,7 @@ export default function WorkspaceApp() {
                     </div>
                     <div className="shrink-0 ml-3 text-right">
                       {compTicker === "NVDA" ? (
-                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-[9px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/40 font-mono text-[9px] font-bold">
                           ACTIVE BENCHMARK
                         </span>
                       ) : (
@@ -3840,7 +3840,7 @@ export default function WorkspaceApp() {
                   {/* Confirmed Target Badge */}
                   <div className="p-2 rounded bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#4F46E5]" />
                       <span className="font-semibold text-[#0F172A]">{compName}</span>
                       {compTicker && (
                         <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-white border border-[#D6D0C3] text-[#0F172A]">
@@ -3922,7 +3922,7 @@ export default function WorkspaceApp() {
                               </span>
                             </div>
                             <div className="flex items-center space-x-2 shrink-0">
-                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-emerald-300 font-mono text-[9px]">
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-[#C7D2FE] font-mono text-[9px]">
                                 READY
                               </span>
                               <button

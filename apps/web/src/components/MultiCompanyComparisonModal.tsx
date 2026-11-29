@@ -148,7 +148,7 @@ export default function MultiCompanyComparisonModal({
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="font-serif font-bold text-base text-white">Comparative Intelligence Studio</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/30">
                   PEER BENCHMARK
                 </span>
               </div>

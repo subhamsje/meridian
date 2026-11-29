@@ -84,7 +84,7 @@ export default function ExportActionMenu({
             className="w-full text-left px-3 py-2 hover:bg-zinc-900 flex items-center justify-between transition"
           >
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+              <FileSpreadsheet className="w-4 h-4 text-[#818CF8]" />
               <div>
                 <div className="font-medium">Financial Model (.xlsx)</div>
                 <div className="text-xs text-zinc-500">6-Tab Model with Live Formulas</div>
