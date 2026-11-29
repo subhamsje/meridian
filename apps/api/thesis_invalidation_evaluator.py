@@ -15,10 +15,10 @@ from datetime import datetime
 from typing import Dict, Any, List, Optional
 from sqlalchemy.orm import Session
 
-from models import Company, Investigation
+from models import Company, Investigation, InvestigationEvent
 from extended_models import (
     InvestmentThesis, InvestmentThesisVersion,
-    MonitoringEvent, EarlyWarningAlert, CompanyWatchlist
+    MonitoringEvent, EarlyWarningAlert, InstitutionalAlert, CompanyWatchlist
 )
 
 logger = logging.getLogger("meridian.thesis_evaluator")
@@ -78,8 +78,15 @@ class ThesisInvalidationEvaluator:
 
                 if matched:
                     breached_triggers.append(t_desc)
+                    if isinstance(trigger, dict):
+                        trigger["status"] = "breached"
+                        trigger["breached_at"] = datetime.utcnow().isoformat()
+                        trigger["breaching_event_id"] = event.id
 
             if breached_triggers:
+                thesis.invalidation_triggers = list(triggers)
+                from sqlalchemy.orm.attributes import flag_modified
+                flag_modified(thesis, "invalidation_triggers")
                 eval_res = cls._process_thesis_breach(thesis=thesis, event=event, breached_triggers=breached_triggers, db=db)
                 evaluations.append(eval_res)
 
@@ -162,23 +169,49 @@ class ThesisInvalidationEvaluator:
         )
         db.add(thesis_v_next)
 
-        # Create EarlyWarningAlert if watchlist is available
+        # Create EarlyWarningAlert / InstitutionalAlert if watchlist is available
         watchlist = db.query(CompanyWatchlist).filter(
             CompanyWatchlist.company_id == thesis.company_id
         ).first()
 
-        if watchlist:
-            alert = EarlyWarningAlert(
-                watchlist_id=watchlist.id,
-                company_id=thesis.company_id,
-                alert_title=f"THESIS BREACH: {thesis.thesis_title[:50]}",
-                material_change_type="thesis_invalidation_breach",
-                impact_assessment=f"Conviction downgraded from {old_conviction} to {new_conviction}. Invalidation score increased to {new_score:.2f}.",
-                suggested_investigation_mandate="Initiate emergency forensic audit and review supply chain/customer concentration exposures.",
-                evidence_source_url=event.source_url,
-                is_dismissed=False
-            )
-            db.add(alert)
+        alert = InstitutionalAlert(
+            watchlist_id=watchlist.id if watchlist else "default-surveillance-watchlist",
+            company_id=thesis.company_id,
+            alert_title=f"THESIS BREACH: {thesis.thesis_title[:50]}",
+            material_change_type="thesis_invalidation_breach",
+            impact_assessment=f"Conviction downgraded from {old_conviction} to {new_conviction}. Invalidation score increased to {new_score:.2f}.",
+            suggested_investigation_mandate="Initiate emergency forensic audit and review supply chain/customer concentration exposures.",
+            evidence_source_url=event.source_url,
+            is_dismissed=False
+        )
+        db.add(alert)
+
+        # Emit immediate thesis.invalidation_breached event to SSE stream if investigation exists
+        if thesis.investigation_id:
+            try:
+                seq_count = db.query(InvestigationEvent).filter(
+                    InvestigationEvent.investigation_id == thesis.investigation_id
+                ).count()
+                sse_event = InvestigationEvent(
+                    investigation_id=thesis.investigation_id,
+                    sequence=seq_count + 1,
+                    event_type="thesis.invalidation_breached",
+                    payload={
+                        "thesis_id": thesis.id,
+                        "version": next_version_num,
+                        "old_conviction": old_conviction,
+                        "new_conviction": new_conviction,
+                        "invalidation_score": new_score,
+                        "breached_triggers": breached_triggers,
+                        "event_id": event.id,
+                        "headline": event.headline,
+                        "source_url": event.source_url,
+                        "timestamp": datetime.utcnow().isoformat()
+                    }
+                )
+                db.add(sse_event)
+            except Exception as e:
+                logger.warning(f"Could not emit SSE thesis.invalidation_breached event: {e}")
 
         db.commit()
 

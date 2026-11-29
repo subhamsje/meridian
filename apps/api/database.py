@@ -63,6 +63,21 @@ def check_db_health() -> bool:
 
 def init_db():
     Base.metadata.create_all(bind=engine)
+    
+    # Apply pending Alembic migrations if running against PostgreSQL
+    if DATABASE_URL.startswith("postgresql") or DATABASE_URL.startswith("postgres"):
+        try:
+            from alembic.config import Config
+            from alembic import command
+            alembic_ini_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alembic.ini")
+            if os.path.exists(alembic_ini_path):
+                alembic_cfg = Config(alembic_ini_path)
+                alembic_cfg.set_main_option("sqlalchemy.url", DATABASE_URL)
+                command.upgrade(alembic_cfg, "head")
+        except Exception as e:
+            # Non-blocking migration warning in container or test envs
+            print(f"[meridian:database] Alembic migration notice: {e}")
+
     # Ensure backward-compatible column migrations for SQLite
     if DATABASE_URL.startswith("sqlite"):
         with engine.connect() as conn:
