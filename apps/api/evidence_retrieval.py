@@ -13,6 +13,7 @@ from models import (
     Source, EvidenceItem, SourceSnapshot, EvidenceRetrieval,
     AgentEvidenceAccess, SpecialistTask, InvestigationExecution
 )
+from hybrid_search_engine import HybridSearchEngine
 
 class SpecialistEvidenceRetrievalEngine:
     """
@@ -119,6 +120,17 @@ class SpecialistEvidenceRetrievalEngine:
         # Fallback to general verified evidence if domain filter was too narrow
         if not matched_items and all_evidence:
             matched_items = all_evidence[:3]
+
+        # Apply Hybrid BM25 Reranking if an additional query or specific research objective is specified
+        search_query = additional_query or task.research_objective or specialist_role
+        if matched_items and search_query:
+            corpus = [{"id": ev.id, "text": ev.extracted_passage or "", "title": ev.source.title if ev.source else ""} for ev in matched_items]
+            try:
+                ranked_results = HybridSearchEngine.hybrid_search(search_query, corpus, top_k=len(matched_items))
+                ranked_id_order = {res.chunk_id: idx for idx, res in enumerate(ranked_results)}
+                matched_items.sort(key=lambda x: ranked_id_order.get(x.id, 999))
+            except Exception as e:
+                pass
 
         retrieved_ids = [ev.id for ev in matched_items]
 

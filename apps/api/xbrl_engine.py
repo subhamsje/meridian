@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from sec_xbrl_provider import SECXBRLProvider
 from financial_math_engine import FinancialMathEngine
+from duckdb_analytics_engine import DuckDBAnalyticsEngine
 
 logger = logging.getLogger("meridian.xbrl_engine")
 
@@ -409,6 +410,15 @@ class AdvancedXBRLFinancialEngine:
             }
 
         target["ratios"] = ratios
+
+        # Optional: Enrich with DuckDB Vectorized Window Ratios if raw facts payload exists
+        raw_facts = target.get("raw_company_facts")
+        if raw_facts:
+            try:
+                duckdb_ratios = DuckDBAnalyticsEngine.get_multi_year_ratios(raw_facts)
+                target["duckdb_analytics"] = duckdb_ratios
+            except Exception as e:
+                logger.debug(f"DuckDB ratio enrichment skipped: {e}")
 
     @classmethod
     def _validate_financial_integrity(cls, target: Dict[str, Any]):

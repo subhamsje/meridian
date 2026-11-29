@@ -51,6 +51,25 @@ class ExcelFinancialExporter:
     """
 
     @classmethod
+    def generate_workbook(cls, investigation: Any, db: Any = None) -> bytes:
+        """
+        Builds the 6-tab Excel model from an Investigation ORM model or Dict.
+        """
+        if isinstance(investigation, dict):
+            stream = cls.generate_investigation_model(investigation)
+            return stream.getvalue()
+
+        company = getattr(investigation, "company", None)
+        inv_data = {
+            "company_name": getattr(company, "name", "Target Corporation"),
+            "ticker": getattr(company, "ticker", "TICKER"),
+            "core_thesis": getattr(investigation, "title", "Long-term Fundamental Conviction"),
+            "claims": []
+        }
+        stream = cls.generate_investigation_model(inv_data)
+        return stream.getvalue()
+
+    @classmethod
     def generate_investigation_model(
         cls,
         investigation_data: Dict[str, Any]

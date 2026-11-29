@@ -12,6 +12,12 @@ import re
 from typing import Dict, Any, List, Optional, Tuple
 from pydantic import BaseModel
 
+try:
+    from rank_bm25 import BM25Okapi
+    HAS_RANK_BM25 = True
+except ImportError:
+    HAS_RANK_BM25 = False
+
 class HybridRetrievalResult(BaseModel):
     chunk_id: str
     document_title: str
@@ -30,7 +36,8 @@ class HybridSearchEngine:
 
     @classmethod
     def tokenize(cls, text: str) -> List[str]:
-        return re.findall(r"\w+", text.lower())
+        # Preserves exact accounting clauses (Item 1A), alphanumeric tokens, tickers, and CIKs
+        return re.findall(r'[a-zA-Z0-9_\-\.\$]+', text.lower())
 
     @classmethod
     def compute_bm25_scores(
@@ -42,11 +49,26 @@ class HybridSearchEngine:
     ) -> List[Tuple[str, float]]:
         """
         Computes Okapi BM25 scores for candidate documents against a specific query.
+        Uses rank_bm25.BM25Okapi when installed, with deterministic fallback.
         """
         query_tokens = cls.tokenize(query)
         doc_count = len(corpus)
         if doc_count == 0 or not query_tokens:
             return []
+
+        # If rank_bm25 is available, use it directly
+        if HAS_RANK_BM25:
+            tokenized_corpus = [cls.tokenize(doc.get("text", "")) for doc in corpus]
+            # Handle empty token lists gracefully
+            safe_tokenized_corpus = [doc_toks if doc_toks else ["__empty__"] for doc_toks in tokenized_corpus]
+            bm25 = BM25Okapi(safe_tokenized_corpus)
+            scores = bm25.get_scores(query_tokens)
+            doc_scores = [
+                (corpus[idx].get("id", str(idx)), round(float(scores[idx]), 4))
+                for idx in range(doc_count)
+            ]
+            doc_scores.sort(key=lambda x: x[1], reverse=True)
+            return doc_scores
 
         doc_lengths = [len(cls.tokenize(doc.get("text", ""))) for doc in corpus]
         avg_dl = sum(doc_lengths) / doc_count if doc_count > 0 else 1.0

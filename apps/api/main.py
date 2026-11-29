@@ -895,7 +895,7 @@ async def discover_companies(
     if not q or not q.strip():
         return []
     candidates = await CompanyDiscoveryEngine.discover(q)
-    return [c.dict() for c in candidates]
+    return [c.model_dump() if hasattr(c, "model_dump") else c.dict() for c in candidates]
 
 @app.post("/api/v1/companies/resolve")
 def resolve_company_entity(
@@ -1921,9 +1921,29 @@ def get_corporate_graph(
             "evidence_id": r.evidence_id
         })
 
+    nodes_list = list(nodes_dict.values())
+
+    # Compute NetworkX Centrality & Bottlenecks
+    try:
+        from networkx_graph_analyzer import NetworkXGraphAnalyzer
+        graph_analytics = NetworkXGraphAnalyzer.analyze_centrality_and_bottlenecks(
+            nodes=nodes_list,
+            edges=edges,
+            target_company_id=inv.company.id
+        )
+        # Attach centrality scores directly into node items
+        node_scores = graph_analytics.get("nodes_analysis", {})
+        for n in nodes_list:
+            if n["id"] in node_scores:
+                n.update(node_scores[n["id"]])
+    except Exception as e:
+        logger.warning(f"NetworkX graph analysis skipped: {e}")
+        graph_analytics = {}
+
     return {
-        "nodes": list(nodes_dict.values()),
-        "edges": edges
+        "nodes": nodes_list,
+        "edges": edges,
+        "analytics": graph_analytics
     }
 
 @app.get("/api/v1/investigations/{id}/events")
