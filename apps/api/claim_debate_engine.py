@@ -61,24 +61,31 @@ class ClaimDrivenDebateEngine:
         reasoning = ""
         missing_info = ""
 
+        # Force challenging agent to cite specific contradicting evidence IDs
+        cited_evidence_desc = ""
+        if counter_evidence:
+            ev = counter_evidence[0]
+            loc = ev.location_reference or "SEC Filing Disclosure"
+            cited_evidence_desc = f" Contradicted by primary evidence [{ev.id[:8]}] ({loc}): '{ev.extracted_passage[:140]}...'."
+
         if target_claim.category in ["financial_performance", "accounting_consistency"]:
             ch_type = "inconsistent_reporting_periods"
-            issue_desc = "Revenue recognition timing and customer cohort concentration mask quarter-over-quarter billing variability."
+            issue_desc = f"Revenue recognition timing and customer cohort concentration mask quarter-over-quarter billing variability.{cited_evidence_desc}"
             reasoning = f"Claim '{target_claim.statement[:80]}...' asserts structural solvency but fails to account for lengthening enterprise procurement lead times."
             missing_info = "Detailed customer renewal rates and unbilled receivable aging schedule."
         elif target_claim.category == "customer_demand":
             ch_type = "biased_assumption"
-            issue_desc = "Assumes high Net Revenue Retention without accounting for seat count saturation in mature customer accounts."
+            issue_desc = f"Assumes high Net Revenue Retention without accounting for seat count saturation in mature customer accounts.{cited_evidence_desc}"
             reasoning = "NRR figures can be artificially inflated by price increases rather than organic workload expansion."
             missing_info = "Gross logo retention vs net expansion revenue breakdown."
         elif target_claim.category == "competitive_advantage":
             ch_type = "alternative_explanation"
-            issue_desc = "Switching costs may stem from legacy integration inertia rather than genuine proprietary software advantage."
+            issue_desc = f"Switching costs may stem from legacy integration inertia rather than genuine proprietary software advantage.{cited_evidence_desc}"
             reasoning = "Hyperscalers (AWS/Azure) are subsidizing competitive microservices that threaten commercial margins."
             missing_info = "Competitive win/loss ratio data against native cloud service offerings."
         else:
             ch_type = "contradictory_evidence"
-            issue_desc = "Documentary disclosures identify procurement delays and macro friction that contradict the proposed growth thesis."
+            issue_desc = f"Documentary disclosures identify procurement delays and macro friction that contradict the proposed growth thesis.{cited_evidence_desc}"
             reasoning = "The claim overstates operational defensibility under adverse macroeconomic shock conditions."
             missing_info = "Sensitivity analysis of customer procurement budgets."
 
