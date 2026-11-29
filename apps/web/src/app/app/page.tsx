@@ -1254,12 +1254,12 @@ export default function WorkspaceApp() {
       <main className="flex-1 flex flex-col overflow-hidden bg-[#F4F1E9]">
         {invDetail ? (
           <>
-            {/* Header: Title, Live Counters & Playback Controls */}
-            <header className="h-14 sm:h-16 border-b border-[#D6D0C3] px-3 sm:px-6 flex items-center justify-between bg-white shrink-0">
+            {/* Header: Title, Live Counters & Playback Controls with Unified Glassmorphism */}
+            <header className="meridian-glass-nav-light h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-40 backdrop-blur-xl">
               <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
                 <button
                   onClick={() => setMobileSidebarOpen(true)}
-                  className="lg:hidden p-1.5 rounded text-[#79756C] hover:text-[#303633] hover:bg-[#F4F1E9] transition-colors cursor-pointer shrink-0"
+                  className="lg:hidden p-1.5 rounded-lg text-[#79756C] hover:text-[#303633] glass-pill-light transition-colors cursor-pointer shrink-0"
                   aria-label="Toggle Navigation Drawer"
                 >
                   <Menu className="w-5 h-5" />
@@ -1269,31 +1269,31 @@ export default function WorkspaceApp() {
                     <h1 className="text-sm sm:text-base font-serif font-bold text-[#172B27] truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
                       {invDetail.title}
                     </h1>
-                    <span className={`text-[9px] sm:text-[10px] font-mono uppercase px-1.5 sm:px-2 py-0.5 rounded border shrink-0 ${
+                    <span className={`text-[9px] sm:text-[10px] font-mono uppercase px-2 py-0.5 rounded-full shrink-0 ${
                       invDetail.status === "COMPLETED"
-                        ? "bg-[#EAF2ED] text-[#264D3B] border-[#264D3B]/30"
-                        : "bg-[#EEF3F0] text-[#A47B48] border-[#A47B48]/30 animate-pulse"
+                        ? "bg-[#264D3B]/10 text-[#264D3B] border border-[#264D3B]/25"
+                        : "bg-[#A47B48]/10 text-[#A47B48] border border-[#A47B48]/30 animate-pulse"
                     }`}>
                       {invDetail.status}
                     </span>
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#79756C] font-mono flex items-center space-x-1.5 sm:space-x-2 mt-0.5 truncate">
-                    <span>{invDetail.debate_mode || "Adversarial"}</span>
+                  <div className="text-[10px] sm:text-[11px] text-[#79756C] font-mono flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
+                    <span className="glass-pill-light px-2 py-0.5 rounded text-[10px] font-mono">{invDetail.debate_mode || "Adversarial"}</span>
                     <span>•</span>
-                    <span>{societyAgents.length} Agents</span>
+                    <span className="font-semibold text-[#172B27]">{societyAgents.length} Agents</span>
                     <span className="hidden sm:inline">•</span>
                     <span className="hidden sm:inline">{interactions.length} Interactions</span>
                     <span className="hidden md:inline">•</span>
-                    <span className="hidden md:inline">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
+                    <span className="hidden md:inline font-mono text-[#264D3B] font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
                   </div>
                 </div>
               </div>
 
               {/* Action Controls */}
-              <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
+              <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
                 <button
                   onClick={() => setShowGodViewModal(true)}
-                  className="px-2 sm:px-3 py-1.5 rounded bg-[#F4F1E9] hover:bg-[#282d35] text-[#94671A] border border-[#94671A]/40 text-xs font-mono flex items-center space-x-1 cursor-pointer shadow-sm"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#94671A] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="God-View Inject Exogenous Event"
                 >
                   <Zap className="w-3.5 h-3.5 shrink-0" />
@@ -1302,7 +1302,7 @@ export default function WorkspaceApp() {
 
                 <button
                   onClick={() => setShowInterviewModal(true)}
-                  className="px-2 sm:px-3 py-1.5 rounded bg-[#F4F1E9] hover:bg-[#282d35] text-[#A47B48] border border-[#A47B48]/40 text-xs font-mono flex items-center space-x-1 cursor-pointer shadow-sm"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#A47B48] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="1-on-1 Specialist Interview"
                 >
                   <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -1314,7 +1314,7 @@ export default function WorkspaceApp() {
                     setShowSurveyModal(true);
                     setSurveyResult(null);
                   }}
-                  className="px-2 sm:px-3 py-1.5 rounded bg-[#F4F1E9] hover:bg-[#282d35] text-[#264D3B] border border-[#264D3B]/40 text-xs font-mono flex items-center space-x-1 cursor-pointer shadow-sm"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#264D3B] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Broadcast Survey to All Specialists"
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" />
@@ -1324,10 +1324,10 @@ export default function WorkspaceApp() {
                 <button
                   onClick={() => handleRunInvestigation(false)}
                   disabled={isExecuting}
-                  className={`px-3 sm:px-4 py-1.5 rounded font-mono text-xs font-semibold flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all shrink-0 ${
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg font-mono text-xs font-semibold flex items-center space-x-1.5 cursor-pointer shadow-md transition-all shrink-0 ${
                     isExecuting
                       ? "bg-[#A47B48] text-white animate-pulse"
-                      : "bg-[#172B27] hover:bg-[#233F3A] text-white active:scale-95"
+                      : "bg-[#172B27] hover:bg-[#233F3A] text-white active:scale-95 shadow-black/10"
                   }`}
                   title="Launch End-to-End Autonomous Multi-Agent Investigation"
                 >
@@ -1348,7 +1348,7 @@ export default function WorkspaceApp() {
                 {isExecuting && (
                   <button
                     onClick={handleCancelExecution}
-                    className="px-2.5 sm:px-3 py-1.5 rounded bg-red-800/90 hover:bg-red-900 text-white font-mono text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-800/90 hover:bg-red-900 text-white font-mono text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
                     title="Abort Active Investigation Execution"
                   >
                     <Pause className="w-3.5 h-3.5 shrink-0" />
@@ -1359,7 +1359,7 @@ export default function WorkspaceApp() {
             </header>
 
             {/* Sub-Header Tabs with Responsive Horizontal Scroll */}
-            <div className="h-10 border-b border-[#D6D0C3] px-3 sm:px-6 bg-[#F4F1E9] flex items-center justify-between text-xs shrink-0 overflow-x-auto scrollbar-none">
+            <div className="h-11 border-b border-[#D6D0C3]/60 px-3 sm:px-6 bg-[#F4F1E9]/80 backdrop-blur-md flex items-center justify-between text-xs shrink-0 overflow-x-auto scrollbar-none">
               <div className="flex items-center space-x-1 shrink-0">
                 {[
                   { key: "overview", label: "Overview", icon: LayoutDashboard },

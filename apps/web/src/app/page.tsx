@@ -48,21 +48,21 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
       {/* =========================================================================
-          TOP INSTITUTIONAL NAVIGATION (Executive Forest & Gold Masthead)
+          TOP INSTITUTIONAL NAVIGATION (Unified VisionOS Liquid Glass)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#0B1E18]/95 text-[#F7F5EF] border-b border-[#1C4135] shadow-lg backdrop-blur-xl h-16 transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 meridian-glass-nav h-16 transition-all">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
           {/* Masthead Logo & Institutional Indicator */}
           <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[4px] bg-[#14392E] border border-[#B58A4F]/80 flex items-center justify-center font-serif font-bold text-[#F7F5EF] text-xs sm:text-sm shadow-inner group-hover:border-[#E5B842] transition-colors">
+              <div className="w-8 h-8 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white shadow-inner group-hover:border-[#E5B842] transition-colors">
                 M
               </div>
               <span className="font-serif font-extrabold text-sm sm:text-base tracking-[0.2em] uppercase text-[#F7F5EF] group-hover:text-white transition-colors">
                 MERIDIAN
               </span>
             </Link>
-            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-[#224A3D] text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
+            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-white/10 text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
               <span className="tracking-widest uppercase font-semibold">Institutional Intelligence</span>
             </div>
@@ -95,18 +95,18 @@ export default function LandingPage() {
             </Link>
           </nav>
 
-          {/* Action CTAs & Mobile Hamburger — Fully Visible & Non-Overflowing */}
+          {/* Action CTAs & Mobile Hamburger — Unified Glass System */}
           <div className="flex items-center space-x-2 shrink-0">
             <Link 
               href="/demo"
-              className="hidden sm:inline-flex whitespace-nowrap text-xs px-2.5 sm:px-3 py-1.5 rounded-[4px] bg-[#14392E] hover:bg-[#1C4D3E] text-[#F7F5EF] border border-[#B58A4F]/70 font-mono transition-all items-center space-x-1.5 shadow-xs hover:border-[#E5B842] shrink-0"
+              className="hidden sm:inline-flex whitespace-nowrap text-xs px-3.5 py-1.5 rounded-[6px] glass-pill text-[#F7F5EF] font-mono transition-all items-center space-x-1.5 hover:border-[#E5B842] shrink-0"
             >
               <span>Demo</span>
               <ArrowRight className="w-3 h-3 text-[#B58A4F]" />
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-3 sm:px-3.5 py-1.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
+              className="whitespace-nowrap text-xs px-3.5 sm:px-4 py-1.5 rounded-[6px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
             >
               <span className="hidden sm:inline">Launch Workspace</span>
               <span className="sm:hidden">Workspace</span>
@@ -114,7 +114,7 @@ export default function LandingPage() {
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-1.5 rounded-[4px] text-[#D6D0C3] hover:text-white hover:bg-[#14392E] transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-1.5 rounded-[6px] text-[#D6D0C3] hover:text-white glass-pill transition-colors cursor-pointer shrink-0"
               aria-label="Toggle mobile navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

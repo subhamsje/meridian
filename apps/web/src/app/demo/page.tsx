@@ -549,13 +549,13 @@ export default function FlagshipDemoPage() {
 
   return (
     <div className="app-shell bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
-      {/* GLOBAL TOP NAVIGATION — Ultra-Transparent Liquid Glass Navigation Bar (Apple visionOS / macOS inspired) */}
-      <header className="fixed top-3 inset-x-0 z-40 px-3 md:px-6 select-none pointer-events-none">
-        <div className="h-12 px-3 sm:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] liquid-glass-nav pointer-events-auto">
+      {/* GLOBAL TOP NAVIGATION — Unified Glassmorphism System */}
+      <header className="fixed top-2.5 inset-x-0 z-40 px-3 md:px-6 select-none pointer-events-none">
+        <div className="h-14 px-3 sm:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] meridian-glass-nav rounded-[10px] pointer-events-auto">
           {/* Brand & Corporate Identity Group */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-serif font-bold text-white text-[11px] group-hover:bg-white/20 transition-all shadow-inner">
+              <div className="w-7 h-7 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white text-xs group-hover:border-[#E5B842] transition-all shadow-inner">
                 M
               </div>
               <span className="font-serif font-bold text-xs tracking-wider uppercase text-white/95 group-hover:text-white transition-colors">
@@ -572,7 +572,7 @@ export default function FlagshipDemoPage() {
                   ({demoData?.company?.ticker ? `NASDAQ: ${demoData.company.ticker}` : "NASDAQ: NVDA"})
                 </span>
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/15 text-white/80">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full glass-pill text-white/90">
                 CIK: {demoData?.company?.cik || "0001045810"}
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1.5">
@@ -583,7 +583,7 @@ export default function FlagshipDemoPage() {
 
               {/* Multi-Model Intelligence Engine Status Badge */}
               <div 
-                className="hidden 2xl:flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-black/35 border border-white/15 text-[10px] font-mono text-white/90 shadow-xs"
+                className="hidden 2xl:flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full glass-pill text-[10px] font-mono text-white/90 shadow-xs"
                 title={`LiteLLM Multi-Model Engine: ${providersData?.execution_mode || "Active"} • Default: ${providersData?.active_default_model || "gpt-4o-mini"}`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
@@ -612,12 +612,12 @@ export default function FlagshipDemoPage() {
                   onClick={() => setCurrentStage(item.stage as any)}
                   className={`px-2 sm:px-2.5 2xl:px-3 py-1 text-xs font-medium transition-all flex items-center space-x-1.5 cursor-pointer rounded-full ${
                     isActive
-                      ? "liquid-glass-tab-active"
-                      : "liquid-glass-tab-inactive"
+                      ? "bg-[#A47B48] text-white shadow-sm font-semibold"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-blue-300" : "text-white/60"}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-amber-200" : "text-white/60"}`} />
                   <span className="hidden 2xl:inline">{item.label}</span>
                   <span className="hidden sm:inline 2xl:hidden">{item.short}</span>
                   <span className="sm:hidden">0{item.stage}</span>
@@ -630,10 +630,10 @@ export default function FlagshipDemoPage() {
           <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
             <button
               onClick={() => setShowEventDrawer(prev => !prev)}
-              className={`text-xs px-2 sm:px-2.5 py-1 font-mono flex items-center space-x-1.5 transition-all cursor-pointer rounded-full border whitespace-nowrap shrink-0 ${
+              className={`text-xs px-2.5 sm:px-3 py-1 font-mono flex items-center space-x-1.5 transition-all cursor-pointer rounded-[6px] glass-pill whitespace-nowrap shrink-0 ${
                 showEventDrawer 
                   ? "bg-blue-500/25 border-blue-400/40 text-white font-medium shadow-[0_0_12px_rgba(59,130,246,0.3)]" 
-                  : "bg-white/5 border-white/15 text-white/80 hover:bg-white/10 hover:text-white"
+                  : "text-white/80 hover:text-white"
               }`}
               title="Toggle Live Event Stream Drawer"
             >
@@ -644,10 +644,10 @@ export default function FlagshipDemoPage() {
 
             <Link
               href="/app?demo=nvda"
-              className="text-xs px-2.5 sm:px-3 py-1 font-medium transition-all flex items-center space-x-1 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-full shadow-xs backdrop-blur-md whitespace-nowrap shrink-0"
+              className="text-xs px-3 sm:px-3.5 py-1 font-semibold transition-all flex items-center space-x-1 bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] rounded-[6px] shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Workspace</span>
-              <ArrowRight className="w-3 h-3 text-white/90" />
+              <ArrowRight className="w-3 h-3 text-[#0A1C16]" />
             </Link>
           </div>
         </div>
