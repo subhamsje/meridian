@@ -50,7 +50,9 @@ import {
   Database,
   Eye,
   Trash2,
-  Loader2
+  Loader2,
+  FileCode,
+  Table
 } from "lucide-react";
 import { API_BASE, safeJson } from "@/lib/utils";
 import LivingKnowledgeGraph, { GraphNode, GraphEdge, INSTITUTIONAL_CATEGORIES } from "@/components/LivingKnowledgeGraph";
@@ -3243,13 +3245,33 @@ export default function WorkspaceApp() {
 
                     <div className="flex items-center space-x-2">
                       <a
+                        href={`${API_BASE}/investigations/${selectedInvId}/export/json`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        title="Export Structured Investigation JSON (XBRL, Claims, Graph & Dossier)"
+                      >
+                        <FileCode className="w-3.5 h-3.5 text-[#526C60]" />
+                        <span>Export JSON</span>
+                      </a>
+                      <a
+                        href={`${API_BASE}/investigations/${selectedInvId}/export/csv`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        title="Export Claims & Evidence Ledger as CSV"
+                      >
+                        <Table className="w-3.5 h-3.5 text-[#A47B48]" />
+                        <span>Export CSV</span>
+                      </a>
+                      <a
                         href={`${API_BASE}/investigations/${selectedInvId}/dossier/pdf`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-4 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-mono font-medium flex items-center space-x-2 shadow-xs transition-colors cursor-pointer"
                       >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Download Official PDF Dossier</span>
+                        <Download className="w-3.5 h-3.5 text-[#A47B48]" />
+                        <span>Official PDF</span>
                       </a>
                     </div>
                   </div>

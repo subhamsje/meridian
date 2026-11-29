@@ -51,7 +51,7 @@ export default function LandingPage() {
           TOP INSTITUTIONAL NAVIGATION (Executive Forest & Gold Masthead)
          ========================================================================= */}
       <header className="fixed top-0 inset-x-0 z-50 bg-[#0B1E18]/95 text-[#F7F5EF] border-b border-[#1C4135] shadow-lg backdrop-blur-xl h-16 transition-all">
-        <div className="w-full max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
           {/* Masthead Logo & Institutional Indicator */}
           <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
@@ -62,52 +62,41 @@ export default function LandingPage() {
                 MERIDIAN
               </span>
             </Link>
-            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-[#224A3D] text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
+            <div className="hidden xl:flex items-center space-x-1.5 pl-3 border-l border-[#224A3D] text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
               <span className="tracking-widest uppercase font-semibold">Institutional Intelligence</span>
             </div>
           </div>
 
-          {/* Institutional Navigation Links — Adaptive, Elegant, No Overflow */}
-          <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-4 2xl:space-x-5 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
+          {/* Institutional Navigation Links — Streamlined & Symmetrically Spaced */}
+          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-5 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
             <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:hidden">Thesis</span>
-              <span className="hidden 2xl:inline">Forensic Thesis</span>
+              <span className="xl:hidden">Thesis</span>
+              <span className="hidden xl:inline">Forensic Thesis</span>
             </Link>
             <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:hidden">Graph</span>
-              <span className="hidden 2xl:inline">Knowledge Graph</span>
+              <span className="xl:hidden">Graph</span>
+              <span className="hidden xl:inline">Knowledge Graph</span>
             </Link>
             <Link href="#society" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:hidden">Specialists</span>
-              <span className="hidden 2xl:inline">Specialist Society</span>
+              <span className="xl:hidden">Specialists</span>
+              <span className="hidden xl:inline">Specialist Society</span>
             </Link>
             <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:hidden">Evidence</span>
-              <span className="hidden 2xl:inline">Evidence Standard</span>
+              <span className="xl:hidden">Evidence</span>
+              <span className="hidden xl:inline">Evidence Standard</span>
             </Link>
             <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:hidden">Valuation</span>
-              <span className="hidden 2xl:inline">Valuation Engine</span>
+              <span className="xl:hidden">Valuation</span>
+              <span className="hidden xl:inline">Valuation Engine</span>
             </Link>
             <Link href="#architecture" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
               Architecture
             </Link>
-            <Link href="#tiers" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              Tiers
-            </Link>
-          </nav>
-
-          {/* Compact 4-Pillar Navigation for Mid-Screen Viewports (md to lg) */}
-          <nav className="hidden md:flex lg:hidden items-center space-x-3 text-xs font-mono text-[#D6D0C3] shrink-0">
-            <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors">Thesis</Link>
-            <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors">Graph</Link>
-            <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors">Evidence</Link>
-            <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors">Valuation</Link>
           </nav>
 
           {/* Action CTAs — Always Fully Visible */}
-          <div className="flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
             <Link 
               href="/demo"
               className="whitespace-nowrap text-xs px-3 sm:px-3.5 py-1.5 rounded-[4px] bg-[#14392E] hover:bg-[#1C4D3E] text-[#F7F5EF] border border-[#B58A4F]/70 font-mono transition-all flex items-center space-x-1.5 shadow-xs hover:border-[#E5B842] shrink-0"
@@ -117,13 +106,13 @@ export default function LandingPage() {
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-3 sm:px-4 py-1.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B42] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
+              className="whitespace-nowrap text-xs px-3 sm:px-4 py-1.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
             >
               Launch Workspace
             </Link>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
-              className="md:hidden p-1.5 rounded-[4px] text-[#D6D0C3] hover:text-white hover:bg-[#14392E] transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-1.5 rounded-[4px] text-[#D6D0C3] hover:text-white hover:bg-[#14392E] transition-colors cursor-pointer shrink-0"
               aria-label="Toggle mobile navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -159,16 +148,16 @@ export default function LandingPage() {
       {/* =========================================================================
           HERO SECTION: Institutional Editorial Typography & Warm Ivory Canvas
          ========================================================================= */}
-      <section className="relative pt-32 pb-20 px-6 max-w-7xl mx-auto w-full">
+      <section className="relative pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Subtle Architectural Grid Background */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[radial-gradient(#172B27_1px,transparent_1px)] [background-size:28px_28px]"></div>
 
-        <div className="max-w-4xl relative z-10">
+        <div className="max-w-5xl mx-auto text-center relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-[4px] border border-[#D6D0C3] bg-white text-[#172B27] text-xs font-mono mb-6 shadow-xs"
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-[4px] border border-[#D6D0C3] bg-white text-[#172B27] text-xs font-mono mb-6 shadow-xs"
           >
             <span className="w-2 h-2 rounded-full bg-[#526C60]"></span>
             <span>ENTERPRISE COMPANY INTELLIGENCE & ADVERSARIAL RESEARCH</span>
@@ -178,7 +167,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-serif tracking-tight text-[#172B27] leading-[1.12] mb-4"
+            className="text-4xl sm:text-6xl font-serif tracking-tight text-[#172B27] leading-[1.12] mb-5 max-w-4xl mx-auto"
           >
             Understand the company behind the numbers.
           </motion.h1>
@@ -187,7 +176,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-[#5C5850] leading-relaxed mb-6 max-w-3xl font-normal"
+            className="text-base sm:text-lg text-[#5C5850] leading-relaxed mb-8 max-w-3xl mx-auto font-normal"
           >
             Independent company intelligence, backed by evidence, specialist analysis, and adversarial debate.
           </motion.p>
@@ -260,18 +249,18 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-3.5"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 mb-4"
           >
             <Link 
               href="/app"
-              className="px-6 py-3 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors flex items-center justify-center space-x-2 text-xs shadow-xs"
+              className="px-6 py-3.5 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors flex items-center justify-center space-x-2 text-xs shadow-sm hover:shadow-md"
             >
               <span>Start an Investigation</span>
               <ArrowRight className="w-4 h-4 text-[#A47B48]" />
             </Link>
             <Link 
               href="/demo"
-              className="px-6 py-3 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium transition-colors text-xs flex items-center justify-center space-x-2 shadow-xs"
+              className="px-6 py-3.5 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium transition-colors text-xs flex items-center justify-center space-x-2 shadow-xs"
             >
               <span>Explore Flagship Demo (NVIDIA Corporation)</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#79756C]" />
@@ -470,7 +459,7 @@ export default function LandingPage() {
           SECTION 1: THE FORENSIC THESIS — LLMs vs Verifiable Ground Truth
          ========================================================================= */}
       <section id="process" className="py-20 border-t border-[#D6D0C3] bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">The Forensic Thesis</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -533,7 +522,7 @@ export default function LandingPage() {
           SECTION 2: DYNAMIC KNOWLEDGE GRAPH SHOWCASE
          ========================================================================= */}
       <section id="graph" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Graph Intelligence</span>
@@ -589,7 +578,7 @@ export default function LandingPage() {
           SECTION 3: MULTI-AGENT ADVERSARIAL SOCIETY & 6-ROUND DELIBERATION
          ========================================================================= */}
       <section id="society" className="py-20 border-t border-[#D6D0C3] bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Adversarial Deliberation</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -629,7 +618,7 @@ export default function LandingPage() {
           SECTION 4: EVIDENCE STANDARD & CRYPTOGRAPHIC PROVENANCE (id="provenance")
          ========================================================================= */}
       <section id="provenance" className="py-20 border-t border-[#D6D0C3] bg-white scroll-mt-14">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded-[3px] bg-[#264D3B]/10 text-[#264D3B] border border-[#264D3B]/30 font-mono text-[10px] uppercase font-bold mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -791,7 +780,7 @@ export default function LandingPage() {
           SECTION 5: FINANCIAL INTELLIGENCE & SCENARIO ANALYSIS
          ========================================================================= */}
       <section id="financials" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Deterministic Valuation & Stress Testing</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -1013,7 +1002,7 @@ export default function LandingPage() {
           SECTION 5: ENTERPRISE USE CASES
          ========================================================================= */}
       <section className="py-20 border-t border-[#D6D0C3] bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Operational Domains</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -1061,7 +1050,7 @@ export default function LandingPage() {
           SECTION 6: ARCHITECTURE & SECURITY
          ========================================================================= */}
       <section id="architecture" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Production Architecture</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -1107,7 +1096,7 @@ export default function LandingPage() {
           SECTION 7: INSTITUTIONAL TIERS
          ========================================================================= */}
       <section id="tiers" className="py-20 border-t border-[#D6D0C3] bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Deployment Models</span>
             <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
@@ -1229,7 +1218,7 @@ export default function LandingPage() {
           FINAL CALL TO ACTION & EDITORIAL FOOTER
          ========================================================================= */}
       <section className="py-24 border-t border-[#D6D0C3] bg-[#172B27] text-[#F4F1E9] relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
           <span className="text-[10px] font-mono uppercase px-3 py-1 rounded-[3px] border border-[#A47B48]/50 bg-[#233F3A] text-[#A47B48]">
             READY FOR DEPLOYMENT
           </span>
@@ -1258,7 +1247,7 @@ export default function LandingPage() {
       </section>
 
       {/* Professional Editorial Footer */}
-      <footer className="border-t border-[#233F3A] bg-[#101F1C] py-12 px-6 text-xs text-[#B8B0A0]">
+      <footer className="border-t border-[#233F3A] bg-[#101F1C] py-12 px-4 sm:px-6 lg:px-8 text-xs text-[#B8B0A0]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center space-x-3">
             <div className="w-5 h-5 rounded-[3px] bg-[#233F3A] border border-[#A47B48]/40 flex items-center justify-center font-serif font-bold text-white text-[10px]">
