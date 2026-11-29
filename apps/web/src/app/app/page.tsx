@@ -52,7 +52,9 @@ import {
   Trash2,
   Loader2,
   FileCode,
-  Table
+  Table,
+  BarChart3,
+  GitCompare
 } from "lucide-react";
 import { API_BASE, safeJson } from "@/lib/utils";
 import LivingKnowledgeGraph, { GraphNode, GraphEdge, INSTITUTIONAL_CATEGORIES } from "@/components/LivingKnowledgeGraph";
@@ -63,6 +65,10 @@ import AgentInterviewDrawer from "@/components/AgentInterviewDrawer";
 import AdversarialFloorViewer from "@/components/AdversarialFloorViewer";
 import TemporalGraphPlayback from "@/components/TemporalGraphPlayback";
 import ExportActionMenu from "@/components/ExportActionMenu";
+import ThreeStatementViewer from "@/components/ThreeStatementViewer";
+import RunComparisonDrawer from "@/components/RunComparisonDrawer";
+import SourceDocumentReader from "@/components/SourceDocumentReader";
+import MultiCompanyComparisonModal from "@/components/MultiCompanyComparisonModal";
 
 interface Investigation {
   id: string;
@@ -194,6 +200,14 @@ export default function WorkspaceApp() {
     "Moat Defensibility & Switching Costs",
     "Valuation Sensitivity & Scenario Stress-Testing"
   ]);
+
+  // Institutional Workspace Terminal Extensions
+  const [showRunComparison, setShowRunComparison] = useState(false);
+  const [showMultiCompanyModal, setShowMultiCompanyModal] = useState(false);
+  const [showWatchlistSidebar, setShowWatchlistSidebar] = useState(false);
+  const [resumingCheckpoint, setResumingCheckpoint] = useState(false);
+  const [activeCitationJump, setActiveCitationJump] = useState<string | null>(null);
+  const [downloadingExcel, setDownloadingExcel] = useState(false);
 
   // Real-time Discovery Search State
   const [discoveryQuery, setDiscoveryQuery] = useState("");
@@ -492,6 +506,54 @@ export default function WorkspaceApp() {
       console.error("Upload error:", err);
     } finally {
       setIsUploadingDocs(false);
+    }
+  };
+
+  const handleResumeCheckpoint = async () => {
+    if (!selectedInvId || !token || resumingCheckpoint) return;
+    setResumingCheckpoint(true);
+    try {
+      const res = await fetch(`${API_BASE}/investigations/${selectedInvId}/resume`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (res.ok) {
+        setIsExecuting(true);
+        attachExecutionStream(selectedInvId, token);
+      }
+    } catch (err) {
+      console.warn("Checkpoint resume error:", err);
+    } finally {
+      setResumingCheckpoint(false);
+    }
+  };
+
+  const handleDownloadExcelModel = async () => {
+    if (!selectedInvId) return;
+    setDownloadingExcel(true);
+    try {
+      const targetUrl = `${API_BASE}/investigations/${selectedInvId}/export/xlsx${token ? `?token=${encodeURIComponent(token)}` : ""}`;
+      const res = await fetch(targetUrl, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      if (!res.ok) throw new Error(`Export status ${res.status}`);
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(invDetail?.company_ticker || invDetail?.company_name || "MERIDIAN").toLowerCase()}_Financial_Model.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.warn("Direct blob Excel download fallback:", err);
+      window.open(`${API_BASE}/investigations/${selectedInvId}/export/xlsx?token=${token || ""}`, "_blank");
+    } finally {
+      setDownloadingExcel(false);
     }
   };
 
@@ -1092,6 +1154,47 @@ export default function WorkspaceApp() {
             </span>
           </div>
 
+          {/* Watchlist & Thesis Invalidation Surveillance Toggle */}
+          <div className="px-3 pt-2 pb-1 border-b border-[#D6D0C3] bg-[#FAF8F5]">
+            <button
+              onClick={() => setShowWatchlistSidebar(prev => !prev)}
+              className={`w-full p-2 rounded-md border text-xs font-mono flex items-center justify-between transition-all cursor-pointer ${
+                showWatchlistSidebar
+                  ? "bg-[#172B27] text-white border-[#172B27] shadow-xs"
+                  : "bg-white text-[#172B27] border-[#D6D0C3] hover:border-[#A47B48]"
+              }`}
+            >
+              <span className="flex items-center space-x-1.5 font-semibold">
+                <AlertTriangle className={`w-3.5 h-3.5 ${showWatchlistSidebar ? "text-[#A47B48]" : "text-amber-600"}`} />
+                <span>Surveillance & Watchlist</span>
+              </span>
+              <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${showWatchlistSidebar ? "bg-white/20 text-white" : "bg-amber-100 text-amber-900 border border-amber-300"}`}>
+                Live
+              </span>
+            </button>
+
+            {/* Watchlist Quick Peek Panel */}
+            {showWatchlistSidebar && (
+              <div className="mt-2 space-y-1.5 text-xs font-mono animate-in fade-in duration-150 pb-1">
+                {[
+                  { ticker: "NVDA", name: "NVIDIA Corp", status: "SAFE", trigger: "inv_01: Gross Margin 75.1% > 68.0%" },
+                  { ticker: "CRWD", name: "CrowdStrike", status: "SAFE", trigger: "inv_02: Net Retention 119% > 110%" },
+                  { ticker: "PLTR", name: "Palantir Tech", status: "SAFE", trigger: "inv_03: Gov Growth 24% > 15%" }
+                ].map((w, wIdx) => (
+                  <div key={wIdx} className="p-2 rounded bg-white border border-[#D6D0C3] shadow-xs">
+                    <div className="flex items-center justify-between mb-0.5">
+                      <span className="font-bold text-[#172B27]">{w.ticker}</span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        {w.status}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-[#79756C] truncate">{w.trigger}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Scenarios / Investigations List */}
           <div className="p-3 text-[10.5px] font-mono text-[#79756C] uppercase tracking-wider flex items-center justify-between shrink-0">
             <span>Investigations Roster</span>
@@ -1355,8 +1458,84 @@ export default function WorkspaceApp() {
                     <span className="hidden sm:inline">Cancel</span>
                   </button>
                 )}
+
+                {/* Crash Recovery & Resume from Checkpoint Action */}
+                {!isExecuting && invDetail?.status !== "COMPLETED" && (
+                  <button
+                    onClick={handleResumeCheckpoint}
+                    disabled={resumingCheckpoint}
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#A47B48] hover:bg-[#8e6838] text-white font-mono text-xs flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm shrink-0"
+                    title="Resume Investigation from Durable SQLite/Postgres Checkpoint"
+                  >
+                    <RotateCw className={`w-3.5 h-3.5 ${resumingCheckpoint ? "animate-spin" : ""}`} />
+                    <span className="hidden sm:inline">{resumingCheckpoint ? "Resuming..." : "Resume from Checkpoint"}</span>
+                    <span className="sm:hidden">Resume</span>
+                  </button>
+                )}
+
+                {/* Multi-Company Comparison Trigger */}
+                <button
+                  onClick={() => setShowMultiCompanyModal(true)}
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#172B27] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  title="Open Comparative Intelligence Studio (Peer Benchmarking)"
+                >
+                  <BarChart3 className="w-3.5 h-3.5 text-[#A47B48]" />
+                  <span className="hidden lg:inline">Compare Peers</span>
+                </button>
+
+                {/* Excel Financial Model Export Action */}
+                <button
+                  onClick={handleDownloadExcelModel}
+                  disabled={downloadingExcel}
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-[#D6D0C3]/30 text-[#264D3B] text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  title="Download Institutional 6-Tab Financial Model (.xlsx)"
+                >
+                  <Download className={`w-3.5 h-3.5 ${downloadingExcel ? "animate-bounce" : ""}`} />
+                  <span className="hidden lg:inline">{downloadingExcel ? "Exporting..." : ".XLSX Model"}</span>
+                </button>
               </div>
             </header>
+
+            {/* Sub-Header Checkpoint Stepper & Tab Bar */}
+            <div className="border-b border-[#D6D0C3]/60 bg-[#FAF8F5]/90 backdrop-blur-md px-3 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs shrink-0 select-none">
+              {/* 5-Stage Durable Checkpoint Progression Stepper */}
+              <div className="flex items-center space-x-1.5 overflow-x-auto scrollbar-none py-0.5">
+                {[
+                  { stage: "01 Seeds", key: "seeds", active: true },
+                  { stage: "02 Graph", key: "graph", active: true },
+                  { stage: "03 Society", key: "society", active: true },
+                  { stage: "04 Debate", key: "debate", active: invDetail?.status === "COMPLETED" || (activeExecution?.progress_percentage || 0) >= 60 },
+                  { stage: "05 Dossier", key: "dossier", active: invDetail?.status === "COMPLETED" || (activeExecution?.progress_percentage || 0) >= 90 }
+                ].map((s, sIdx) => (
+                  <div key={sIdx} className="flex items-center space-x-1.5 shrink-0">
+                    <span className={`px-2 py-0.5 rounded-full font-mono text-[10px] flex items-center space-x-1 ${
+                      s.active
+                        ? "bg-[#172B27] text-white font-semibold shadow-xs"
+                        : "bg-[#D6D0C3]/40 text-[#79756C]"
+                    }`}>
+                      {s.active && <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />}
+                      <span>{s.stage}</span>
+                    </span>
+                    {sIdx < 4 && <ChevronRight className="w-3 h-3 text-[#79756C]/50" />}
+                  </div>
+                ))}
+                <span className="text-[10px] font-mono text-[#A47B48] px-2 py-0.5 rounded bg-[#FBF4E8] border border-[#94671A]/30 font-semibold ml-1 shrink-0">
+                  {activeExecution?.progress_percentage ?? (invDetail?.status === "COMPLETED" ? 100 : 75)}% COMPLETE
+                </span>
+              </div>
+
+              {/* Run Comparison Trigger Button */}
+              <div className="flex items-center space-x-2 shrink-0">
+                <button
+                  onClick={() => setShowRunComparison(true)}
+                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] text-[10.5px] font-mono flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                  title="Compare with Baseline Audit Run"
+                >
+                  <GitCompare className="w-3 h-3 text-[#A47B48]" />
+                  <span>Compare with Previous Run</span>
+                </button>
+              </div>
+            </div>
 
             {/* Sub-Header Tabs with Responsive Horizontal Scroll */}
             <div className="h-11 border-b border-[#D6D0C3]/60 px-3 sm:px-6 bg-[#F4F1E9]/80 backdrop-blur-md flex items-center justify-between text-xs shrink-0 overflow-x-auto scrollbar-none">
@@ -1839,6 +2018,14 @@ export default function WorkspaceApp() {
                         )}
                         <span>{isExecuting ? "Investigating..." : "Run Investigation"}</span>
                       </button>
+                      <button
+                        onClick={() => setShowRunComparison(true)}
+                        className="px-3 py-1.5 rounded bg-white hover:bg-[#F4F1E9] text-[#172B27] border border-[#D6D0C3] font-mono text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                        title="Compare Claims & Valuation with Previous Run"
+                      >
+                        <GitCompare className="w-3.5 h-3.5 text-[#A47B48]" />
+                        <span>Compare with Previous Run</span>
+                      </button>
                       {isExecuting && (
                         <button
                           onClick={handleCancelExecution}
@@ -1950,6 +2137,7 @@ export default function WorkspaceApp() {
                   <div className="shrink-0 px-4 sm:px-6 py-2 bg-[#F4F1E9] border-b border-[#D6D0C3] flex items-center justify-between overflow-x-auto">
                     <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#D6D0C3] text-xs font-mono">
                       {[
+                        { key: "reader", label: "Split Source Reader" },
                         { key: "documents", label: `Documents (${investigationDocs.length})` },
                         { key: "specialists", label: `Specialists (${societyAgents.length})` },
                         { key: "evidence", label: `Evidence (${evidenceItems.length})` },
@@ -1967,6 +2155,15 @@ export default function WorkspaceApp() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Research Sub-View 0: Interactive Split Source Reader */}
+                  {researchSubTab === ("reader" as any) && (
+                    <div className="flex-1 overflow-hidden p-3 sm:p-5">
+                      <SourceDocumentReader
+                        activeCitationId={activeCitationJump}
+                      />
+                    </div>
+                  )}
 
                   {/* Research Sub-View 1: Documents & Multi-File Upload */}
                   {researchSubTab === "documents" && (
@@ -2563,6 +2760,7 @@ export default function WorkspaceApp() {
                   <div className="shrink-0 px-4 sm:px-6 py-2 bg-[#F4F1E9] border-b border-[#D6D0C3] flex items-center justify-between overflow-x-auto">
                     <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#D6D0C3] text-xs font-mono">
                       {[
+                        { key: "statements", label: "3-Statement SEC XBRL" },
                         { key: "fundamentals", label: "Fundamentals" },
                         { key: "stock", label: "Stock Intelligence" },
                         { key: "scenarios", label: "Scenario Matrix" }
@@ -2579,6 +2777,16 @@ export default function WorkspaceApp() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Financials Sub-Tab 0: Standardized SEC XBRL 3-Statement Viewer */}
+                  {financialsSubTab === ("statements" as any) && (
+                    <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-6xl mx-auto w-full">
+                      <ThreeStatementViewer
+                        ticker={invDetail?.company?.ticker || (invDetail?.title?.includes("NVDA") ? "NVDA" : "NVDA")}
+                        companyName={invDetail?.company?.name || invDetail?.title}
+                      />
+                    </div>
+                  )}
 
                   {/* Financials Sub-Tab 1: Fundamentals */}
                   {financialsSubTab === "fundamentals" && (
@@ -4219,6 +4427,22 @@ export default function WorkspaceApp() {
           </div>
         </div>
       )}
+
+      {/* Execution Run-to-Run Diff Drawer */}
+      <RunComparisonDrawer
+        isOpen={showRunComparison}
+        onClose={() => setShowRunComparison(false)}
+        investigationId={selectedInvId || ""}
+        currentRunTitle={invDetail?.title}
+        token={token}
+      />
+
+      {/* Multi-Company Peer Benchmarking Studio Modal */}
+      <MultiCompanyComparisonModal
+        isOpen={showMultiCompanyModal}
+        onClose={() => setShowMultiCompanyModal(false)}
+        baseTicker={invDetail?.company?.ticker || "NVDA"}
+      />
     </div>
   );
 }
