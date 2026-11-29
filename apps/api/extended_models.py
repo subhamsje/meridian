@@ -150,6 +150,9 @@ class EarlyWarningAlert(Base):
     watchlist = relationship("CompanyWatchlist")
     company = relationship("Company")
 
+# Alias for InstitutionalAlert requirement
+InstitutionalAlert = EarlyWarningAlert
+
 
 # ==============================================================================
 # PHASE 2: SEC EDGAR XBRL & NORMALIZED FINANCIAL INTELLIGENCE ENTITIES

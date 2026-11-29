@@ -83,6 +83,13 @@ async def telemetry_middleware(request, call_next):
 @app.on_event("startup")
 def on_startup():
     init_db()
+    # Start background SEC surveillance daemon if configured
+    if os.getenv("ENABLE_SURVEILLANCE_DAEMON", "false").lower() in ["true", "1"]:
+        try:
+            from sec_surveillance_daemon import SECSurveillanceDaemon
+            SECSurveillanceDaemon.get_instance().start()
+        except Exception as e:
+            print(f"[meridian:surveillance] Could not start SEC surveillance daemon: {e}")
 
 def get_authorized_investigation(
     investigation_id: str,
@@ -2524,6 +2531,88 @@ def hybrid_search_investigation_evidence(
     return {"query": query, "results": results, "total_candidates": len(documents)}
 
 # ---- Phase 5: Continuous Surveillance, Thesis Invalidation & Temporal Graph ----
+
+@app.get("/api/v1/surveillance/watchlist")
+def get_surveillance_watchlist(db: Session = Depends(get_db)):
+    """
+    Returns all monitored entities with last polled timestamps and recent events.
+    """
+    from sec_surveillance_daemon import SECSurveillanceDaemon
+    daemon = SECSurveillanceDaemon.get_instance()
+    companies = daemon.get_monitored_companies(db)
+    
+    results = []
+    for comp in companies:
+        recent_events = db.query(MonitoringEvent).filter(
+            MonitoringEvent.company_id == comp.id
+        ).order_by(desc(MonitoringEvent.timestamp)).limit(5).all()
+        
+        watch_record = db.query(CompanyWatchlist).filter(
+            CompanyWatchlist.company_id == comp.id
+        ).first()
+
+        results.append({
+            "company_id": comp.id,
+            "company_name": comp.name,
+            "ticker": comp.ticker,
+            "is_active": watch_record.is_active if watch_record else True,
+            "last_monitored_at": watch_record.last_monitored_at.isoformat() if watch_record and watch_record.last_monitored_at else None,
+            "recent_events": [
+                {
+                    "id": ev.id,
+                    "event_type": ev.event_type,
+                    "filing_type": ev.filing_type,
+                    "headline": ev.headline,
+                    "timestamp": ev.timestamp.isoformat() if ev.timestamp else None,
+                    "sha256": ev.sha256_hash
+                } for ev in recent_events
+            ]
+        })
+    return {"watchlist": results, "count": len(results)}
+
+@app.post("/api/v1/surveillance/poll-now")
+def trigger_surveillance_poll_now():
+    """
+    Manually triggers an immediate regulatory surveillance sweep across all watchlisted companies.
+    """
+    from sec_surveillance_daemon import SECSurveillanceDaemon
+    daemon = SECSurveillanceDaemon.get_instance()
+    sweep_results = daemon.poll_all_now()
+    return sweep_results
+
+@app.get("/api/v1/surveillance/alerts")
+def get_surveillance_alerts(
+    company_id: Optional[str] = None,
+    unread_only: bool = False,
+    db: Session = Depends(get_db)
+):
+    """
+    Lists active thesis invalidation alerts and unread regulatory notifications.
+    """
+    from extended_models import EarlyWarningAlert
+    query = db.query(EarlyWarningAlert)
+    if company_id:
+        query = query.filter(EarlyWarningAlert.company_id == company_id)
+    if unread_only:
+        query = query.filter(EarlyWarningAlert.is_dismissed == False)
+    
+    alerts = query.order_by(desc(EarlyWarningAlert.created_at)).limit(50).all()
+    return {
+        "alerts": [
+            {
+                "id": a.id,
+                "company_id": a.company_id,
+                "alert_title": a.alert_title,
+                "material_change_type": a.material_change_type,
+                "impact_assessment": a.impact_assessment,
+                "suggested_investigation_mandate": a.suggested_investigation_mandate,
+                "evidence_source_url": a.evidence_source_url,
+                "is_dismissed": a.is_dismissed,
+                "created_at": a.created_at.isoformat() if a.created_at else None
+            } for a in alerts
+        ],
+        "count": len(alerts)
+    }
 
 @app.post("/api/v1/companies/{company_id}/surveillance/events")
 def ingest_surveillance_monitoring_event(
