@@ -2419,4 +2419,69 @@ def override_adjudication(
         db=db
     )
 
+# ---- Phase 4: Advanced Retrieval, Document Parsing & Research Gap Endpoints ----
+
+@app.post("/api/v1/investigations/{id}/research/gaps")
+def evaluate_investigation_research_gaps(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Evaluates evidence against the 12 core corporate dimensions, detecting knowledge gaps
+    and producing active expansion queries.
+    """
+    from research_gap_detector import ResearchGapDetector
+    from models import EvidenceItem, Claim, Investigation
+
+    inv = db.query(Investigation).filter(Investigation.id == id).first()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Investigation not found")
+
+    company_name = inv.company.name if inv.company else "Subject Entity"
+    evs = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
+    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+
+    evidence_passages = [e.extracted_passage for e in evs if e.extracted_passage]
+    claim_statements = [c.statement for c in claims if c.statement]
+
+    report = ResearchGapDetector.evaluate_investigation_evidence(
+        company_name=company_name,
+        evidence_passages=evidence_passages,
+        claims_statements=claim_statements
+    )
+    return report.model_dump()
+
+@app.post("/api/v1/investigations/{id}/research/hybrid-search")
+def hybrid_search_investigation_evidence(
+    id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Performs hybrid BM25 + dense semantic retrieval over investigation evidence items.
+    """
+    query = payload.get("query", "")
+    top_k = int(payload.get("top_k", 5))
+    if not query:
+        raise HTTPException(status_code=400, detail="Query parameter is required")
+
+    from hybrid_retrieval_engine import HybridRetrievalEngine
+    from models import EvidenceItem
+
+    evs = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
+    documents = [
+        {
+            "id": e.id,
+            "content": e.extracted_passage or "",
+            "source_tier": "sec_edgar" if "sec" in (e.location_reference or "").lower() else "investor_relations",
+            "metadata": {"location": e.location_reference}
+        }
+        for e in evs if e.extracted_passage
+    ]
+
+    engine = HybridRetrievalEngine(documents)
+    results = engine.hybrid_search(query=query, top_k=top_k)
+    return {"query": query, "results": results, "total_candidates": len(documents)}
+
+
 
