@@ -305,4 +305,37 @@ class InstitutionalMemoryRecord(Base):
     investigation = relationship("Investigation")
 
 
+class InsiderTransaction(Base):
+    __tablename__ = "insider_transactions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    reporting_owner = Column(String(200), nullable=False)
+    officer_title = Column(String(100), nullable=True) # CEO, CFO, Director, 10% Owner
+    transaction_date = Column(DateTime, nullable=False, default=datetime.utcnow)
+    transaction_code = Column(String(10), nullable=False) # P (Purchase), S (Sale), M (Option Exercise), etc.
+    is_rule_10b5_1 = Column(Boolean, default=False)
+    shares_transacted = Column(Float, nullable=False)
+    price_per_share = Column(Float, nullable=False)
+    total_value_usd = Column(Float, nullable=False)
+    shares_owned_following = Column(Float, nullable=True)
+    sec_filing_url = Column(String(500), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+class WebhookSubscription(Base):
+    __tablename__ = "webhook_subscriptions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    organization_id = Column(String(36), nullable=False, default="default-org", index=True)
+    url = Column(String(500), nullable=False)
+    secret_token = Column(String(255), nullable=True) # HMAC-SHA256 signature secret
+    event_types = Column(JSON, default=list) # e.g. ["thesis.invalidation_breached", "investigation.completed"]
+    service_type = Column(String(50), default="generic_rest") # generic_rest, slack, msteams
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    last_dispatched_at = Column(DateTime, nullable=True)
+
+
+
 
