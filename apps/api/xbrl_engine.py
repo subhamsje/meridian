@@ -16,9 +16,12 @@ import urllib.request
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+from sec_xbrl_provider import SECXBRLProvider
+from financial_math_engine import FinancialMathEngine
+
 logger = logging.getLogger("meridian.xbrl_engine")
 
-SEC_USER_AGENT = "MERIDIAN-Financial-Intelligence-Auditor/2.0 (compliance@meridian-intelligence.org)"
+SEC_USER_AGENT = SECXBRLProvider.USER_AGENT
 
 class XBRLConceptMapper:
     """
@@ -141,50 +144,14 @@ class AdvancedXBRLFinancialEngine:
         """
         Resolves SEC Central Index Key (CIK) with 10-digit zero padding from SEC EDGAR.
         """
-        clean_t = ticker.strip().upper()
-        # Direct lookup for common benchmarks
-        well_known_ciks = {
-            "NVDA": "0001045810",
-            "AAPL": "0000320193",
-            "MSFT": "0000789019",
-            "PLTR": "0001321655",
-            "GOOGL": "0001652044",
-            "GOOG": "0001652044",
-            "AMZN": "0001018724",
-            "TSLA": "0001318605"
-        }
-        if clean_t in well_known_ciks:
-            return well_known_ciks[clean_t]
-
-        try:
-            url = "https://www.sec.gov/files/company_tickers.json"
-            req = urllib.request.Request(url, headers={"User-Agent": SEC_USER_AGENT})
-            with urllib.request.urlopen(req, timeout=4.0) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                for entry in data.values():
-                    if entry.get("ticker", "").upper() == clean_t:
-                        cik_int = entry.get("cik_str")
-                        return str(cik_int).zfill(10)
-        except Exception as e:
-            logger.warning(f"Error fetching SEC company_tickers for {ticker}: {e}")
-
-        return None
+        return SECXBRLProvider.resolve_cik(ticker)
 
     @classmethod
     def fetch_sec_company_facts(cls, cik: str) -> Optional[Dict[str, Any]]:
         """
         Fetches official XBRL company facts JSON from data.sec.gov/api/xbrl/companyfacts.
         """
-        padded_cik = str(cik).zfill(10)
-        url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{padded_cik}.json"
-        req = urllib.request.Request(url, headers={"User-Agent": SEC_USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=5.0) as resp:
-                if resp.status == 200:
-                    return json.loads(resp.read().decode("utf-8"))
-        except Exception as e:
-            logger.warning(f"SEC XBRL facts fetch failed for CIK {padded_cik}: {e}")
-        return None
+        return SECXBRLProvider.get_company_facts(cik)
 
     @classmethod
     def extract_fact_value(
@@ -287,8 +254,13 @@ class AdvancedXBRLFinancialEngine:
         if not extracted_statements["income_statement"].get("revenue"):
             cls._populate_known_benchmark_facts(ticker, extracted_statements)
 
-        # Deterministic Ratios Engine
-        cls._calculate_deterministic_ratios(extracted_statements)
+        # Deterministic Ratios Engine via FinancialMathEngine
+        math_ratios = FinancialMathEngine.calculate_comprehensive_ratios(
+            income_stmt=extracted_statements["income_statement"],
+            balance_sheet=extracted_statements["balance_sheet"],
+            cash_flow_stmt=extracted_statements["cash_flow_statement"]
+        )
+        extracted_statements["ratios"] = math_ratios
 
         # Accounting Equation and Cross-Statement Integrity Validation
         cls._validate_financial_integrity(extracted_statements)

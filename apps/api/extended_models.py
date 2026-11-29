@@ -146,3 +146,65 @@ class EarlyWarningAlert(Base):
 
     watchlist = relationship("CompanyWatchlist")
     company = relationship("Company")
+
+
+# ==============================================================================
+# PHASE 2: SEC EDGAR XBRL & NORMALIZED FINANCIAL INTELLIGENCE ENTITIES
+# ==============================================================================
+
+class XBRLCompanyFact(Base):
+    __tablename__ = "xbrl_company_facts"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    cik = Column(String(10), nullable=False, index=True)
+    taxonomy = Column(String(50), nullable=False, default="us-gaap") # us-gaap, dei, ifrs-full
+    concept = Column(String(255), nullable=False, index=True)
+    canonical_concept = Column(String(100), nullable=True, index=True) # revenue, gross_profit, operating_income
+    unit = Column(String(50), nullable=False, default="USD")
+    value = Column(Float, nullable=False)
+    form = Column(String(20), nullable=False, index=True) # 10-K, 10-Q, 10-K/A
+    fiscal_year = Column(Integer, nullable=True, index=True)
+    fiscal_period = Column(String(10), nullable=True) # FY, Q1, Q2, Q3, Q4
+    start_date = Column(String(50), nullable=True)
+    end_date = Column(String(50), nullable=True)
+    filing_date = Column(String(50), nullable=True)
+    accession_number = Column(String(50), nullable=True, index=True)
+    is_restated = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+class NormalizedFinancialStatement(Base):
+    __tablename__ = "normalized_financial_statements"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    statement_type = Column(String(50), nullable=False, index=True) # income_statement, balance_sheet, cash_flow
+    form = Column(String(20), nullable=False) # 10-K, 10-Q
+    fiscal_year = Column(Integer, nullable=False, index=True)
+    fiscal_period = Column(String(10), nullable=False) # FY, Q1, Q2, Q3
+    filing_date = Column(String(50), nullable=True)
+    accession_number = Column(String(50), nullable=True)
+    line_items = Column(JSON, default=dict) # canonical normalized dictionary of values and concepts
+    is_audited = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+class FinancialRatioRecord(Base):
+    __tablename__ = "financial_ratio_records"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    fiscal_year = Column(Integer, nullable=False, index=True)
+    fiscal_period = Column(String(10), nullable=False) # FY, Q1, Q2, Q3
+    ratio_category = Column(String(50), nullable=False) # profitability, liquidity, solvency, growth, returns
+    ratio_name = Column(String(100), nullable=False, index=True) # gross_margin_pct, current_ratio, roe_pct
+    value = Column(Float, nullable=False)
+    formula = Column(String(255), nullable=False)
+    supporting_facts = Column(JSON, default=list) # SEC accession numbers and concepts
+    validation_status = Column(String(50), default="verified_gaap") # verified_gaap, derived, partial_data
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
