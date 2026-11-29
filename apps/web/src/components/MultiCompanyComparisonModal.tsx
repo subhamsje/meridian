@@ -140,7 +140,7 @@ export default function MultiCompanyComparisonModal({
         aria-label="Multi-Company Comparative Studio"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#172B27] text-white flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#0F172A] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-9 h-9 rounded-lg bg-[#A47B48] flex items-center justify-center text-white font-bold shadow-inner">
               <BarChart3 className="w-5 h-5 text-white" />
@@ -148,7 +148,7 @@ export default function MultiCompanyComparisonModal({
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="font-serif font-bold text-base text-white">Comparative Intelligence Studio</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-emerald-300 border border-emerald-400/30">
                   PEER BENCHMARK
                 </span>
               </div>
@@ -178,8 +178,8 @@ export default function MultiCompanyComparisonModal({
                   onClick={() => toggleTicker(t)}
                   className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center space-x-1 cursor-pointer transition-all border ${
                     isSelected
-                      ? "bg-[#172B27] text-white border-[#172B27] shadow-xs"
-                      : "bg-white text-[#79756C] border-[#D6D0C3] hover:border-[#172B27]"
+                      ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                      : "bg-white text-[#79756C] border-[#D6D0C3] hover:border-[#0F172A]"
                   }`}
                 >
                   <span>{t}</span>
@@ -194,7 +194,7 @@ export default function MultiCompanyComparisonModal({
             <button
               onClick={() => setActiveTab("financials")}
               className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
-                activeTab === "financials" ? "bg-[#172B27] text-white font-medium" : "text-[#79756C]"
+                activeTab === "financials" ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C]"
               }`}
             >
               Growth & Margins
@@ -202,7 +202,7 @@ export default function MultiCompanyComparisonModal({
             <button
               onClick={() => setActiveTab("valuation")}
               className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
-                activeTab === "valuation" ? "bg-[#172B27] text-white font-medium" : "text-[#79756C]"
+                activeTab === "valuation" ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C]"
               }`}
             >
               Multiples & DCF
@@ -210,7 +210,7 @@ export default function MultiCompanyComparisonModal({
             <button
               onClick={() => setActiveTab("radar")}
               className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
-                activeTab === "radar" ? "bg-[#172B27] text-white font-medium" : "text-[#79756C]"
+                activeTab === "radar" ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C]"
               }`}
             >
               Moat Radar (5-Axis)
@@ -218,7 +218,7 @@ export default function MultiCompanyComparisonModal({
             <button
               onClick={() => setActiveTab("forensic")}
               className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
-                activeTab === "forensic" ? "bg-[#172B27] text-white font-medium" : "text-[#79756C]"
+                activeTab === "forensic" ? "bg-[#0F172A] text-white font-medium" : "text-[#79756C]"
               }`}
             >
               Forensic Anomalies
@@ -234,9 +234,9 @@ export default function MultiCompanyComparisonModal({
                 <table className="w-full text-xs font-mono text-left border-collapse">
                   <thead>
                     <tr className="bg-[#FAF8F5] border-b border-[#D6D0C3] text-[#79756C] uppercase text-[10px]">
-                      <th className="py-2.5 px-4 font-semibold text-[#172B27]">Metric / Ratio</th>
+                      <th className="py-2.5 px-4 font-semibold text-[#0F172A]">Metric / Ratio</th>
                       {peers.map(p => (
-                        <th key={p.ticker} className="py-2.5 px-4 font-bold text-[#172B27] text-right">
+                        <th key={p.ticker} className="py-2.5 px-4 font-bold text-[#0F172A] text-right">
                           {p.name} ({p.ticker})
                         </th>
                       ))}
@@ -249,15 +249,15 @@ export default function MultiCompanyComparisonModal({
                     </tr>
                     <tr className="bg-[#FAF8F5]/40">
                       <td className="py-2.5 px-4 font-serif font-medium">YoY Revenue Growth Rate</td>
-                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right text-emerald-800 font-bold">{p.revGrowthYoY}</td>)}
+                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right text-indigo-800 font-bold">{p.revGrowthYoY}</td>)}
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-serif font-medium">Gross Margin %</td>
-                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right font-bold text-[#172B27]">{p.grossMargin}</td>)}
+                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right font-bold text-[#0F172A]">{p.grossMargin}</td>)}
                     </tr>
                     <tr className="bg-[#FAF8F5]/40">
                       <td className="py-2.5 px-4 font-serif font-medium">Free Cash Flow Margin %</td>
-                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right font-semibold text-[#264D3B]">{p.fcfMargin}</td>)}
+                      {peers.map(p => <td key={p.ticker} className="py-2.5 px-4 text-right font-semibold text-[#4F46E5]">{p.fcfMargin}</td>)}
                     </tr>
                   </tbody>
                 </table>
@@ -271,9 +271,9 @@ export default function MultiCompanyComparisonModal({
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
                     <tr className="bg-[#FAF8F5] border-b border-[#D6D0C3] text-[#79756C] uppercase text-[10px]">
-                      <th className="py-2.5 px-4 font-semibold text-[#172B27]">Valuation Multiple</th>
+                      <th className="py-2.5 px-4 font-semibold text-[#0F172A]">Valuation Multiple</th>
                       {peers.map(p => (
-                        <th key={p.ticker} className="py-2.5 px-4 font-bold text-[#172B27] text-right">
+                        <th key={p.ticker} className="py-2.5 px-4 font-bold text-[#0F172A] text-right">
                           {p.ticker}
                         </th>
                       ))}
@@ -300,14 +300,14 @@ export default function MultiCompanyComparisonModal({
 
           {activeTab === "radar" && (
             <div className="space-y-3 font-mono">
-              <div className="text-[10.5px] uppercase font-bold text-[#172B27] mb-2">
+              <div className="text-[10.5px] uppercase font-bold text-[#0F172A] mb-2">
                 5-Axis Competitive Moat & Resilience Scores (Scale: 0-100)
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {peers.map(p => (
                   <div key={p.ticker} className="p-3.5 rounded-lg bg-[#FAF8F5] border border-[#D6D0C3] space-y-2">
                     <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-1.5">
-                      <span className="font-bold text-[#172B27]">{p.name}</span>
+                      <span className="font-bold text-[#0F172A]">{p.name}</span>
                       <span className="text-[10px] font-bold text-[#A47B48]">{p.moatScore}/100</span>
                     </div>
                     <div className="space-y-1.5 text-[10.5px]">
@@ -332,7 +332,7 @@ export default function MultiCompanyComparisonModal({
               <div className="space-y-2">
                 {peers.map(p => (
                   <div key={p.ticker} className="p-3 rounded-lg bg-white border border-[#D6D0C3] space-y-1">
-                    <div className="font-serif font-bold text-[#172B27] text-xs">{p.name} ({p.ticker})</div>
+                    <div className="font-serif font-bold text-[#0F172A] text-xs">{p.name} ({p.ticker})</div>
                     <ul className="list-disc list-inside text-[11px] text-[#555046] font-serif">
                       {p.anomalies.map((a, aIdx) => <li key={aIdx}>{a}</li>)}
                     </ul>

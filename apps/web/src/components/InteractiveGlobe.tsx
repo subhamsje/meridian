@@ -246,7 +246,7 @@ export default function InteractiveGlobe({ className = "", size = 520 }: Interac
       for (const h of transformedHubs) {
         if (h.pz > -radius * 0.2) {
           const pulse = Math.sin(pulseTime * 2) * 2;
-          ctx.fillStyle = "#2D6A4F";
+          ctx.fillStyle = "#4F46E5";
           ctx.beginPath();
           ctx.arc(h.px, h.py, 3.5, 0, Math.PI * 2);
           ctx.fill();

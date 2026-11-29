@@ -43,7 +43,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="space-y-1 max-w-md">
-            <h4 className="font-serif font-bold text-sm text-[#172B27]">
+            <h4 className="font-serif font-bold text-sm text-[#0F172A]">
               {this.props.fallbackTitle || "Visualization Error"}
             </h4>
             <p className="text-xs text-[#5C5850] leading-relaxed">
@@ -53,7 +53,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.handleReset}
-            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium transition-colors shadow-xs"
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors shadow-xs"
             aria-label="Reload and retry visualization component"
           >
             <RefreshCw className="w-3.5 h-3.5" />

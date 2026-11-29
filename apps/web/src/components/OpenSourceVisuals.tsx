@@ -148,13 +148,13 @@ export function AnimatedGradientBadge({
     amber: "from-amber-500/40 via-yellow-400/20 to-amber-600/40 text-amber-200 border-amber-400/30",
     emerald: "from-emerald-500/40 via-teal-400/20 to-emerald-600/40 text-emerald-200 border-emerald-400/30",
     rose: "from-rose-500/40 via-pink-400/20 to-rose-600/40 text-rose-200 border-rose-400/30",
-    forest: "from-emerald-800/40 via-[#172B27] to-emerald-900/40 text-[#F4F1E9] border-emerald-600/30"
+    forest: "from-emerald-800/40 via-[#0F172A] to-emerald-900/40 text-[#F4F1E9] border-emerald-600/30"
   };
 
   return (
     <div className={`relative inline-flex overflow-hidden rounded-full p-[1px] ${className}`}>
-      <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#B58A4F_0%,#172B27_50%,#B58A4F_100%)]" />
-      <span className={`inline-flex h-full w-full cursor-default items-center justify-center rounded-full bg-[#172B27]/90 px-2.5 py-0.5 text-[10px] font-mono backdrop-blur-md ${colorMap[variant]}`}>
+      <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#B58A4F_0%,#0F172A_50%,#B58A4F_100%)]" />
+      <span className={`inline-flex h-full w-full cursor-default items-center justify-center rounded-full bg-[#0F172A]/90 px-2.5 py-0.5 text-[10px] font-mono backdrop-blur-md ${colorMap[variant]}`}>
         {children}
       </span>
     </div>
@@ -171,7 +171,7 @@ export function InteractiveDotGrid({ className = "" }: { className?: string }) {
       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="meridian-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="#172B27" />
+            <circle cx="2" cy="2" r="1" fill="#0F172A" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#meridian-dot-grid)" />

@@ -137,7 +137,7 @@ export default function DemoTourGuide({
 
   return (
     <div className="fixed bottom-10 right-4 sm:right-8 z-50 max-w-md w-full animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-      <div className="rounded-xl bg-[#172B27]/95 border-2 border-[#A47B48] backdrop-blur-xl shadow-2xl p-4 sm:p-5 text-white flex flex-col space-y-3 font-sans select-none ring-4 ring-[#A47B48]/20">
+      <div className="rounded-xl bg-[#0F172A]/95 border-2 border-[#A47B48] backdrop-blur-xl shadow-2xl p-4 sm:p-5 text-white flex flex-col space-y-3 font-sans select-none ring-4 ring-[#A47B48]/20">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center space-x-2">
@@ -178,7 +178,7 @@ export default function DemoTourGuide({
         {/* Content Body */}
         <div className="space-y-2 text-xs">
           <div className="flex items-center space-x-2">
-            <span className="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
+            <span className="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
               {step.badge}
             </span>
             <span className="text-[10.5px] text-white/50 font-mono">

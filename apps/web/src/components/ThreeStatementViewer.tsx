@@ -157,7 +157,7 @@ export default function ThreeStatementViewer({
         <div className="w-10 h-10 rounded-full bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mx-auto">
           <Info className="w-5 h-5" />
         </div>
-        <h3 className="text-base font-serif font-bold text-[#172B27]">
+        <h3 className="text-base font-serif font-bold text-[#0F172A]">
           Non-Public / Private Equity Scope
         </h3>
         <p className="text-xs text-[#5C5850] max-w-md mx-auto font-sans leading-relaxed">
@@ -165,7 +165,7 @@ export default function ThreeStatementViewer({
           For <strong>{companyName}</strong>, evaluation relies on verified disclosures, private funding rounds, and contractual evidence.
         </p>
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-[11px] font-mono text-[#79756C]">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#264D3B]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#4F46E5]" />
           <span>Alternative Forensic Grounding Active</span>
         </div>
       </div>
@@ -178,10 +178,10 @@ export default function ThreeStatementViewer({
       <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#D6D0C3] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <h2 className="text-base font-serif font-bold text-[#172B27]">
+            <h2 className="text-base font-serif font-bold text-[#0F172A]">
               SEC XBRL Standardized 3-Statement Engine
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-emerald-300 font-bold">
               100% SEC EDGAR XBRL GROUNDED
             </span>
           </div>
@@ -205,8 +205,8 @@ export default function ThreeStatementViewer({
               onClick={() => setStatementType(tab.id as any)}
               className={`px-3 py-1.5 rounded-md font-medium transition-all cursor-pointer ${
                 statementType === tab.id
-                  ? "bg-[#172B27] text-white shadow-xs font-semibold"
-                  : "text-[#79756C] hover:text-[#172B27]"
+                  ? "bg-[#0F172A] text-white shadow-xs font-semibold"
+                  : "text-[#79756C] hover:text-[#0F172A]"
               }`}
             >
               {tab.label}
@@ -219,7 +219,7 @@ export default function ThreeStatementViewer({
       <div className="rounded-xl border border-[#D6D0C3] bg-white shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center justify-center space-y-2 text-[#79756C] font-mono text-xs">
-            <Loader2 className="w-6 h-6 animate-spin text-[#172B27]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#0F172A]" />
             <span>Parsing SEC EDGAR XBRL Taxonomy via DuckDB Engine...</span>
           </div>
         ) : (
@@ -265,12 +265,12 @@ export default function ThreeStatementViewer({
                     <tr 
                       key={idx}
                       className={`hover:bg-[#FAF9F5] transition-colors ${
-                        row.isTotal ? "bg-[#FAF8F5]/60 font-bold text-[#172B27]" : "text-[#303633]"
+                        row.isTotal ? "bg-[#FAF8F5]/60 font-bold text-[#0F172A]" : "text-[#303633]"
                       }`}
                     >
                       <td className="py-2.5 px-4 font-serif text-xs">
                         <div className="flex items-center space-x-1.5">
-                          {row.isTotal && <span className="w-1.5 h-1.5 rounded-full bg-[#172B27] shrink-0"></span>}
+                          {row.isTotal && <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A] shrink-0"></span>}
                           <span>{row.label}</span>
                         </div>
                         <div className="text-[9px] font-mono text-[#79756C] mt-0.5 truncate">
@@ -279,7 +279,7 @@ export default function ThreeStatementViewer({
                       </td>
 
                       <td 
-                        className="py-2.5 px-3 text-right font-medium cursor-pointer hover:bg-emerald-50/50 hover:underline transition-colors"
+                        className="py-2.5 px-3 text-right font-medium cursor-pointer hover:bg-indigo-50/50 hover:underline transition-colors"
                         onClick={() => setSelectedCell({
                           fact: fact || { concept: rawConcept, form: "10-K", accession_number: "0001045810-26-000021", filing_date: "2026-02-25" },
                           label: row.label,
@@ -313,7 +313,7 @@ export default function ThreeStatementViewer({
 
                       <td className="py-2.5 px-3 text-right">
                         <span className={`inline-flex items-center space-x-0.5 text-[11px] font-semibold ${
-                          yoyGrowth >= 0 ? "text-[#264D3B]" : "text-rose-700"
+                          yoyGrowth >= 0 ? "text-[#4F46E5]" : "text-rose-700"
                         }`}>
                           {yoyGrowth >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                           <span>{yoyGrowth >= 0 ? "+" : ""}{yoyGrowth.toFixed(1)}%</span>
@@ -329,10 +329,10 @@ export default function ThreeStatementViewer({
                             value: val2026,
                             rawConcept
                           })}
-                          className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-[#F4F1E9] hover:bg-emerald-100 text-[#264D3B] text-[9.5px] border border-[#264D3B]/20 cursor-pointer transition-colors"
+                          className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-[#F4F1E9] hover:bg-indigo-100 text-[#4F46E5] text-[9.5px] border border-[#4F46E5]/20 cursor-pointer transition-colors"
                           title="Click to view regulatory citation details"
                         >
-                          <ShieldCheck className="w-2.5 h-2.5 text-emerald-700" />
+                          <ShieldCheck className="w-2.5 h-2.5 text-indigo-700" />
                           <span>10-K §13</span>
                         </button>
                       </td>
@@ -348,7 +348,7 @@ export default function ThreeStatementViewer({
       {/* Floating Citation Inspector Drawer / Popover when hovered */}
       {hoveredCell && !selectedCell && (
         <div 
-          className="fixed z-50 w-72 rounded-lg bg-[#172B27] text-white p-3 shadow-2xl border border-[#D6D0C3]/30 text-xs font-mono animate-in fade-in zoom-in-95 duration-150 pointer-events-none"
+          className="fixed z-50 w-72 rounded-lg bg-[#0F172A] text-white p-3 shadow-2xl border border-[#D6D0C3]/30 text-xs font-mono animate-in fade-in zoom-in-95 duration-150 pointer-events-none"
           style={{ 
             top: Math.max(10, hoveredCell.y - 120), 
             left: Math.max(10, hoveredCell.x - 140) 
@@ -376,11 +376,11 @@ export default function ThreeStatementViewer({
             <div className="flex items-center justify-between border-b border-[#D6D0C3] pb-3">
               <div className="flex items-center space-x-2">
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                <h3 className="font-serif font-bold text-base text-[#172B27]">SEC XBRL Primary Citation</h3>
+                <h3 className="font-serif font-bold text-base text-[#0F172A]">SEC XBRL Primary Citation</h3>
               </div>
               <button 
                 onClick={() => setSelectedCell(null)}
-                className="text-xs font-mono text-[#79756C] hover:text-[#172B27] p-1 cursor-pointer"
+                className="text-xs font-mono text-[#79756C] hover:text-[#0F172A] p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -388,8 +388,8 @@ export default function ThreeStatementViewer({
 
             <div className="p-3 rounded-lg bg-[#FAF8F5] border border-[#D6D0C3] space-y-1">
               <div className="text-[10px] font-mono text-[#79756C] uppercase">Line Item Description</div>
-              <div className="font-serif font-bold text-sm text-[#172B27]">{selectedCell.label}</div>
-              <div className="text-base font-bold text-emerald-800 font-mono mt-1">
+              <div className="font-serif font-bold text-sm text-[#0F172A]">{selectedCell.label}</div>
+              <div className="text-base font-bold text-indigo-800 font-mono mt-1">
                 {formatNumber(selectedCell.value)}
               </div>
             </div>
@@ -397,7 +397,7 @@ export default function ThreeStatementViewer({
             <div className="space-y-2 text-xs font-mono">
               <div className="flex justify-between py-1 border-b border-[#D6D0C3]/40">
                 <span className="text-[#79756C]">Reporting Period:</span>
-                <span className="text-[#172B27] font-semibold">{selectedCell.period} Annual 10-K</span>
+                <span className="text-[#0F172A] font-semibold">{selectedCell.period} Annual 10-K</span>
               </div>
               <div className="flex justify-between py-1 border-b border-[#D6D0C3]/40">
                 <span className="text-[#79756C]">SEC Accession Number:</span>
@@ -405,15 +405,15 @@ export default function ThreeStatementViewer({
               </div>
               <div className="flex justify-between py-1 border-b border-[#D6D0C3]/40">
                 <span className="text-[#79756C]">XBRL Taxonomy Concept:</span>
-                <span className="text-[#172B27] truncate max-w-[200px]">{selectedCell.rawConcept}</span>
+                <span className="text-[#0F172A] truncate max-w-[200px]">{selectedCell.rawConcept}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-[#D6D0C3]/40">
                 <span className="text-[#79756C]">Filing Date:</span>
-                <span className="text-[#172B27]">{selectedCell.fact.filing_date || "2026-02-25"}</span>
+                <span className="text-[#0F172A]">{selectedCell.fact.filing_date || "2026-02-25"}</span>
               </div>
               <div className="py-1">
                 <span className="text-[#79756C] block mb-1">Cryptographic Provenance (SHA-256):</span>
-                <span className="text-[10px] bg-[#F4F1E9] p-1.5 rounded block truncate font-mono text-[#264D3B] border border-[#D6D0C3]">
+                <span className="text-[10px] bg-[#F4F1E9] p-1.5 rounded block truncate font-mono text-[#4F46E5] border border-[#D6D0C3]">
                   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
                 </span>
               </div>
@@ -424,14 +424,14 @@ export default function ThreeStatementViewer({
                 href={`https://www.sec.gov/edgar/browse/?CIK=${ticker}`} 
                 target="_blank" 
                 rel="noreferrer"
-                className="px-3 py-1.5 rounded border border-[#D6D0C3] text-xs font-mono text-[#172B27] hover:bg-[#F4F1E9] flex items-center space-x-1"
+                className="px-3 py-1.5 rounded border border-[#D6D0C3] text-xs font-mono text-[#0F172A] hover:bg-[#F4F1E9] flex items-center space-x-1"
               >
                 <span>SEC EDGAR Registry</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
               <button 
                 onClick={() => setSelectedCell(null)}
-                className="px-4 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-mono font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-mono font-medium cursor-pointer"
               >
                 Close Citation
               </button>

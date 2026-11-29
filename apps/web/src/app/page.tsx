@@ -225,7 +225,7 @@ export default function LandingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full my-8 scroll-mt-24 p-2 sm:p-4 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)]"
+            className="w-full my-8 min-h-[calc(100vh-5rem)] scroll-mt-20 flex flex-col justify-center p-2 sm:p-4 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)]"
           >
             <MeridianTopology />
           </motion.div>
@@ -612,7 +612,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 1: THE FORENSIC THESIS â€” LLMs vs Verifiable Ground Truth
          ========================================================================= */}
-      <section id="process" className="py-24 border-t border-[#EAE6DE] bg-white">
+      <section id="process" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -696,7 +696,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 2: DYNAMIC KNOWLEDGE GRAPH SHOWCASE
          ========================================================================= */}
-      <section id="graph" className="py-24 border-t border-[#EAE6DE] bg-[#FBF9F4]">
+      <section id="graph" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -785,7 +785,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 3: MULTI-AGENT ADVERSARIAL SOCIETY & 6-ROUND DELIBERATION
          ========================================================================= */}
-      <section id="society" className="py-24 border-t border-[#EAE6DE] bg-white">
+      <section id="society" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -841,7 +841,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 4: EVIDENCE STANDARD & CRYPTOGRAPHIC PROVENANCE (id="provenance")
          ========================================================================= */}
-      <section id="provenance" className="py-24 border-t border-[#EAE6DE] bg-white scroll-mt-18">
+      <section id="provenance" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white scroll-mt-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -1039,7 +1039,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 5: FINANCIAL INTELLIGENCE & SCENARIO ANALYSIS
          ========================================================================= */}
-      <section id="financials" className="py-24 border-t border-[#EAE6DE] bg-[#FBF9F4]">
+      <section id="financials" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -1105,7 +1105,7 @@ export default function LandingPage() {
             }> = {
               base: {
                 title: "Base Case  Standard Equilibrium Trajectory",
-                valInr: "â‚¹3,80,358 Cr",
+                valInr: "₹3,80,358 Cr",
                 valUsd: "$45.2B",
                 horizon: "74 Months",
                 gm: "79.5%",
@@ -1116,7 +1116,7 @@ export default function LandingPage() {
               },
               bull: {
                 title: "Bull Expansion  Hyperscaler Compute Supercycle",
-                valInr: "â‚¹5,28,462 Cr",
+                valInr: "₹5,28,462 Cr",
                 valUsd: "$62.8B",
                 horizon: "Infinite (FCF+)",
                 gm: "82.0%",
@@ -1127,7 +1127,7 @@ export default function LandingPage() {
               },
               bear: {
                 title: "Bear Contraction  Regulatory Density Caps & ASIC Substitution",
-                valInr: "â‚¹2,64,231 Cr",
+                valInr: "₹2,64,231 Cr",
                 valUsd: "$31.4B",
                 horizon: "48 Months",
                 gm: "74.0%",
@@ -1138,7 +1138,7 @@ export default function LandingPage() {
               },
               stress: {
                 title: "Severe Stress Shock  Sole-Source Foundry Interruption",
-                valInr: "â‚¹1,66,617 Cr",
+                valInr: "₹1,66,617 Cr",
                 valUsd: "$19.8B",
                 horizon: "32 Months",
                 gm: "68.0%",
@@ -1220,16 +1220,16 @@ export default function LandingPage() {
                 <tr>
                   <td className="py-3.5 px-3 font-serif font-bold text-sm text-[#111815]">Implied Enterprise Valuation (INR)</td>
                   <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#EEF2FF] font-bold text-[#111815]" : "font-medium"}`}>
-                    â‚¹3,80,358 Cr <span className="text-[10px] text-[#6B726F]">($45.2B)</span>
+                    ₹3,80,358 Cr <span className="text-[10px] text-[#6B726F]">($45.2B)</span>
                   </td>
                   <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#EEF2FF] font-bold text-[#4F46E5]" : "text-[#4F46E5]"}`}>
-                    â‚¹5,28,462 Cr <span className="text-[10px] text-[#6B726F]">($62.8B)</span>
+                    ₹5,28,462 Cr <span className="text-[10px] text-[#6B726F]">($62.8B)</span>
                   </td>
                   <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#EEF2FF] font-bold text-[#D97706]" : "text-[#D97706]"}`}>
-                    â‚¹2,64,231 Cr <span className="text-[10px] text-[#6B726F]">($31.4B)</span>
+                    ₹2,64,231 Cr <span className="text-[10px] text-[#6B726F]">($31.4B)</span>
                   </td>
                   <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#EEF2FF] font-bold text-[#DC2626]" : "text-[#DC2626]"}`}>
-                    â‚¹1,66,617 Cr <span className="text-[10px] text-[#6B726F]">($19.8B)</span>
+                    ₹1,66,617 Cr <span className="text-[10px] text-[#6B726F]">($19.8B)</span>
                   </td>
                   <td className="py-3.5 px-3 text-[#6B726F]">DuckDB DCF (RBI Benchmark 84.15)</td>
                 </tr>
@@ -1260,7 +1260,7 @@ export default function LandingPage() {
               </tbody>
             </table>
             <div className="mt-5 pt-3 border-t border-[#EAE6DE] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#6B726F]">
-              <span>* All valuations presented in INR under Indian Numbering System standards (â‚¹ Lakh, â‚¹ Crore, â‚¹ Lakh Crore) at 1 USD = â‚¹84.15 benchmark exchange rate.</span>
+              <span>* All valuations presented in INR under Indian Numbering System standards (₹ Lakh, ₹ Crore, ₹ Lakh Crore) at 1 USD = ₹84.15 benchmark exchange rate.</span>
               <span className="font-semibold text-[#4F46E5]">Deterministic DuckDB OLAP Engine</span>
             </div>
           </div>
@@ -1270,7 +1270,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 6: ENTERPRISE USE CASES
          ========================================================================= */}
-      <section className="py-24 border-t border-[#EAE6DE] bg-white">
+      <section className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <div className="inline-flex items-center space-x-2 mb-3">
@@ -1321,7 +1321,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 7: ARCHITECTURE & SECURITY
          ========================================================================= */}
-      <section id="architecture" className="py-24 border-t border-[#EAE6DE] bg-[#FBF9F4]">
+      <section id="architecture" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <div className="inline-flex items-center space-x-2 mb-3">
@@ -1370,7 +1370,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 8: INSTITUTIONAL TIERS
          ========================================================================= */}
-      <section id="tiers" className="py-24 border-t border-[#EAE6DE] bg-white">
+      <section id="tiers" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <div className="inline-flex items-center space-x-2 mb-3">

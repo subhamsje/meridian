@@ -58,7 +58,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: FileText,
     x: 70,
     y: 60,
-    categoryColor: "#153B32",
+    categoryColor: "#0F172A",
     bg: "#FFFFFF",
     borderColor: "#D6D0C3",
     methodology: "Direct SEC EDGAR Ingestion & Item 8 Footnote Parsing",
@@ -74,7 +74,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: PhoneCall,
     x: 70,
     y: 130,
-    categoryColor: "#1D4D40",
+    categoryColor: "#1E293B",
     bg: "#FFFFFF",
     borderColor: "#D6D0C3",
     methodology: "Verbatim Speaker Attribution & Guidance Boundary Extraction",
@@ -90,7 +90,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: Presentation,
     x: 70,
     y: 200,
-    categoryColor: "#789487",
+    categoryColor: "#4F46E5",
     bg: "#FFFFFF",
     borderColor: "#D6D0C3",
     methodology: "Multimodal Slide & Chart Extraction",
@@ -140,9 +140,9 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: Database,
     x: 240,
     y: 200,
-    categoryColor: "#153B32",
+    categoryColor: "#0F172A",
     bg: "#FCFBF8",
-    borderColor: "#153B32",
+    borderColor: "#0F172A",
     methodology: "Deterministic Cryptographic Ingestion",
     primarySources: ["SHA-256 Content Hashing", "Zero-Copy Table Structuring", "OCR Discrepancy Reconciliation"],
     analyticalScope: "Sanitizes untrusted text against prompt-injection delimiter overrides and binds passages to immutable line offsets.",
@@ -159,7 +159,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     x: 420,
     y: 200,
     categoryColor: "#B58A4F",
-    bg: "#153B32",
+    bg: "#0F172A",
     borderColor: "#B58A4F",
     methodology: "Autonomous Task Decomposition & Budget Management",
     primarySources: ["User Mandate", "Company Archetype", "Historical Knowledge Base"],
@@ -176,9 +176,9 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: TrendingUp,
     x: 330,
     y: 70,
-    categoryColor: "#153B32",
+    categoryColor: "#0F172A",
     bg: "#FFFFFF",
-    borderColor: "#153B32",
+    borderColor: "#0F172A",
     methodology: "Deterministic OLAP Ratio & Statement Auditing",
     primarySources: ["Consolidated Financial Statements", "Cash Flow Statements", "Operating Net Income Disclosures"],
     analyticalScope: "Unit economics, gross margin durability, cash runway, and capital return thresholds (ROIC/ROE).",
@@ -242,9 +242,9 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: Layers,
     x: 630,
     y: 200,
-    categoryColor: "#789487",
+    categoryColor: "#4F46E5",
     bg: "#FCFBF8",
-    borderColor: "#789487",
+    borderColor: "#4F46E5",
     methodology: "Blind-First Epistemic Proposition Locking",
     primarySources: ["Specialist Task Outputs", "Evidence Claim Cross-References"],
     analyticalScope: "Locks independent findings into falsifiable propositions bound to immutable evidence IDs before debate begins.",
@@ -260,9 +260,9 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     icon: Scale,
     x: 770,
     y: 200,
-    categoryColor: "#153B32",
+    categoryColor: "#0F172A",
     bg: "#FCFBF8",
-    borderColor: "#153B32",
+    borderColor: "#0F172A",
     methodology: "Structured 3-Round Falsification Protocol",
     primarySources: ["Peer Rebuttals", "Counter-Evidence Ingestion", "Claim Revisions"],
     analyticalScope: "Cross-examines claims using adversarial challenge categories without majority voting.",
@@ -297,7 +297,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     x: 1050,
     y: 200,
     categoryColor: "#B58A4F",
-    bg: "#153B32",
+    bg: "#0F172A",
     borderColor: "#B58A4F",
     methodology: "Deterministic Synthesis & Standardized INR Presentation",
     primarySources: ["Execution Manifest", "Verified Evidence Registry", "Adjudicated Verdicts"],
@@ -340,7 +340,7 @@ export default function MeridianTopology() {
   return (
     <section className="relative w-full bg-[#F7F5EF] text-[#343A36] py-16 px-4 sm:px-6 lg:px-8 border-y border-[#D6D0C3]/70 overflow-hidden select-none">
       {/* Background Engineering Paper Texture Grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.06] bg-[radial-gradient(#153B32_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <div className="absolute inset-0 pointer-events-none opacity-[0.06] bg-[radial-gradient(#0F172A_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
       <div className="max-w-7xl mx-auto space-y-8 relative z-10">
         {/* =========================================================================
@@ -348,13 +348,13 @@ export default function MeridianTopology() {
            ========================================================================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#D6D0C3]">
           <div className="max-w-3xl space-y-2">
-            <div className="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-[#FCFBF8] border border-[#D6D0C3] text-[11px] font-mono tracking-wider uppercase text-[#153B32] shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#1D4D40] animate-pulse"></span>
+            <div className="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-[#FCFBF8] border border-[#D6D0C3] text-[11px] font-mono tracking-wider uppercase text-[#0F172A] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#1E293B] animate-pulse"></span>
               <span className="font-semibold">Autonomous Intelligence Topology</span>
               <span className="text-[#D6D0C3]">|</span>
-              <span className="text-[#789487]">System Operational</span>
+              <span className="text-[#4F46E5]">System Operational</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#153B32] tracking-tight leading-[1.12]">
+            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#0F172A] tracking-tight leading-[1.12]">
               From Raw Disclosures to Adjudicated Conviction.
             </h2>
             <p className="text-sm sm:text-base text-[#5C5850] font-normal leading-relaxed max-w-2xl">
@@ -376,8 +376,8 @@ export default function MeridianTopology() {
                   onClick={() => setViewMode(item.mode as ViewMode)}
                   className={`px-3 py-1 rounded transition-colors cursor-pointer ${
                     viewMode === item.mode
-                      ? "bg-[#153B32] text-[#FCFBF8] font-semibold shadow-xs"
-                      : "text-[#789487] hover:text-[#153B32]"
+                      ? "bg-[#0F172A] text-[#FCFBF8] font-semibold shadow-xs"
+                      : "text-[#4F46E5] hover:text-[#0F172A]"
                   }`}
                 >
                   {item.label}
@@ -387,7 +387,7 @@ export default function MeridianTopology() {
 
             {/* Benchmark Status Pill */}
             <div className="text-[11px] font-mono text-[#5C5850] bg-white px-3 py-1.5 rounded border border-[#D6D0C3] flex items-center space-x-2 shadow-xs">
-              <span className="font-semibold text-[#153B32]">Subject:</span>
+              <span className="font-semibold text-[#0F172A]">Subject:</span>
               <span>NVIDIA Corp (NVDA)</span>
               <span className="text-[#B58A4F] font-bold">₹2,68,43,950 Cr</span>
             </div>
@@ -399,10 +399,10 @@ export default function MeridianTopology() {
            ========================================================================= */}
         <div className="relative w-full bg-[#FCFBF8] border border-[#D6D0C3] rounded-lg shadow-sm p-4 sm:p-6 overflow-hidden">
           {/* Top Canvas Micro-Bar */}
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#789487] pb-3 border-b border-[#D6D0C3]/60 mb-2">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#4F46E5] pb-3 border-b border-[#D6D0C3]/60 mb-2">
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B58A4F]"></span>
-              <span className="font-semibold text-[#153B32]">MERIDIAN SYSTEM SCHEMATIC · v2.5</span>
+              <span className="font-semibold text-[#0F172A]">MERIDIAN SYSTEM SCHEMATIC · v2.5</span>
               <span className="hidden md:inline text-[#D6D0C3]">|</span>
               <span className="hidden md:inline">Deterministic OLAP + Adversarial Multi-Agent Engine</span>
             </div>
@@ -418,9 +418,9 @@ export default function MeridianTopology() {
                 <defs>
                   {/* Linear Gradients for Flow Connectors */}
                   <linearGradient id="streamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#789487" stopOpacity="0.3" />
+                    <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.3" />
                     <stop offset="50%" stopColor="#B58A4F" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#153B32" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#0F172A" stopOpacity="0.9" />
                   </linearGradient>
 
                   {/* Subtle Glow Filter for Central Research Director */}
@@ -453,7 +453,7 @@ export default function MeridianTopology() {
                           className="transition-colors duration-300"
                         />
                         {/* Animated Evidence Particle along the wire */}
-                        <circle r={isHighlighted ? "2.5" : "1.8"} fill={isHighlighted ? "#B58A4F" : "#1D4D40"}>
+                        <circle r={isHighlighted ? "2.5" : "1.8"} fill={isHighlighted ? "#B58A4F" : "#1E293B"}>
                           <animateMotion
                             path={pathD}
                             dur={`${2.8 + (i % 4) * 0.7}s`}
@@ -540,7 +540,7 @@ export default function MeridianTopology() {
                         y={radius + 15}
                         textAnchor="middle"
                         className={`text-[9.5px] font-mono ${
-                          isSelected ? "font-bold fill-[#153B32]" : "fill-[#5C5850]"
+                          isSelected ? "font-bold fill-[#0F172A]" : "fill-[#5C5850]"
                         }`}
                       >
                         {node.title.length > 20 ? `${node.title.slice(0, 19)}…` : node.title}
@@ -630,8 +630,8 @@ export default function MeridianTopology() {
                       onClick={() => setSelectedNode(node)}
                       className={`p-4 rounded border transition-all cursor-pointer space-y-2 select-none active:scale-[0.99] ${
                         isSelected
-                          ? "bg-[#153B32] text-white border-[#B58A4F] ring-1 ring-[#B58A4F] shadow-sm"
-                          : "bg-white text-[#172B27] border-[#D6D0C3] hover:border-[#153B32] hover:bg-[#FAF8F5]"
+                          ? "bg-[#0F172A] text-white border-[#B58A4F] ring-1 ring-[#B58A4F] shadow-sm"
+                          : "bg-white text-[#0F172A] border-[#D6D0C3] hover:border-[#0F172A] hover:bg-[#FAF8F5]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -639,13 +639,13 @@ export default function MeridianTopology() {
                           PHASE {item.step}
                         </span>
                         <span className={`text-[9px] px-1.5 py-0.5 rounded border ${
-                          isSelected ? "bg-[#1D4D40] text-[#D6D0C3] border-[#2F5E52]" : "bg-[#F7F5EF] text-[#79756C] border-[#D6D0C3]"
+                          isSelected ? "bg-[#1E293B] text-[#D6D0C3] border-[#2F5E52]" : "bg-[#F7F5EF] text-[#79756C] border-[#D6D0C3]"
                         }`}>
                           {item.badge}
                         </span>
                       </div>
                       <div className="flex items-center space-x-2 pt-1">
-                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#E5B842]" : "text-[#153B32]"}`} />
+                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#E5B842]" : "text-[#0F172A]"}`} />
                         <div className="font-serif font-bold text-sm truncate">{item.title}</div>
                       </div>
                       <p className={`text-[11px] leading-relaxed line-clamp-3 font-sans ${
@@ -665,7 +665,7 @@ export default function MeridianTopology() {
             <div className="w-full py-2 overflow-x-auto text-xs font-mono">
               <table className="w-full text-left border border-[#D6D0C3] bg-white rounded overflow-hidden">
                 <thead>
-                  <tr className="bg-[#153B32] text-[#F7F5EF] text-[10px] uppercase tracking-wider border-b border-[#233F3A]">
+                  <tr className="bg-[#0F172A] text-[#F7F5EF] text-[10px] uppercase tracking-wider border-b border-[#1E293B]">
                     <th className="py-2.5 px-3">Stage & ID</th>
                     <th className="py-2.5 px-3">System Operator / Specialist</th>
                     <th className="py-2.5 px-3">Methodology & Execution Standard</th>
@@ -683,18 +683,18 @@ export default function MeridianTopology() {
                         onClick={() => setSelectedNode(node)}
                         className={`cursor-pointer transition-colors ${
                           isSelected
-                            ? "bg-[#153B32]/10 font-semibold"
+                            ? "bg-[#0F172A]/10 font-semibold"
                             : "hover:bg-[#FAF8F5]"
                         }`}
                       >
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <span className="text-[10px] text-[#A47B48] font-bold uppercase">{node.stage}</span>
-                          <div className="text-[11px] font-bold text-[#172B27]">{node.id}</div>
+                          <div className="text-[11px] font-bold text-[#0F172A]">{node.id}</div>
                         </td>
                         <td className="py-2.5 px-3">
                           <div className="flex items-center space-x-1.5">
-                            <Icon className="w-3.5 h-3.5 text-[#153B32] shrink-0" />
-                            <span className="font-serif font-bold text-[#172B27]">{node.title}</span>
+                            <Icon className="w-3.5 h-3.5 text-[#0F172A] shrink-0" />
+                            <span className="font-serif font-bold text-[#0F172A]">{node.title}</span>
                           </div>
                           {node.subtitle && <div className="text-[10px] text-[#79756C]">{node.subtitle}</div>}
                         </td>
@@ -704,7 +704,7 @@ export default function MeridianTopology() {
                         <td className="py-2.5 px-3 text-[#5C5850]">
                           {node.primarySources.join(" • ")}
                         </td>
-                        <td className="py-2.5 px-3 font-semibold text-[#153B32]">
+                        <td className="py-2.5 px-3 font-semibold text-[#0F172A]">
                           {node.keyDeliverable}
                         </td>
                       </tr>
@@ -733,15 +733,15 @@ export default function MeridianTopology() {
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <h4 className="font-serif font-bold text-base text-[#153B32]">
+                    <h4 className="font-serif font-bold text-base text-[#0F172A]">
                       {selectedNode.title}
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F7F5EF] border border-[#D6D0C3] text-[#789487] uppercase font-semibold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F7F5EF] border border-[#D6D0C3] text-[#4F46E5] uppercase font-semibold">
                       {selectedNode.stage}
                     </span>
                   </div>
                   {selectedNode.subtitle && (
-                    <div className="text-xs text-[#789487] font-mono">{selectedNode.subtitle}</div>
+                    <div className="text-xs text-[#4F46E5] font-mono">{selectedNode.subtitle}</div>
                   )}
                 </div>
               </div>
@@ -756,13 +756,13 @@ export default function MeridianTopology() {
               <div className="font-mono text-[10px] uppercase text-[#B58A4F] font-bold">
                 Methodology & Audit Sources
               </div>
-              <div className="font-serif text-[#153B32] font-semibold">
+              <div className="font-serif text-[#0F172A] font-semibold">
                 {selectedNode.methodology}
               </div>
               <ul className="space-y-1 pt-1 text-[11px] text-[#5C5850]">
                 {selectedNode.primarySources.map((src, idx) => (
                   <li key={idx} className="flex items-start space-x-1.5">
-                    <span className="text-[#1D4D40] font-bold">↳</span>
+                    <span className="text-[#1E293B] font-bold">↳</span>
                     <span>{src}</span>
                   </li>
                 ))}
@@ -771,13 +771,13 @@ export default function MeridianTopology() {
 
             {/* Right: Key Deliverable Pill */}
             <div className="lg:border-l lg:border-[#D6D0C3] lg:pl-6 space-y-1.5 w-full lg:w-72 text-xs shrink-0">
-              <div className="font-mono text-[10px] uppercase text-[#153B32] font-bold">
+              <div className="font-mono text-[10px] uppercase text-[#0F172A] font-bold">
                 Audited System Deliverable
               </div>
-              <div className="p-2.5 rounded bg-[#F7F5EF] border border-[#D6D0C3] font-mono text-[11px] text-[#153B32] font-medium leading-relaxed">
+              <div className="p-2.5 rounded bg-[#F7F5EF] border border-[#D6D0C3] font-mono text-[11px] text-[#0F172A] font-medium leading-relaxed">
                 {selectedNode.keyDeliverable}
               </div>
-              <div className="text-[10px] text-[#789487] font-mono pt-0.5">
+              <div className="text-[10px] text-[#4F46E5] font-mono pt-0.5">
                 Cryptographic Verification Standard: Strict
               </div>
             </div>
@@ -819,12 +819,12 @@ export default function MeridianTopology() {
             return (
               <div
                 key={idx}
-                className="p-4 rounded bg-[#FCFBF8] border border-[#D6D0C3] hover:border-[#153B32] transition-colors shadow-xs space-y-2 group cursor-pointer"
+                className="p-4 rounded bg-[#FCFBF8] border border-[#D6D0C3] hover:border-[#0F172A] transition-colors shadow-xs space-y-2 group cursor-pointer"
               >
-                <div className="w-7 h-7 rounded bg-[#F7F5EF] border border-[#D6D0C3] flex items-center justify-center text-[#153B32] group-hover:bg-[#153B32] group-hover:text-white transition-colors">
+                <div className="w-7 h-7 rounded bg-[#F7F5EF] border border-[#D6D0C3] flex items-center justify-center text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-colors">
                   <Icon className="w-3.5 h-3.5" />
                 </div>
-                <div className="font-serif font-bold text-xs text-[#153B32]">
+                <div className="font-serif font-bold text-xs text-[#0F172A]">
                   {cap.title}
                 </div>
                 <p className="text-[11px] text-[#5C5850] leading-relaxed">
@@ -839,7 +839,7 @@ export default function MeridianTopology() {
             BOTTOM 6-STAGE REFINED PROCESS TIMELINE
            ========================================================================= */}
         <div className="pt-4 border-t border-[#D6D0C3]">
-          <div className="text-[10px] font-mono uppercase text-[#789487] font-bold mb-3 tracking-wider">
+          <div className="text-[10px] font-mono uppercase text-[#4F46E5] font-bold mb-3 tracking-wider">
             Sequential Evidence Flow Lifecycle
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
@@ -856,22 +856,22 @@ export default function MeridianTopology() {
                 onClick={() => setActiveTimelineStep(idx + 1)}
                 className={`p-3 rounded border transition-all cursor-pointer ${
                   activeTimelineStep === idx + 1
-                    ? "bg-[#153B32] text-[#FCFBF8] border-[#153B32] shadow-xs"
-                    : "bg-[#FCFBF8] text-[#5C5850] border-[#D6D0C3] hover:border-[#153B32]"
+                    ? "bg-[#0F172A] text-[#FCFBF8] border-[#0F172A] shadow-xs"
+                    : "bg-[#FCFBF8] text-[#5C5850] border-[#D6D0C3] hover:border-[#0F172A]"
                 }`}
               >
                 <div className="flex items-center justify-between text-[10px] font-mono mb-1">
-                  <span className={activeTimelineStep === idx + 1 ? "text-[#B58A4F] font-bold" : "text-[#789487]"}>
+                  <span className={activeTimelineStep === idx + 1 ? "text-[#B58A4F] font-bold" : "text-[#4F46E5]"}>
                     STAGE {step.num}
                   </span>
                   {activeTimelineStep === idx + 1 && (
                     <span className="w-1.5 h-1.5 rounded-full bg-[#B58A4F] animate-pulse"></span>
                   )}
                 </div>
-                <div className={`font-serif font-bold text-xs ${activeTimelineStep === idx + 1 ? "text-[#FCFBF8]" : "text-[#153B32]"}`}>
+                <div className={`font-serif font-bold text-xs ${activeTimelineStep === idx + 1 ? "text-[#FCFBF8]" : "text-[#0F172A]"}`}>
                   {step.title}
                 </div>
-                <p className={`text-[10.5px] mt-1 leading-snug ${activeTimelineStep === idx + 1 ? "text-[#D6D0C3]" : "text-[#789487]"}`}>
+                <p className={`text-[10.5px] mt-1 leading-snug ${activeTimelineStep === idx + 1 ? "text-[#D6D0C3]" : "text-[#4F46E5]"}`}>
                   {step.desc}
                 </p>
               </div>

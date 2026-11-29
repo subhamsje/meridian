@@ -34,7 +34,7 @@ function InstitutionalNodeComponent({ data, selected }: NodeProps) {
       }`}
       style={{ minWidth: "150px", maxWidth: "220px" }}
     >
-      <Handle type="target" position={Position.Top} className="!bg-[#172B27] !w-2 !h-2 !border-none" />
+      <Handle type="target" position={Position.Top} className="!bg-[#0F172A] !w-2 !h-2 !border-none" />
       <div className="flex items-center space-x-1.5 mb-1">
         <span
           className="w-2 h-2 rounded-full inline-block shrink-0"
@@ -44,7 +44,7 @@ function InstitutionalNodeComponent({ data, selected }: NodeProps) {
           {cat.label}
         </span>
       </div>
-      <div className="font-serif font-bold text-xs text-[#172B27] truncate">
+      <div className="font-serif font-bold text-xs text-[#0F172A] truncate">
         {node.label}
       </div>
       {node.sector && (
@@ -52,7 +52,7 @@ function InstitutionalNodeComponent({ data, selected }: NodeProps) {
           {node.sector} {node.ticker ? `• ${node.ticker}` : ""}
         </div>
       )}
-      <Handle type="source" position={Position.Bottom} className="!bg-[#172B27] !w-2 !h-2 !border-none" />
+      <Handle type="source" position={Position.Bottom} className="!bg-[#0F172A] !w-2 !h-2 !border-none" />
     </div>
   );
 }
@@ -246,7 +246,7 @@ function ReactFlowKnowledgeGraphInner({
           className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#303633] transition-colors cursor-pointer flex items-center space-x-1 text-xs"
           title="Fit Graph to Viewport"
         >
-          <Maximize2 className="w-3.5 h-3.5 text-[#172B27]" />
+          <Maximize2 className="w-3.5 h-3.5 text-[#0F172A]" />
           <span className="font-mono text-[10px] hidden sm:inline">Fit View</span>
         </button>
       </div>

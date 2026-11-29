@@ -1187,7 +1187,7 @@ export default function WorkspaceApp() {
                   <div key={wIdx} className="p-2 rounded bg-white border border-[#D6D0C3] shadow-xs">
                     <div className="flex items-center justify-between mb-0.5">
                       <span className="font-bold text-[#0F172A]">{w.ticker}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-indigo-800 border border-emerald-300">
                         {w.status}
                       </span>
                     </div>
@@ -1223,7 +1223,7 @@ export default function WorkspaceApp() {
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-medium text-xs text-[#303633] truncate">{inv.title}</span>
                     <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded shrink-0 ${
-                      inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
+                      inv.status === "COMPLETED" ? "bg-[#EEF2FF] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
                     }`}>
                       {inv.status}
                     </span>
@@ -1325,7 +1325,7 @@ export default function WorkspaceApp() {
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-xs text-[#303633] truncate">{inv.title}</span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded shrink-0 ${
-                        inv.status === "COMPLETED" ? "bg-[#EAF2ED] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
+                        inv.status === "COMPLETED" ? "bg-[#EEF2FF] text-[#4F46E5]" : "bg-[#EEF3F0] text-[#A47B48]"
                       }`}>
                         {inv.status}
                       </span>
@@ -1753,7 +1753,7 @@ export default function WorkspaceApp() {
                                 className={`p-3 rounded border text-xs space-y-1.5 ${
                                   isChallenge ? "bg-[#1c1815] border-[#94671A]/40" :
                                   isRebuttal ? "bg-[#141b24] border-[#A47B48]/40" :
-                                  isConcession ? "bg-[#1a1724] border-[#526C60]/40" :
+                                  isConcession ? "bg-[#1a1724] border-[#64748B]/40" :
                                   isTool ? "bg-[#121f1d] border-[#4F46E5]/40" :
                                   "bg-[#F4F1E9] border-[#D6D0C3]"
                                 }`}
@@ -1921,7 +1921,7 @@ export default function WorkspaceApp() {
                                 ? "bg-[#B58A4F]/20 border-[#B58A4F] text-[#F7F5EF] ring-1 ring-[#B58A4F]"
                                 : isCompleted
                                 ? "bg-[#14392E] border-[#224A3D] text-[#8BB8A8]"
-                                : "bg-[#0B1E18] border-[#1C4135] text-[#789487]"
+                                : "bg-[#0B1E18] border-[#1C4135] text-[#4F46E5]"
                             }`}
                           >
                             <div className="font-bold truncate">{st.label}</div>
@@ -2089,7 +2089,7 @@ export default function WorkspaceApp() {
                             <div className="flex items-center space-x-2">
                               <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
                                 c.verdict === "supported"
-                                  ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/30"
+                                  ? "bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/30"
                                   : "bg-[#FDF6E2] text-[#94671A] border border-[#94671A]/30"
                               }`}>
                                 {c.verdict?.toUpperCase() || "AUDITED"}
@@ -2312,7 +2312,7 @@ export default function WorkspaceApp() {
                                 <span className="text-[#A47B48] font-bold">
                                   {ev.location_reference || `Passage #${idx + 1}`}
                                 </span>
-                                <span className="px-2 py-0.5 rounded bg-[#EAF2ED] text-[#4F46E5] font-semibold">
+                                <span className="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-semibold">
                                   VERIFIED CITATION
                                 </span>
                               </div>
@@ -2433,7 +2433,7 @@ export default function WorkspaceApp() {
                                 {h.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
-                                h.status === "supported" ? "bg-emerald-100 text-emerald-800" :
+                                h.status === "supported" ? "bg-emerald-100 text-indigo-800" :
                                 h.status === "contradicted" ? "bg-red-100 text-red-800" :
                                 "bg-amber-100 text-amber-800"
                               }`}>
@@ -2514,7 +2514,7 @@ export default function WorkspaceApp() {
                             <div key={idx} className="p-3.5 rounded bg-red-50/40 border border-red-200 text-xs space-y-2">
                               <div className="flex items-center justify-between text-[10px] font-mono">
                                 <span className="font-bold text-[#8B2834]">{trig.trigger_id}</span>
-                                <span className="px-1.5 py-0.5 rounded bg-white text-emerald-800 border border-emerald-300 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-white text-indigo-800 border border-emerald-300 font-bold">
                                   {trig.status?.toUpperCase()}
                                 </span>
                               </div>
@@ -2546,7 +2546,7 @@ export default function WorkspaceApp() {
                           <div className="text-2xl font-serif font-bold text-[#0F172A]">
                             {(credibilityData.guidance_accuracy_rate * 100).toFixed(1)}%
                           </div>
-                          <span className="text-[10px] font-mono text-emerald-700 font-bold">
+                          <span className="text-[10px] font-mono text-indigo-700 font-bold">
                             {credibilityData.overall_credibility_assessment}
                           </span>
                         </div>
@@ -2558,7 +2558,7 @@ export default function WorkspaceApp() {
                             <div className="flex items-center justify-between text-[10px] font-mono">
                               <span className="font-bold text-[#0F172A]">{s.speaker}</span>
                               <span className={`px-2 py-0.5 rounded font-bold ${
-                                s.outcome_status === "achieved" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                                s.outcome_status === "achieved" ? "bg-emerald-100 text-indigo-800" : "bg-amber-100 text-amber-800"
                               }`}>
                                 {s.outcome_status?.toUpperCase()}
                               </span>
@@ -2722,7 +2722,7 @@ export default function WorkspaceApp() {
                                 className={`p-3.5 rounded border text-xs space-y-1.5 transition-all ${
                                   isChallenge ? "bg-[#1c1815] border-[#94671A]/40" :
                                   isRebuttal ? "bg-[#141b24] border-[#A47B48]/40" :
-                                  isConcession ? "bg-[#1a1724] border-[#526C60]/40" :
+                                  isConcession ? "bg-[#1a1724] border-[#64748B]/40" :
                                   isTool ? "bg-[#121f1d] border-[#4F46E5]/40" :
                                   "bg-white border-[#D6D0C3]"
                                 }`}
@@ -2740,7 +2740,7 @@ export default function WorkspaceApp() {
                                   <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono uppercase font-semibold ${
                                     isChallenge ? "bg-[#f59e0b]/20 text-[#94671A]" :
                                     isRebuttal ? "bg-[#3b82f6]/20 text-[#A47B48]" :
-                                    isConcession ? "bg-[#8b5cf6]/20 text-[#526C60]" :
+                                    isConcession ? "bg-[#8b5cf6]/20 text-[#64748B]" :
                                     isTool ? "bg-[#4F46E5]/20 text-[#4F46E5]" :
                                     "bg-[#F4F1E9] text-[#79756C]"
                                   }`}>
@@ -2855,7 +2855,7 @@ export default function WorkspaceApp() {
                               return gm ? `${gm.toFixed(1)}%` : "N/A";
                             })()}
                           </div>
-                          <div className="text-[10px] text-[#526C60] mt-0.5">Operating Efficiency Moat</div>
+                          <div className="text-[10px] text-[#64748B] mt-0.5">Operating Efficiency Moat</div>
                         </div>
                         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
                           <div className="text-[10px] text-[#79756C] uppercase font-semibold">Free Cash Flow (FCF)</div>
@@ -2928,7 +2928,7 @@ export default function WorkspaceApp() {
                                 <tr key={i} className="hover:bg-[#F4F1E9]/50">
                                   <td className="py-2.5 font-sans font-semibold text-[#0F172A]">{row.seg}</td>
                                   <td className="py-2.5 font-mono text-[#0F172A]">{row.rev}</td>
-                                  <td className="py-2.5 font-mono text-[#526C60] font-bold">{row.margin}</td>
+                                  <td className="py-2.5 font-mono text-[#64748B] font-bold">{row.margin}</td>
                                   <td className="py-2.5 font-mono text-[#4F46E5] font-bold">{row.growth}</td>
                                 </tr>
                               ))}
@@ -3516,7 +3516,7 @@ export default function WorkspaceApp() {
                         className="px-3 py-2 rounded bg-white hover:bg-[#F4F1E9] text-[#0F172A] border border-[#D6D0C3] text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Export Structured Investigation JSON (XBRL, Claims, Graph & Dossier)"
                       >
-                        <FileCode className="w-3.5 h-3.5 text-[#526C60]" />
+                        <FileCode className="w-3.5 h-3.5 text-[#64748B]" />
                         <span>Export JSON</span>
                       </a>
                       <a
@@ -3760,7 +3760,7 @@ export default function WorkspaceApp() {
                         <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-[#0F172A] text-white"}`}>
                           NASDAQ: NVDA
                         </span>
-                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-emerald-500/30 text-emerald-300" : "bg-emerald-100 text-emerald-800"}`}>
+                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-indigo-500/30 text-emerald-300" : "bg-emerald-100 text-indigo-800"}`}>
                           CIK: 0001045810
                         </span>
                       </div>
@@ -3770,7 +3770,7 @@ export default function WorkspaceApp() {
                     </div>
                     <div className="shrink-0 ml-3 text-right">
                       {compTicker === "NVDA" ? (
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-[9px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-[9px] font-bold">
                           ACTIVE BENCHMARK
                         </span>
                       ) : (
@@ -3922,7 +3922,7 @@ export default function WorkspaceApp() {
                               </span>
                             </div>
                             <div className="flex items-center space-x-2 shrink-0">
-                              <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 font-mono text-[9px]">
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-emerald-300 font-mono text-[9px]">
                                 READY
                               </span>
                               <button
@@ -4442,7 +4442,7 @@ export default function WorkspaceApp() {
                             <span className="text-[#79756C]">({resp.role})</span>
                           </div>
                           <span className={`px-1.5 py-0.2 rounded font-mono ${
-                            isFav ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/30" :
+                            isFav ? "bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/30" :
                             isCond ? "bg-[#292214] text-[#94671A] border border-[#94671A]/30" :
                             "bg-[#291414] text-[#ef4444] border border-[#ef4444]/30"
                           }`}>

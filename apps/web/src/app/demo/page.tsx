@@ -873,7 +873,7 @@ export default function FlagshipDemoPage() {
                         <div className="flex items-center justify-between">
                           <span className="font-serif font-normal text-white text-sm">{arch.name}</span>
                           <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full ${
-                            arch.id === "nvda" ? "bg-emerald-500/20 text-emerald-300" :
+                            arch.id === "nvda" ? "bg-indigo-500/20 text-emerald-300" :
                             arch.id === "saas" ? "bg-indigo-500/20 text-indigo-300" :
                             "bg-amber-500/20 text-amber-300"
                           }`}>
@@ -895,7 +895,7 @@ export default function FlagshipDemoPage() {
               <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/90">
                 CIK: {demoData?.company?.cik || "0001045810"}
               </span>
-              <span className="text-[10px] font-sans px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1">
+              <span className="text-[10px] font-sans px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>{ARCHETYPES[selectedArchetype]?.reliabilityBadge || "SEC 10-K VERIFIED"}</span>
               </span>
@@ -1080,13 +1080,13 @@ export default function FlagshipDemoPage() {
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase transition-all ${
                     customSiliconPct >= 35 
                       ? "bg-rose-100 text-rose-800 border border-rose-300 animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.3)]" 
-                      : "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                      : "bg-emerald-100 text-indigo-800 border border-emerald-300"
                   }`}>
                     {customSiliconPct >= 35 ? "BREACHED (CRITICAL RISK)" : "ACTIVE SURVEILLANCE  UNBREACHED"}
                   </span>
                   <span className="text-xs font-mono font-bold text-[#0F172A]">
                     Model Conviction:{" "}
-                    <span className={customSiliconPct >= 35 ? "text-rose-600 font-extrabold" : "text-emerald-700"}>
+                    <span className={customSiliconPct >= 35 ? "text-rose-600 font-extrabold" : "text-indigo-700"}>
                       {customSiliconPct >= 35 ? "62%" : "88%"}
                     </span>
                   </span>
@@ -1152,11 +1152,11 @@ export default function FlagshipDemoPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#D6D0C3] text-[11px] font-mono text-[#79756C]">
                 <div className="p-2 rounded bg-[#FAF8F5] border border-[#D6D0C3] flex items-center justify-between">
                   <span>inv_01: Gross Margin Compression &lt; 68.0%</span>
-                  <span className="text-emerald-700 font-bold">Safe (74.6%)</span>
+                  <span className="text-indigo-700 font-bold">Safe (74.6%)</span>
                 </div>
                 <div className="p-2 rounded bg-[#FAF8F5] border border-[#D6D0C3] flex items-center justify-between">
                   <span>inv_03: BIS Interconnect Cap &lt; 2400 MT/s</span>
-                  <span className="text-emerald-700 font-bold">Safe (Compliant)</span>
+                  <span className="text-indigo-700 font-bold">Safe (Compliant)</span>
                 </div>
               </div>
             </div>
@@ -1204,7 +1204,7 @@ export default function FlagshipDemoPage() {
                               sourceUrl: seed.url,
                               filingDate: seed.date
                             })}
-                            className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-[#4F46E5] border border-emerald-300 font-mono text-[10px] cursor-pointer transition-colors"
+                            className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] border border-emerald-300 font-mono text-[10px] cursor-pointer transition-colors"
                             title="Click to cryptographically verify SHA-256 hash in browser"
                           >
                             <ShieldCheck className="w-3 h-3 text-emerald-600" />
@@ -1434,7 +1434,7 @@ export default function FlagshipDemoPage() {
                   onClick={() => setLeftPanelCollapsed(false)}
                   className="px-2.5 py-1.5 rounded bg-white/95 border border-[#D6D0C3] text-xs font-mono text-[#0F172A] shadow-sm backdrop-blur-md flex items-center space-x-1.5 cursor-pointer"
                 >
-                  <Layers className="w-3.5 h-3.5 text-[#526C60]" />
+                  <Layers className="w-3.5 h-3.5 text-[#64748B]" />
                   <span>Entities ({graphData.nodes.length})</span>
                 </button>
                 <button
@@ -1544,7 +1544,7 @@ export default function FlagshipDemoPage() {
                 <div className="w-80 sm:w-96 max-w-[90vw] shrink-0 h-full flex flex-col overflow-hidden bg-white shadow-xl lg:shadow-none border-l border-[#D6D0C3]">
                 <div className="h-11 shrink-0 px-3.5 border-b border-[#D6D0C3] bg-[#F4F1E9] text-xs font-mono uppercase tracking-wider text-[#0F172A] flex items-center justify-between">
                   <span className="font-semibold flex items-center space-x-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#526C60]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#64748B]" />
                     <span>Provenance Inspector</span>
                   </span>
                   <div className="flex items-center space-x-2">
@@ -1566,7 +1566,7 @@ export default function FlagshipDemoPage() {
                 {selectedNode ? (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F4F1E9] text-[#526C60] border border-[#D6D0C3]">
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F4F1E9] text-[#64748B] border border-[#D6D0C3]">
                         {String(selectedNode.type || "ENTITY").replace(/_/g, " ")}
                       </span>
                       <span className="text-[11px] font-mono text-[#4F46E5] font-semibold">
@@ -1642,7 +1642,7 @@ export default function FlagshipDemoPage() {
                     <div className="p-3 rounded bg-white border border-[#D6D0C3] space-y-2 mb-4 shadow-xs">
                       <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold flex items-center justify-between">
                         <span>Supporting SEC 10-K Citation</span>
-                        <span className="text-emerald-700 font-semibold">VERIFIED</span>
+                        <span className="text-indigo-700 font-semibold">VERIFIED</span>
                       </div>
                       <p className="text-[11px] font-serif text-[#555046] leading-relaxed italic">
                         "{(selectedEdge as any).citation || "SEC 10-K Item 1 & 7 Disclosures: Validated contractual relationship and capacity reservation agreement."}"
@@ -1800,7 +1800,7 @@ export default function FlagshipDemoPage() {
               <div className="p-3 border-b border-[#D6D0C3] bg-white flex items-center justify-between">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold flex items-center space-x-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-[#526C60]" />
+                    <Terminal className="w-3.5 h-3.5 text-[#64748B]" />
                     <span>Specialist Deliberation Stream</span>
                   </span>
                   <div className="text-[10px] text-[#79756C] font-mono mt-0.5">
@@ -1823,13 +1823,13 @@ export default function FlagshipDemoPage() {
                       <div className="flex items-center space-x-1.5">
                         <span className="font-semibold text-[#0F172A]">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
                         <span className="text-[#79756C]">â†’</span>
-                        <span className="text-[#526C60]">{String(msg.recipient_agent_id || "all").replace(/_/g, " ")}</span>
+                        <span className="text-[#64748B]">{String(msg.recipient_agent_id || "all").replace(/_/g, " ")}</span>
                       </div>
                       <span className={`px-1.5 py-0.5 rounded font-mono text-[9px] ${
                         msg.interaction_type === "CHALLENGE" ? "bg-[#FBF4E8] text-[#94671A] border border-[#94671A]/40" :
                         msg.interaction_type === "REBUT" ? "bg-[#EEF3F0] text-[#0F172A] border border-[#0F172A]/30" :
-                        msg.interaction_type === "CONCEDE" ? "bg-[#F4F1E9] text-[#526C60] border border-[#526C60]/30" :
-                        msg.interaction_type === "USER_INTERVENTION" ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/40" :
+                        msg.interaction_type === "CONCEDE" ? "bg-[#F4F1E9] text-[#64748B] border border-[#64748B]/30" :
+                        msg.interaction_type === "USER_INTERVENTION" ? "bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/40" :
                         "bg-[#F4F1E9] text-[#79756C]"
                       }`}>
                         {msg.interaction_type}
@@ -1906,7 +1906,7 @@ export default function FlagshipDemoPage() {
                     <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                       <div className="flex items-center justify-between mb-3 border-b border-[#D6D0C3] pb-2">
                         <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#0F172A]">
-                          <MessageSquare className="w-3.5 h-3.5 text-[#526C60]" />
+                          <MessageSquare className="w-3.5 h-3.5 text-[#64748B]" />
                           <span>Investigator Interrogation</span>
                         </div>
                         <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#D6D0C3] text-[10px]">
@@ -2214,7 +2214,7 @@ export default function FlagshipDemoPage() {
                     <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#0F172A]">Simulation Round Parameters</span>
-                        <span className="text-[10px] font-mono text-[#526C60] bg-white px-2 py-0.5 rounded border border-[#D6D0C3]">
+                        <span className="text-[10px] font-mono text-[#64748B] bg-white px-2 py-0.5 rounded border border-[#D6D0C3]">
                           Standard Mode
                         </span>
                       </div>
@@ -2352,7 +2352,7 @@ export default function FlagshipDemoPage() {
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-[#0F172A] truncate">{ag.name}</span>
                       <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-semibold ${
-                        ag.agent_id === "bull_analyst" ? "bg-[#EAF2ED] text-[#4F46E5] border border-[#4F46E5]/30" :
+                        ag.agent_id === "bull_analyst" ? "bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/30" :
                         ag.agent_id === "bear_analyst" ? "bg-[#FBF4E8] text-[#94671A] border border-[#94671A]/30" :
                         ag.agent_id === "final_adjudicator" ? "bg-[#EEF3F0] text-[#0F172A] border border-[#0F172A]/30" :
                         "bg-white text-[#79756C] border border-[#D6D0C3]"
@@ -2378,7 +2378,7 @@ export default function FlagshipDemoPage() {
                     <Scale className="w-3.5 h-3.5 text-[#A47B48]" />
                     <span>Adversarial Deliberation Floor</span>
                     <span className={`text-[9.5px] font-mono px-2 py-0.5 rounded-full ${
-                      adjudicatorVerdict === "AFFIRMED" ? "bg-emerald-100 text-emerald-800 border border-emerald-300" :
+                      adjudicatorVerdict === "AFFIRMED" ? "bg-emerald-100 text-indigo-800 border border-emerald-300" :
                       adjudicatorVerdict === "REVISED" ? "bg-amber-100 text-amber-800 border border-amber-300 animate-pulse" :
                       "bg-rose-100 text-rose-800 border border-rose-300"
                     }`}>
@@ -2434,12 +2434,12 @@ export default function FlagshipDemoPage() {
                 <div className="flex items-center space-x-2">
                   <div className="flex items-center space-x-1">
                     <span className="w-1.5 h-3 bg-emerald-600 rounded-xs animate-pulse"></span>
-                    <span className="w-1.5 h-4 bg-emerald-500 rounded-xs animate-pulse delay-75"></span>
+                    <span className="w-1.5 h-4 bg-indigo-500 rounded-xs animate-pulse delay-75"></span>
                     <span className="w-1.5 h-2 bg-emerald-700 rounded-xs animate-pulse delay-150"></span>
                     <span className="w-1.5 h-5 bg-emerald-600 rounded-xs animate-pulse"></span>
                   </div>
                   <span className="font-semibold text-[#0F172A]">Autonomous Deliberation Stream</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-indigo-800 border border-emerald-300">
                     ROUND 3 ACTIVE
                   </span>
                 </div>
@@ -2448,7 +2448,7 @@ export default function FlagshipDemoPage() {
                   <span></span>
                   <span>Inference Latency: <strong className="text-[#0F172A]">280ms</strong></span>
                   <span></span>
-                  <span className="text-emerald-700 font-semibold">Multi-Model: Claude 3.5 Sonnet / GPT-4o</span>
+                  <span className="text-indigo-700 font-semibold">Multi-Model: Claude 3.5 Sonnet / GPT-4o</span>
                 </div>
               </div>
 
@@ -2528,12 +2528,12 @@ export default function FlagshipDemoPage() {
               <div className="p-4 border-t border-[#D6D0C3] bg-[#FAF8F5] shadow-xs space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-bold">
                       Stage Gate 02  Deliberation Checkpoint
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 font-semibold border border-emerald-500/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-800 font-semibold border border-emerald-500/20">
                     FORMAL DISPUTES RESOLVED
                   </span>
                 </div>
@@ -2593,7 +2593,7 @@ export default function FlagshipDemoPage() {
                             title: "SEC Form 10-K Filing Snapshot",
                             publisher: "U.S. Securities & Exchange Commission (EDGAR)"
                           })}
-                          className="px-2 py-0.5 rounded bg-white hover:bg-[#EAF2ED] border border-[#D6D0C3] text-[9px] font-mono text-[#4F46E5] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+                          className="px-2 py-0.5 rounded bg-white hover:bg-[#EEF2FF] border border-[#D6D0C3] text-[9px] font-mono text-[#4F46E5] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
                         >
                           <Eye className="w-2.5 h-2.5 text-[#A47B48]" />
                           <span>View Web Snapshot</span>
@@ -2615,7 +2615,7 @@ export default function FlagshipDemoPage() {
                             title: (demoData?.company?.ticker || "").toUpperCase() === "NVDA" ? "TSMC Fab 18 Packaging Audit Snapshot" : "CRS Defense Modernization Snapshot",
                             publisher: (demoData?.company?.ticker || "").toUpperCase() === "NVDA" ? "TSMC Investor Relations" : "Congressional Research Service"
                           })}
-                          className="px-2 py-0.5 rounded bg-white hover:bg-[#EAF2ED] border border-[#D6D0C3] text-[9px] font-mono text-[#4F46E5] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+                          className="px-2 py-0.5 rounded bg-white hover:bg-[#EEF2FF] border border-[#D6D0C3] text-[9px] font-mono text-[#4F46E5] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
                         >
                           <Eye className="w-2.5 h-2.5 text-[#A47B48]" />
                           <span>View Web Snapshot</span>
@@ -2645,7 +2645,7 @@ export default function FlagshipDemoPage() {
             <div className="p-4 rounded-lg bg-[#FAF8F5] border border-[#D6D0C3] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs shadow-xs">
               <div className="space-y-0.5">
                 <div className="flex items-center space-x-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-bold">
                     Stage Gate 03  Final Synthesis Approved
                   </span>
@@ -2655,7 +2655,7 @@ export default function FlagshipDemoPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-2 shrink-0">
-                <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-800 text-[10px] font-mono font-semibold border border-emerald-500/20">
+                <span className="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-800 text-[10px] font-mono font-semibold border border-emerald-500/20">
                   ALL 19 SECTIONS AUDITED
                 </span>
               </div>
@@ -2826,7 +2826,7 @@ export default function FlagshipDemoPage() {
                           <div className="space-y-1.5">
                             {sec.verified_claims_list.map((c: string, idx: number) => (
                               <div key={idx} className="flex items-start space-x-2 text-xs font-serif text-[#0F172A]">
-                                <span className="text-emerald-700 font-bold shrink-0 font-mono">âœ“</span>
+                                <span className="text-indigo-700 font-bold shrink-0 font-mono">âœ“</span>
                                 <span>{c}</span>
                               </div>
                             ))}
@@ -2868,7 +2868,7 @@ export default function FlagshipDemoPage() {
                         <div className="mt-3 p-3.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-1.5">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-[10px] font-mono uppercase text-[#0F172A] font-bold tracking-wider">Cryptographic Proof & SHA-256 Ledger</span>
-                            <span className="text-[10px] font-mono text-emerald-700 font-semibold">NIST FIPS 180-4 Compliant</span>
+                            <span className="text-[10px] font-mono text-indigo-700 font-semibold">NIST FIPS 180-4 Compliant</span>
                           </div>
                           <div className="space-y-1.5">
                             {sec.evidence_audit_ledger.map((ledgerItem: string, idx: number) => {
@@ -2893,7 +2893,7 @@ export default function FlagshipDemoPage() {
                                       sourceUrl: "https://www.sec.gov/edgar/browse/?CIK=0001045810",
                                       filingDate: "2024-11-20"
                                     })}
-                                    className="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-[#4F46E5] border border-emerald-300 font-bold text-[10px] cursor-pointer transition-colors shrink-0"
+                                    className="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] border border-emerald-300 font-bold text-[10px] cursor-pointer transition-colors shrink-0"
                                     title="Click to cryptographically verify SHA-256 hash in browser"
                                   >
                                     Verify Hash: {fullOrShortHash.slice(0, 10)}...

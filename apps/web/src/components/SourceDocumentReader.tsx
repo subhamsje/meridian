@@ -147,7 +147,7 @@ export default function SourceDocumentReader({
         {/* Filter Toolbar */}
         <div className="p-3 border-b border-[#D6D0C3] bg-[#FAF8F5] space-y-2 shrink-0">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="font-semibold text-[#172B27] flex items-center space-x-1.5">
+            <span className="font-semibold text-[#0F172A] flex items-center space-x-1.5">
               <FileText className="w-3.5 h-3.5 text-[#A47B48]" />
               <span>Evidence Repository</span>
             </span>
@@ -161,7 +161,7 @@ export default function SourceDocumentReader({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search filings, 10-K, TSMC, BIS..."
-              className="w-full text-xs text-[#172B27] bg-transparent focus:outline-none placeholder-[#79756C]"
+              className="w-full text-xs text-[#0F172A] bg-transparent focus:outline-none placeholder-[#79756C]"
             />
           </div>
 
@@ -180,8 +180,8 @@ export default function SourceDocumentReader({
                 aria-label={`Filter evidence by ${t.label}`}
                 className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
                   tierFilter === t.id
-                    ? "bg-[#172B27] text-white font-medium"
-                    : "bg-white text-[#79756C] hover:text-[#172B27] border border-[#D6D0C3]"
+                    ? "bg-[#0F172A] text-white font-medium"
+                    : "bg-white text-[#79756C] hover:text-[#0F172A] border border-[#D6D0C3]"
                 }`}
               >
                 {t.label}
@@ -200,15 +200,15 @@ export default function SourceDocumentReader({
                 onClick={() => setSelectedSource(src)}
                 className={`p-3 rounded-lg border text-xs cursor-pointer transition-all ${
                   isSelected
-                    ? "bg-white border-[#172B27] shadow-xs ring-1 ring-[#172B27]/10"
+                    ? "bg-white border-[#0F172A] shadow-xs ring-1 ring-[#0F172A]/10"
                     : "bg-white border-[#D6D0C3] hover:border-[#A47B48]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-1 mb-1">
-                  <span className="font-serif font-bold text-[#172B27] leading-snug line-clamp-2">
+                  <span className="font-serif font-bold text-[#0F172A] leading-snug line-clamp-2">
                     {src.title}
                   </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-50 text-[#264D3B] border border-[#264D3B]/20 shrink-0">
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-[#4F46E5] border border-[#4F46E5]/20 shrink-0">
                     {Math.round((src.reliability || 0.98) * 100)}%
                   </span>
                 </div>
@@ -230,7 +230,7 @@ export default function SourceDocumentReader({
                         className={`text-[9.5px] font-mono px-1.5 py-0.5 rounded flex items-center space-x-1 cursor-pointer transition-all ${
                           highlightedPassageId === p.id
                             ? "bg-amber-100 text-amber-900 border border-amber-400 font-bold"
-                            : "bg-[#F4F1E9] text-[#264D3B] border border-[#D6D0C3] hover:bg-[#EAE5D9]"
+                            : "bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] hover:bg-[#EAE5D9]"
                         }`}
                       >
                         <Hash className="w-2.5 h-2.5" />
@@ -250,7 +250,7 @@ export default function SourceDocumentReader({
         {/* Document Header */}
         <div className="p-3.5 border-b border-[#D6D0C3] bg-white flex items-center justify-between shrink-0">
           <div>
-            <h3 className="font-serif font-bold text-sm text-[#172B27] truncate max-w-lg">
+            <h3 className="font-serif font-bold text-sm text-[#0F172A] truncate max-w-lg">
               {selectedSource?.title || "Primary Filing"}
             </h3>
             <div className="text-[10px] font-mono text-[#79756C] flex items-center space-x-2 mt-0.5">
@@ -292,10 +292,10 @@ export default function SourceDocumentReader({
                     }`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-mono mb-1.5">
-                      <span className="font-bold text-[#172B27]">{p.section}</span>
+                      <span className="font-bold text-[#0F172A]">{p.section}</span>
                       <span className="text-[#79756C] truncate max-w-[180px]">SHA: {p.sha256}</span>
                     </div>
-                    <p className="text-xs font-serif leading-relaxed text-[#172B27] font-medium">
+                    <p className="text-xs font-serif leading-relaxed text-[#0F172A] font-medium">
                       "{p.text}"
                     </p>
                   </div>

@@ -201,8 +201,8 @@ export default function Earth3D({ className = "", texturePath = "/earth_texture.
     <div className={`relative flex items-center justify-center ${className}`}>
       {loading && (
         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-2 z-10">
-          <div className="w-8 h-8 rounded-full border-2 border-[#2D6A4F] border-t-transparent animate-spin"></div>
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#2D6A4F]">
+          <div className="w-8 h-8 rounded-full border-2 border-[#4F46E5] border-t-transparent animate-spin"></div>
+          <span className="text-[11px] font-mono uppercase tracking-widest text-[#4F46E5]">
             Rendering 8K Earth...
           </span>
         </div>
