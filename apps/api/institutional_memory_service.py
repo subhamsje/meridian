@@ -145,11 +145,16 @@ class InstitutionalMemoryService:
     def synthesize_cross_run_context_for_prompt(
         cls,
         company_id: str,
-        db: Session
+        specialist_role: Optional[str] = None,
+        db: Optional[Session] = None
     ) -> str:
         """
         Formats historical baseline knowledge for specialist agent prompt grounding.
+        Provides role-specific longitudinal context (e.g. past concentration flags).
         """
+        if not db:
+            return "No prior institutional investigations on record for this entity."
+
         memory = cls.get_company_institutional_memory(company_id, db)
         if memory["total_historical_records"] == 0 and not memory["thesis_evolution"]:
             return "No prior institutional investigations on record for this entity."
@@ -159,6 +164,9 @@ class InstitutionalMemoryService:
             f"- Cumulative Prior Audits: {memory['total_historical_records']} records",
             f"- Management Guidance Fulfillment Ratio: {memory['management_track_record']['guidance_fulfillment_ratio'] * 100}%"
         ]
+
+        if specialist_role:
+            lines.append(f"- Specialist Perspective ({specialist_role}): Ground inquiry against longitudinal trajectory from previous investigation runs.")
 
         if memory["established_facts"]:
             lines.append("\n**Established Historical Facts (Verified):**")

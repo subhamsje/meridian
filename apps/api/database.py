@@ -114,6 +114,17 @@ def init_db():
                 except Exception:
                     pass
 
+            # Claim revision column migrations for dialectical concessions
+            for col_name, col_type in [
+                ("revision_type", "VARCHAR(50) DEFAULT 'defend_with_evidence'"),
+                ("confidence_delta", "FLOAT DEFAULT 0.0")
+            ]:
+                try:
+                    conn.execute(text(f"ALTER TABLE claim_revisions ADD COLUMN {col_name} {col_type}"))
+                    conn.commit()
+                except Exception:
+                    pass
+
             # AgentInterviewMessage column migrations
             for col_name, col_type in [
                 ("tokens_consumed", "INTEGER DEFAULT 0")

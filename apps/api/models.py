@@ -554,7 +554,9 @@ class ClaimRevision(Base):
     __tablename__ = "claim_revisions"
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     claim_id = Column(String(36), ForeignKey("claims.id", ondelete="CASCADE"), nullable=False, index=True)
-    execution_id = Column(String(36), ForeignKey("investigation_executions.id", ondelete="CASCADE"), nullable=False, index=True)
+    execution_id = Column(String(36), ForeignKey("investigation_executions.id", ondelete="CASCADE"), nullable=True, index=True)
+    revision_type = Column(String(50), default="defend_with_evidence") # concession, scope_reduction, defend_with_evidence
+    confidence_delta = Column(Float, default=0.0)
     revision_number = Column(Integer, default=1)
     previous_statement = Column(Text, nullable=False)
     revised_statement = Column(Text, nullable=False)
