@@ -93,6 +93,9 @@ class CorporateEntityRelationship(Base):
     verification_status = Column(String(50), default="verified_disclosure") # verified_disclosure, reported, inferred
     source_reference = Column(String(255), nullable=True)
     evidence_item_id = Column(String(36), ForeignKey("evidence_items.id", ondelete="SET NULL"), nullable=True)
+    valid_from = Column(String(50), nullable=True) # ISO Date or Year e.g. "2021-01-01"
+    valid_until = Column(String(50), nullable=True) # ISO Date or Year, NULL if active
+    historical_status = Column(String(50), default="active") # active, terminated, disputed
     start_period = Column(String(50), nullable=True)
     end_period = Column(String(50), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -146,3 +149,156 @@ class EarlyWarningAlert(Base):
 
     watchlist = relationship("CompanyWatchlist")
     company = relationship("Company")
+
+
+# ==============================================================================
+# PHASE 2: SEC EDGAR XBRL & NORMALIZED FINANCIAL INTELLIGENCE ENTITIES
+# ==============================================================================
+
+class XBRLCompanyFact(Base):
+    __tablename__ = "xbrl_company_facts"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    cik = Column(String(10), nullable=False, index=True)
+    taxonomy = Column(String(50), nullable=False, default="us-gaap") # us-gaap, dei, ifrs-full
+    concept = Column(String(255), nullable=False, index=True)
+    canonical_concept = Column(String(100), nullable=True, index=True) # revenue, gross_profit, operating_income
+    unit = Column(String(50), nullable=False, default="USD")
+    value = Column(Float, nullable=False)
+    form = Column(String(20), nullable=False, index=True) # 10-K, 10-Q, 10-K/A
+    fiscal_year = Column(Integer, nullable=True, index=True)
+    fiscal_period = Column(String(10), nullable=True) # FY, Q1, Q2, Q3, Q4
+    start_date = Column(String(50), nullable=True)
+    end_date = Column(String(50), nullable=True)
+    filing_date = Column(String(50), nullable=True)
+    accession_number = Column(String(50), nullable=True, index=True)
+    is_restated = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+class NormalizedFinancialStatement(Base):
+    __tablename__ = "normalized_financial_statements"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    statement_type = Column(String(50), nullable=False, index=True) # income_statement, balance_sheet, cash_flow
+    form = Column(String(20), nullable=False) # 10-K, 10-Q
+    fiscal_year = Column(Integer, nullable=False, index=True)
+    fiscal_period = Column(String(10), nullable=False) # FY, Q1, Q2, Q3
+    filing_date = Column(String(50), nullable=True)
+    accession_number = Column(String(50), nullable=True)
+    line_items = Column(JSON, default=dict) # canonical normalized dictionary of values and concepts
+    is_audited = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+class FinancialRatioRecord(Base):
+    __tablename__ = "financial_ratio_records"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    fiscal_year = Column(Integer, nullable=False, index=True)
+    fiscal_period = Column(String(10), nullable=False) # FY, Q1, Q2, Q3
+    ratio_category = Column(String(50), nullable=False) # profitability, liquidity, solvency, growth, returns
+    ratio_name = Column(String(100), nullable=False, index=True) # gross_margin_pct, current_ratio, roe_pct
+    value = Column(Float, nullable=False)
+    formula = Column(String(255), nullable=False)
+    supporting_facts = Column(JSON, default=list) # SEC accession numbers and concepts
+    validation_status = Column(String(50), default="verified_gaap") # verified_gaap, derived, partial_data
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+
+
+# ==============================================================================
+# PHASE 3: INTERACTIVE AGENT INTERVIEW & ANALYST INTERVENTION ENTITIES
+# ==============================================================================
+
+class AgentInterviewSession(Base):
+    __tablename__ = "agent_interview_sessions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    investigation_id = Column(String(36), ForeignKey("investigations.id", ondelete="CASCADE"), nullable=False, index=True)
+    specialist_task_id = Column(String(36), ForeignKey("specialist_tasks.id", ondelete="SET NULL"), nullable=True, index=True)
+    specialist_role = Column(String(100), nullable=False, index=True)
+    status = Column(String(50), default="active") # active, archived
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    investigation = relationship("Investigation")
+    messages = relationship("AgentInterviewMessage", back_populates="session", cascade="all, delete-orphan", order_by="AgentInterviewMessage.timestamp")
+
+
+class AgentInterviewMessage(Base):
+    __tablename__ = "agent_interview_messages"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    session_id = Column(String(36), ForeignKey("agent_interview_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    sender = Column(String(50), nullable=False) # user, specialist
+    content = Column(Text, nullable=False)
+    supporting_evidence_ids = Column(JSON, default=list)
+    referenced_claim_ids = Column(JSON, default=list)
+    timestamp = Column(DateTime, default=datetime.utcnow)
+
+    session = relationship("AgentInterviewSession", back_populates="messages")
+
+
+# ==============================================================================
+# PHASE 5: CONTINUOUS SURVEILLANCE, THESIS VERSIONING & INSTITUTIONAL MEMORY
+# ==============================================================================
+
+class MonitoringEvent(Base):
+    __tablename__ = "monitoring_events"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    watchlist_id = Column(String(36), ForeignKey("company_watchlists.id", ondelete="SET NULL"), nullable=True, index=True)
+    event_type = Column(String(50), nullable=False, index=True) # sec_filing, press_release, insider_trade, guidance_revision, litigation
+    filing_type = Column(String(20), nullable=True, index=True) # 8-K, 10-Q, 10-K, Form 4, PR
+    headline = Column(String(255), nullable=False)
+    source_url = Column(String(500), nullable=True)
+    raw_payload = Column(JSON, default=dict)
+    sha256_hash = Column(String(64), nullable=False, index=True)
+    processed = Column(Boolean, default=False)
+    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+
+    company = relationship("Company")
+    watchlist = relationship("CompanyWatchlist")
+
+
+class InvestmentThesisVersion(Base):
+    __tablename__ = "investment_thesis_versions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    thesis_id = Column(String(36), ForeignKey("investment_theses.id", ondelete="CASCADE"), nullable=False, index=True)
+    version_number = Column(Integer, nullable=False, default=1)
+    thesis_title = Column(String(255), nullable=False)
+    core_thesis = Column(Text, nullable=False)
+    conviction_status = Column(String(50), nullable=False) # high_conviction, neutral, weakened, invalidated
+    invalidation_score = Column(Float, default=0.15)
+    key_assumptions = Column(JSON, default=list)
+    invalidation_triggers = Column(JSON, default=list)
+    change_reason = Column(Text, nullable=False) # Explanation of trigger breach or thesis evolution
+    triggering_event_id = Column(String(36), ForeignKey("monitoring_events.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    thesis = relationship("InvestmentThesis")
+    triggering_event = relationship("MonitoringEvent")
+
+
+class InstitutionalMemoryRecord(Base):
+    __tablename__ = "institutional_memory_records"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    investigation_id = Column(String(36), ForeignKey("investigations.id", ondelete="SET NULL"), nullable=True, index=True)
+    record_type = Column(String(50), nullable=False, index=True) # established_fact, past_projection, invalidated_assumption, source_reputation
+    entity_key = Column(String(100), nullable=False, index=True)
+    summary = Column(Text, nullable=False)
+    prior_value = Column(String(100), nullable=True)
+    realized_value = Column(String(100), nullable=True)
+    accuracy_score = Column(Float, nullable=True) # 0.0 to 1.0 calibration
+    supporting_citations = Column(JSON, default=list)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+    investigation = relationship("Investigation")
+
+
+

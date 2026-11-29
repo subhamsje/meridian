@@ -512,22 +512,24 @@ class DynamicTaskDecomposer:
 
         objective = user_objective or investigation.scenario_prompt or f"Thorough forensic investment evaluation of {company.name}"
 
-        # 1. Create ResearchPlan entity
-        plan = ResearchPlan(
-            execution_id=execution.id,
-            investigation_id=investigation.id,
-            company_archetype=blueprint["archetype"],
-            rationale=(
-                f"Dynamic task decomposition for {company.name} ({company.ticker or 'PRIVATE'}). "
-                f"Classified under {blueprint['archetype']}. "
-                f"Synthesized {len(blueprint['specialists'])} specialized non-overlapping analytical mandates."
-            ),
-            primary_uncertainties=blueprint["uncertainties"],
-            information_gaps=blueprint["gaps"],
-            total_tasks_count=len(blueprint["specialists"])
-        )
-        db.add(plan)
-        db.flush()
+        # 1. Create or load existing ResearchPlan entity for idempotency and resume safety
+        plan = db.query(ResearchPlan).filter(ResearchPlan.execution_id == execution.id).first()
+        if not plan:
+            plan = ResearchPlan(
+                execution_id=execution.id,
+                investigation_id=investigation.id,
+                company_archetype=blueprint["archetype"],
+                rationale=(
+                    f"Dynamic task decomposition for {company.name} ({company.ticker or 'PRIVATE'}). "
+                    f"Classified under {blueprint['archetype']}. "
+                    f"Synthesized {len(blueprint['specialists'])} specialized non-overlapping analytical mandates."
+                ),
+                primary_uncertainties=blueprint["uncertainties"],
+                information_gaps=blueprint["gaps"],
+                total_tasks_count=len(blueprint["specialists"])
+            )
+            db.add(plan)
+            db.flush()
 
         # 2. Instantiate isolated SpecialistTasks
         for idx, spec in enumerate(blueprint["specialists"]):

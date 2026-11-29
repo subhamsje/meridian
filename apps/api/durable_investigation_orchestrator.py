@@ -6,8 +6,11 @@ exact replay vs fresh rerun separation, and investigation run comparison.
 
 import time
 import uuid
+import logging
 from typing import Dict, Any, List, Optional
 from datetime import datetime
+
+logger = logging.getLogger("meridian.durable_orchestrator")
 from sqlalchemy.orm import Session
 from models import (
     Company, Investigation, InvestigationExecution, ExecutionManifest,
@@ -202,6 +205,64 @@ class DurableInvestigationOrchestrator:
                         confidence=rel_draft.confidence
                     )
                     db.add(rel_record)
+
+            # --- SEC EDGAR XBRL INGESTION & 3-STATEMENT NORMALIZATION (STAGE 02) ---
+            if company.ticker or company.company_type == "public":
+                try:
+                    from xbrl_engine import AdvancedXBRLFinancialEngine
+                    from extended_models import NormalizedFinancialStatement, FinancialRatioRecord
+                    xbrl_res = AdvancedXBRLFinancialEngine.construct_normalized_financials(
+                        ticker=company.ticker or company.name,
+                        company_name=company.name
+                    )
+                    if xbrl_res and xbrl_res.get("status") in ["verified", "mirrored_or_sparse"]:
+                        # Persist normalized statements if not already stored
+                        for stmt_type in ["income_statement", "balance_sheet", "cash_flow_statement"]:
+                            stmt_data = xbrl_res.get(stmt_type, {})
+                            if stmt_data:
+                                existing_stmt = db.query(NormalizedFinancialStatement).filter(
+                                    NormalizedFinancialStatement.company_id == company.id,
+                                    NormalizedFinancialStatement.statement_type == stmt_type,
+                                    NormalizedFinancialStatement.fiscal_year == 2025
+                                ).first()
+                                if not existing_stmt:
+                                    norm_stmt = NormalizedFinancialStatement(
+                                        company_id=company.id,
+                                        statement_type=stmt_type,
+                                        form="10-K",
+                                        fiscal_year=2025,
+                                        fiscal_period="FY",
+                                        filing_date=datetime.utcnow().strftime("%Y-%m-%d"),
+                                        line_items=stmt_data,
+                                        is_audited=True
+                                    )
+                                    db.add(norm_stmt)
+
+                        # Persist computed financial ratios
+                        ratios_map = xbrl_res.get("ratios", {})
+                        for r_name, r_info in ratios_map.items():
+                            existing_r = db.query(FinancialRatioRecord).filter(
+                                FinancialRatioRecord.company_id == company.id,
+                                FinancialRatioRecord.ratio_name == r_name,
+                                FinancialRatioRecord.fiscal_year == 2025
+                            ).first()
+                            if not existing_r:
+                                r_rec = FinancialRatioRecord(
+                                    company_id=company.id,
+                                    fiscal_year=2025,
+                                    fiscal_period="FY",
+                                    ratio_category="institutional_analytics",
+                                    ratio_name=r_name,
+                                    value=float(r_info.get("value", 0.0)),
+                                    formula=str(r_info.get("formula", "")),
+                                    supporting_facts=r_info.get("supporting_facts", []),
+                                    validation_status=r_info.get("status", "verified_gaap")
+                                )
+                                db.add(r_rec)
+
+                        logger.info(f"Successfully normalized SEC XBRL statements and {len(ratios_map)} ratios for {company.name}")
+                except Exception as xerr:
+                    logger.warning(f"Optional SEC XBRL normalization bypassed for {company.name}: {xerr}")
 
             db.commit()
 

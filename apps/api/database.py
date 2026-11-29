@@ -1,20 +1,65 @@
 import os
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+from contextvars import ContextVar
+from typing import Optional
+from sqlalchemy import create_engine, text, event
+from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.pool import QueuePool, NullPool
 from models import Base
 
 DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meridian.db")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_FILE}")
 
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+# ContextVar to hold active tenant/organization context for row-level isolation
+current_tenant_id: ContextVar[Optional[str]] = ContextVar("current_tenant_id", default=None)
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args=connect_args,
-    echo=False
-)
+# Configure enterprise connection pooling for PostgreSQL vs SQLite
+if DATABASE_URL.startswith("postgresql"):
+    engine = create_engine(
+        DATABASE_URL,
+        poolclass=QueuePool,
+        pool_size=20,
+        max_overflow=10,
+        pool_timeout=30,
+        pool_recycle=1800,
+        pool_pre_ping=True,
+        echo=False
+    )
+elif DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(
+        DATABASE_URL,
+        connect_args={"check_same_thread": False, "timeout": 30.0},
+        poolclass=NullPool if ":memory:" in DATABASE_URL else None,
+        echo=False
+    )
+
+    # Enable WAL mode for high concurrency in SQLite
+    @event.listens_for(engine, "connect")
+    def set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
+        cursor.close()
+else:
+    engine = create_engine(DATABASE_URL, echo=False)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+def set_tenant_context(tenant_id: Optional[str]) -> None:
+    """Sets the active organization/tenant context for row-level isolation."""
+    current_tenant_id.set(tenant_id)
+
+def get_tenant_context() -> Optional[str]:
+    """Retrieves the active organization/tenant context."""
+    return current_tenant_id.get()
+
+def check_db_health() -> bool:
+    """Verifies live database connectivity via active pre-ping."""
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except Exception:
+        return False
 
 def init_db():
     Base.metadata.create_all(bind=engine)
