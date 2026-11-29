@@ -128,6 +128,34 @@ def test_export_endpoints(client, db_session):
     assert "Claim ID" in resp_csv.text
     assert f"Export Corp {unique_suffix}" in resp_csv.text
 
+    # Markdown Export
+    resp_md = client.get(f"/api/v1/investigations/{inv.id}/export/markdown")
+    assert resp_md.status_code == 200
+    assert "text/markdown" in resp_md.headers["content-type"]
+    assert "MERIDIAN INSTITUTIONAL MEMORANDUM" in resp_md.text
+    assert "AUDITED PROVENANCE LEDGER" in resp_md.text
+
+    # Checkpoint Resume
+    resp_resume = client.get(f"/api/v1/investigations/{inv.id}/checkpoint/resume")
+    assert resp_resume.status_code == 200
+    assert resp_resume.json()["investigation_id"] == inv.id
+    assert resp_resume.json()["claims_preserved_count"] == 1
+
+def test_hybrid_search_rrf_engine():
+    """Verify BM25 + Dense RRF hybrid search and top-k reranking."""
+    from hybrid_search_engine import HybridSearchEngine
+    corpus = [
+        {"id": "doc_1", "title": "SEC 10-K Item 1A", "text": "TSMC wafer packaging lead times and supply chain constraints create material risk to product revenue.", "category": "sec_filing"},
+        {"id": "doc_2", "title": "Earnings Call Transcript", "text": "Blackwell enterprise adoption is pacing ahead of expectations across tier 1 hyperscalers.", "category": "transcript"},
+        {"id": "doc_3", "title": "Export Controls Rule", "text": "Department of Commerce BIS export controls restrict high performance compute accelerator density.", "category": "regulatory"}
+    ]
+    results = HybridSearchEngine.hybrid_search("TSMC packaging revenue risk", corpus, top_k=2)
+    assert len(results) == 2
+    assert results[0].chunk_id == "doc_1"
+    assert results[0].bm25_score > 0
+    assert results[0].rrf_score > 0
+    assert results[0].rank == 1
+
 def test_new_api_routes(client):
     """Verify /xbrl, /research/plan, and /inference/routes endpoints."""
     # XBRL
