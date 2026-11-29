@@ -979,7 +979,7 @@ export default function FlagshipDemoPage() {
         
         {/* ================= STAGE 01: Research Seeds & Mandate ================= */}
         {currentStage === 1 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-3 sm:px-6 md:px-8 pt-16 sm:pt-20 pb-12 max-w-5xl mx-auto w-full">
+          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-3 sm:px-6 md:px-8 pt-24 pb-20 max-w-6xl mx-auto w-full">
             <div className="mb-8 border-b border-[#D6D0C3] pb-6">
               <div className="text-[11px] font-mono uppercase tracking-wider text-[#79756C] mb-1">
                 Stage 01  Institutional Grounding & Primary Disclosures
@@ -1766,8 +1766,8 @@ export default function FlagshipDemoPage() {
                       </div>
                       <div className={`text-[10.5px] truncate ${isSelected ? "text-[#D6D0C3]" : "text-[#79756C]"}`}>{ag.role}</div>
                       <div className="flex items-center justify-between mt-2 pt-1 border-t border-black/10">
-                        <div className={`flex items-center space-x-1.5 text-[9px] font-mono ${isSelected ? "text-[#8DE3B9]" : "text-[#4F46E5]"}`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-[#8DE3B9]" : "bg-[#4F46E5]"}`}></span>
+                        <div className={`flex items-center space-x-1.5 text-[9px] font-mono ${isSelected ? "text-[#818CF8]" : "text-[#4F46E5]"}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-[#818CF8]" : "bg-[#4F46E5]"}`}></span>
                           <span>{ag.status || "COMPLETED"}</span>
                         </div>
                         <button
@@ -2268,7 +2268,7 @@ export default function FlagshipDemoPage() {
                     <div className="rounded bg-[#0F172A] border border-[#1E293B] overflow-hidden select-none shadow-sm">
                       <div className="p-2.5 bg-[#1F3A34] border-b border-[#1E293B] flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#D6D0C3]">
                         <span className="flex items-center space-x-1.5 text-white font-semibold">
-                          <Terminal className="w-3 h-3 text-[#8DE3B9]" />
+                          <Terminal className="w-3 h-3 text-[#818CF8]" />
                           <span>SYSTEM KERNEL TELEMETRY CONSOLE</span>
                         </span>
                         <span className="text-[9px] text-[#A47B48]">sim_3a1c8efb5680</span>
@@ -2640,7 +2640,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 05: Institutional Intelligence Dossier ================= */}
         {currentStage === 5 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-3 sm:px-6 md:px-8 pt-16 sm:pt-20 pb-12 max-w-4xl mx-auto w-full space-y-6">
+          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-3 sm:px-6 md:px-8 pt-24 pb-20 max-w-4xl mx-auto w-full space-y-6">
             {/* STAGE GATE 03: Synthesized Institutional Report */}
             <div className="p-4 rounded-lg bg-[#FAF8F5] border border-[#D6D0C3] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs shadow-xs">
               <div className="space-y-0.5">
@@ -3012,7 +3012,7 @@ export default function FlagshipDemoPage() {
       <footer className="h-7 shrink-0 px-4 bg-[#0F172A] border-t border-[#1E293B] flex items-center justify-between text-[11px] font-mono text-[#D6D0C3] select-none z-30">
         <div className="flex items-center space-x-3">
           <span className="flex items-center space-x-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#8DE3B9]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8]"></span>
             <span className="text-[#F4F1E9] font-medium">MERIDIAN INTELLIGENCE WORKSTATION</span>
           </span>
           <span className="text-[#1E293B]">|</span>
@@ -3020,7 +3020,7 @@ export default function FlagshipDemoPage() {
           <span className="text-[#1E293B] hidden sm:inline">|</span>
           <span className="hidden sm:inline">{graphData.nodes.length} Entities · {graphData.edges.length} Links</span>
           <span className="text-[#1E293B] hidden md:inline">|</span>
-          <span className="text-[#8DE3B9] hidden md:inline font-semibold">100% SEC 10-K Audited</span>
+          <span className="text-[#818CF8] hidden md:inline font-semibold">100% SEC 10-K Audited</span>
         </div>
         <div className="flex items-center space-x-3">
           <span className="hidden sm:inline">Stage 0{currentStage}: {
@@ -3036,25 +3036,25 @@ export default function FlagshipDemoPage() {
 
       {/* Slide-Up Event Telemetry Drawer */}
       {showEventDrawer && (
-        <div className="h-64 border-t border-[#1E293B] bg-[#0F172A] flex flex-col z-40 text-[#D6D0C3]">
-          <div className="h-9 px-4 bg-[#1F3A34] border-b border-[#1E293B] flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-[#F4F1E9] flex items-center space-x-1.5 font-semibold">
-              <Activity className="w-3.5 h-3.5 text-[#A47B48]" />
+        <div className="h-72 border-t border-white/10 bg-[#0F172A]/95 backdrop-blur-2xl flex flex-col z-40 text-[#CBD5E1] shadow-2xl">
+          <div className="h-11 px-6 bg-white/5 border-b border-white/10 flex items-center justify-between">
+            <span className="text-xs font-sans uppercase text-white flex items-center space-x-2 font-medium tracking-wider">
+              <Activity className="w-4 h-4 text-[#818CF8]" />
               <span>Real-Time Investigation Event Telemetry</span>
             </span>
             <button
               onClick={() => setShowEventDrawer(false)}
-              className="text-xs text-[#D6D0C3] hover:text-white font-mono cursor-pointer"
+              className="text-xs text-white/70 hover:text-white font-sans px-3 py-1 rounded-full bg-white/10 cursor-pointer transition-colors"
             >
               Close
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 font-mono text-xs space-y-1">
+          <div className="flex-1 overflow-y-auto p-4 font-mono text-xs space-y-1.5">
             {events.map((ev, idx) => (
-              <div key={idx} className="flex items-start space-x-3 text-[#D6D0C3] hover:text-white">
-                <span className="text-[#79756C] shrink-0">#{ev.sequence || idx + 1}</span>
-                <span className="text-[#A47B48] shrink-0">[{ev.event_type}]</span>
-                <span className="text-[#F4F1E9] truncate">{JSON.stringify(ev.payload)}</span>
+              <div key={idx} className="flex items-start space-x-3 text-[#94A3B8] hover:text-white p-1 rounded hover:bg-white/5 transition-colors">
+                <span className="text-[#64748B] shrink-0">#{ev.sequence || idx + 1}</span>
+                <span className="text-[#818CF8] shrink-0 font-semibold">[{ev.event_type}]</span>
+                <span className="text-white/90 truncate">{JSON.stringify(ev.payload)}</span>
               </div>
             ))}
           </div>

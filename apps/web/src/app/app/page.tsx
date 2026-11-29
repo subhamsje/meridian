@@ -1122,7 +1122,7 @@ export default function WorkspaceApp() {
           LEFT SIDEBAR: Projects, Simulations & Navigation
          ========================================================================= */}
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-72 xl:w-80 border-r border-[#D6D0C3] bg-white flex-col justify-between shrink-0">
+      <aside className="hidden lg:flex w-80 xl:w-88 border-r border-[#D6D0C3] bg-white flex-col justify-between shrink-0">
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
           <div className="h-16 border-b border-[#D6D0C3] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
@@ -1858,14 +1858,14 @@ export default function WorkspaceApp() {
                   </div>
 
                   {/* Autonomous Intelligence Engine Control Room Card */}
-                  <div className="p-5 rounded-xl bg-[#0E231C] text-[#F7F5EF] border border-[#1E4337] shadow-sm space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E4337] pb-3">
+                  <div className="p-5 rounded-xl bg-[#0F172A] text-[#F7F5EF] border border-white/10 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
                       <div className="flex items-center space-x-2">
                         <span className={`w-2.5 h-2.5 rounded-full ${isExecuting ? "bg-amber-400 animate-ping" : "bg-[#4F46E5]"}`}></span>
                         <span className="font-mono text-xs uppercase tracking-wider text-[#A47B48] font-bold">
                           Autonomous Investigation Control Room
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-[#16382E] border border-[#275344] text-[10px] font-mono text-[#8BB7A7]">
+                        <span className="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-[10px] font-mono text-[#818CF8]">
                           {isExecuting ? "PIPELINE EXECUTING" : (activeExecution?.status?.toUpperCase() || "READY")}
                         </span>
                       </div>
@@ -1887,7 +1887,7 @@ export default function WorkspaceApp() {
                               const found = executionsList.find(x => x.id === e.target.value);
                               if (found) setActiveExecution(found);
                             }}
-                            className="bg-[#14392E] text-white border border-[#235748] rounded px-2 py-1 text-[11px] font-mono"
+                            className="bg-[#1E293B] text-white border border-white/10 rounded px-2 py-1 text-[11px] font-mono"
                           >
                             {executionsList.map((ex: any, idx: number) => (
                               <option key={ex.id || `exec-${idx}`} value={ex.id || ""}>
@@ -1920,8 +1920,8 @@ export default function WorkspaceApp() {
                               isCurrent && isExecuting
                                 ? "bg-[#B58A4F]/20 border-[#B58A4F] text-[#F7F5EF] ring-1 ring-[#B58A4F]"
                                 : isCompleted
-                                ? "bg-[#14392E] border-[#224A3D] text-[#8BB8A8]"
-                                : "bg-[#0B1E18] border-[#1C4135] text-[#4F46E5]"
+                                ? "bg-[#1E293B] border-white/10 text-[#94A3B8]"
+                                : "bg-[#0B132B] border-white/10 text-[#4F46E5]"
                             }`}
                           >
                             <div className="font-bold truncate">{st.label}</div>
@@ -1936,14 +1936,14 @@ export default function WorkspaceApp() {
                     {/* Progress Bar & Real-Time Event Feed */}
                     <div className="space-y-2 pt-1">
                       <div className="flex items-center justify-between text-[11px] font-mono">
-                        <span className="text-[#8BB8A8]">
+                        <span className="text-[#94A3B8]">
                           {isExecuting ? "Executing multi-agent autonomous workflow..." : "Pipeline execution state"}
                         </span>
                         <span className="text-amber-400 font-bold">
                           {activeExecution?.progress_percentage ?? 100}%
                         </span>
                       </div>
-                      <div className="w-full h-1.5 rounded-full bg-[#14392E] overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-[#1E293B] overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-[#B58A4F] to-[#818CF8] transition-all duration-300"
                           style={{ width: `${activeExecution?.progress_percentage ?? 100}%` }}
@@ -1952,12 +1952,12 @@ export default function WorkspaceApp() {
 
                       {/* Live Event Stream Ticker */}
                       {liveEvents.length > 0 && (
-                        <div className="mt-3 p-2.5 rounded bg-[#071510] border border-[#16382E] text-[11px] font-mono text-[#D6D0C3] space-y-1 max-h-24 overflow-y-auto">
+                        <div className="mt-3 p-2.5 rounded bg-[#0B132B] border border-white/10 text-[11px] font-mono text-[#D6D0C3] space-y-1 max-h-24 overflow-y-auto">
                           <div className="text-[9px] uppercase tracking-wider text-[#A47B48] font-bold">
                             Live Stream Events ({liveEvents.length})
                           </div>
                           {liveEvents.slice(0, 3).map((ev: any, idx: number) => (
-                            <div key={idx} className="truncate text-[#8BB8A8]">
+                            <div key={idx} className="truncate text-[#94A3B8]">
                               <span className="text-amber-400">[{ev.type || "event"}]</span> {ev.message || ev.detail || JSON.stringify(ev).slice(0, 80)}
                             </div>
                           ))}

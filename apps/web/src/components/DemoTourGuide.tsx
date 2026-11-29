@@ -136,29 +136,29 @@ export default function DemoTourGuide({
   };
 
   return (
-    <div className="fixed bottom-10 right-4 sm:right-8 z-50 max-w-md w-full animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-      <div className="rounded-xl bg-[#0F172A]/95 border-2 border-[#A47B48] backdrop-blur-xl shadow-2xl p-4 sm:p-5 text-white flex flex-col space-y-3 font-sans select-none ring-4 ring-[#A47B48]/20">
+    <div className="fixed bottom-10 right-4 sm:right-8 z-50 max-w-lg w-full animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
+      <div className="rounded-2xl bg-[#0F172A]/95 border border-[#818CF8]/40 backdrop-blur-2xl shadow-2xl p-6 text-white flex flex-col space-y-4 font-sans select-none ring-4 ring-[#4F46E5]/15">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <div className="flex items-center space-x-2">
-            <div className="w-6 h-6 rounded-md bg-[#A47B48] flex items-center justify-center text-white shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center space-x-2.5">
+            <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shadow-xs">
+              <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#E5B842] font-bold">
-                Guided 2-Minute Executive Tour
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#818CF8] font-semibold">
+                Guided Executive Tour
               </span>
-              <div className="text-xs font-serif font-bold text-white leading-tight">
+              <div className="text-sm font-serif font-bold text-white leading-tight mt-0.5">
                 {step.title}
               </div>
             </div>
           </div>
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center space-x-1.5">
             <button
               onClick={() => setIsAutoPlaying(prev => !prev)}
               aria-label={isAutoPlaying ? "Pause Tour Autoplay" : "Resume Tour Autoplay"}
-              className={`p-1 rounded text-xs transition-colors cursor-pointer ${
-                isAutoPlaying ? "bg-amber-400/20 text-amber-300" : "text-white/60 hover:text-white"
+              className={`p-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                isAutoPlaying ? "bg-[#4F46E5]/30 text-[#818CF8]" : "text-white/60 hover:text-white"
               }`}
               title={isAutoPlaying ? "Pause Autoplay" : "Resume Autoplay"}
             >
@@ -167,7 +167,7 @@ export default function DemoTourGuide({
             <button
               onClick={onClose}
               aria-label="Close Tour Guide"
-              className="p-1 rounded text-white/60 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-white/60 hover:text-white transition-colors cursor-pointer"
               title="Close Tour"
             >
               <X className="w-4 h-4" />
@@ -176,28 +176,28 @@ export default function DemoTourGuide({
         </div>
 
         {/* Content Body */}
-        <div className="space-y-2 text-xs">
+        <div className="space-y-3 text-xs">
           <div className="flex items-center space-x-2">
-            <span className="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/30 font-semibold">
+            <span className="text-[10px] font-sans px-2.5 py-1 rounded-full bg-[#4F46E5]/20 text-[#818CF8] border border-[#818CF8]/30 font-medium">
               {step.badge}
             </span>
-            <span className="text-[10.5px] text-white/50 font-mono">
+            <span className="text-[11px] text-white/50 font-mono">
               Stage 0{step.stage} of 05
             </span>
           </div>
 
-          <p className="text-white/90 font-serif leading-relaxed text-[12px]">
+          <p className="text-white/90 font-serif leading-relaxed text-[13px]">
             {step.explanation}
           </p>
 
-          <div className="p-2 rounded bg-black/30 border border-white/10 text-[11px] text-[#D6D0C3] font-mono flex items-start space-x-1.5">
-            <span className="text-[#E5B842] shrink-0 font-bold">PRO-TIP:</span>
+          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-[#CBD5E1] font-sans flex items-start space-x-2">
+            <span className="text-[#818CF8] shrink-0 font-bold font-mono">PRO-TIP:</span>
             <span>{step.actionNote}</span>
           </div>
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono">
+        <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
           {/* Progress Indicator Dots */}
           <div className="flex items-center space-x-1.5">
             {TOUR_STEPS.map((_, i) => (
@@ -205,7 +205,7 @@ export default function DemoTourGuide({
                 key={i}
                 className={`w-2 h-2 rounded-full transition-all ${
                   i === currentStepIdx
-                    ? "bg-[#E5B842] w-4"
+                    ? "bg-[#4F46E5] w-5"
                     : "bg-white/30"
                 }`}
               />
@@ -213,12 +213,12 @@ export default function DemoTourGuide({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 font-sans">
             <button
               onClick={handlePrev}
               disabled={currentStepIdx === 0}
               aria-label="Previous tour step"
-              className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white disabled:opacity-30 cursor-pointer flex items-center space-x-0.5"
+              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white disabled:opacity-30 cursor-pointer flex items-center space-x-1 transition-all"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -227,7 +227,7 @@ export default function DemoTourGuide({
             <button
               onClick={handleNext}
               aria-label={currentStepIdx === TOUR_STEPS.length - 1 ? "Finish tour" : "Next tour stage"}
-              className="px-3 py-1 rounded bg-[#A47B48] hover:bg-[#8e6838] text-white font-semibold flex items-center space-x-1 cursor-pointer shadow-xs transition-colors"
+              className="px-4 py-1.5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium flex items-center space-x-1 cursor-pointer shadow-sm transition-all"
             >
               <span>{currentStepIdx === TOUR_STEPS.length - 1 ? "Finish Tour" : "Next Stage"}</span>
               <ChevronRight className="w-3.5 h-3.5" />
