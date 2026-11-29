@@ -114,6 +114,16 @@ def init_db():
                 except Exception:
                     pass
 
+            # AgentInterviewMessage column migrations
+            for col_name, col_type in [
+                ("tokens_consumed", "INTEGER DEFAULT 0")
+            ]:
+                try:
+                    conn.execute(text(f"ALTER TABLE agent_interview_messages ADD COLUMN {col_name} {col_type}"))
+                    conn.commit()
+                except Exception:
+                    pass
+
 def get_db():
     db = SessionLocal()
     try:
