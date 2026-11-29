@@ -132,7 +132,7 @@ export default function HashVerifierModal({
               Documentary Filing Metadata
             </div>
             <div className="text-sm font-serif font-bold text-[#172B27]">{sourceTitle}</div>
-            <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono text-[#79756C] pt-1">
+            <div className="grid grid-cols-2 gap-2 text-xs font-mono text-[#79756C] pt-1">
               <div>Filing Date: <span className="text-[#172B27] font-semibold">{filingDate}</span></div>
               <div className="truncate">Source URL: <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-[#A47B48] underline">{sourceUrl}</a></div>
             </div>
@@ -140,9 +140,9 @@ export default function HashVerifierModal({
 
           {/* Raw Extracted Passage */}
           <div className="space-y-1.5">
-            <div className="text-[10.5px] font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
+            <div className="text-xs font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
               <span>Audited Raw Text Passage (Input Payload):</span>
-              <span className="text-[10px] text-[#A47B48]">{rawText.length} Bytes</span>
+              <span className="text-xs text-[#A47B48]">{rawText.length} Bytes</span>
             </div>
             <div className="p-3.5 rounded-lg bg-[#F4F1E9] border border-[#D6D0C3] font-serif text-[#172B27] text-xs leading-relaxed italic">
               "{rawText}"
@@ -151,17 +151,19 @@ export default function HashVerifierModal({
 
           {/* Live Computed SHA-256 Hash Display */}
           <div className="space-y-1.5">
-            <div className="text-[10.5px] font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
+            <div className="text-xs font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
               <span>Real-Time Computed In-Browser SHA-256 Digest:</span>
-              <span className="text-[10px] text-emerald-700 font-bold">crypto.subtle.digest(&quot;SHA-256&quot;)</span>
+              <span className="text-xs text-emerald-700 font-bold">crypto.subtle.digest(&quot;SHA-256&quot;)</span>
             </div>
             <div className="p-3 rounded-lg bg-[#172B27] text-white font-mono text-xs flex items-center justify-between gap-2 shadow-inner border border-[#233F3A]">
               <span className="truncate text-[#8DE3B9] select-all">
                 {computing ? "Computing raw byte hash..." : (computedHash || expectedHash)}
               </span>
               <button
+                type="button"
                 onClick={handleCopyHash}
-                className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-sans flex items-center space-x-1 shrink-0 transition-colors cursor-pointer"
+                aria-label="Copy computed hash to clipboard"
+                className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-sans flex items-center space-x-1 shrink-0 transition-colors cursor-pointer"
                 title="Copy Hash to Clipboard"
               >
                 <Copy className="w-3 h-3" />
@@ -173,9 +175,11 @@ export default function HashVerifierModal({
 
         {/* Footer */}
         <div className="p-3.5 bg-[#FAF8F5] border-t border-[#D6D0C3] flex items-center justify-between shrink-0 text-xs font-mono">
-          <span className="text-[#79756C] text-[10.5px]">Standard: NIST FIPS 180-4 Cryptographic Hash Standards</span>
+          <span className="text-[#79756C] text-xs">Standard: NIST FIPS 180-4 Cryptographic Hash Standards</span>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close hash verifier modal"
             className="px-4 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium cursor-pointer transition-colors"
           >
             Close Verifier

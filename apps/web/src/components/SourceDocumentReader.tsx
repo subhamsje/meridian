@@ -166,7 +166,7 @@ export default function SourceDocumentReader({
           </div>
 
           {/* Source Tier Filter Pills */}
-          <div className="flex flex-wrap gap-1 text-[10px] font-mono">
+          <div className="flex flex-wrap gap-1 text-xs font-mono">
             {[
               { id: "ALL", label: "All Tiers" },
               { id: "sec_filing", label: "SEC Filings" },
@@ -175,7 +175,9 @@ export default function SourceDocumentReader({
             ].map(t => (
               <button
                 key={t.id}
+                type="button"
                 onClick={() => setTierFilter(t.id)}
+                aria-label={`Filter evidence by ${t.label}`}
                 className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
                   tierFilter === t.id
                     ? "bg-[#172B27] text-white font-medium"

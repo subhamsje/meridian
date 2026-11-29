@@ -191,7 +191,7 @@ export default function ThreeStatementViewer({
         </div>
 
         {/* Segmented Sub-Tab Switcher */}
-        <div className="flex items-center space-x-1 p-0.5 rounded-lg bg-[#F4F1E9] border border-[#D6D0C3] text-xs font-mono shrink-0">
+        <div className="flex items-center space-x-1 p-0.5 rounded-lg bg-[#F4F1E9] border border-[#D6D0C3] text-xs font-mono shrink-0" role="tablist" aria-label="Financial Statement Types">
           {[
             { id: "income", label: "Income Statement" },
             { id: "balance", label: "Balance Sheet" },
@@ -199,6 +199,9 @@ export default function ThreeStatementViewer({
           ].map((tab) => (
             <button
               key={tab.id}
+              role="tab"
+              aria-selected={statementType === tab.id}
+              aria-label={`View ${tab.label}`}
               onClick={() => setStatementType(tab.id as any)}
               className={`px-3 py-1.5 rounded-md font-medium transition-all cursor-pointer ${
                 statementType === tab.id

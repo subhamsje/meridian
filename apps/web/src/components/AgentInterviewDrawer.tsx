@@ -182,6 +182,7 @@ export default function AgentInterviewDrawer({
         </div>
         <button
           onClick={onClose}
+          aria-label="Close interview drawer"
           className="p-2 rounded-lg text-[#79756C] hover:text-[#172B27] hover:bg-black/5 cursor-pointer transition-colors"
         >
           <X className="w-5 h-5" />
@@ -189,8 +190,11 @@ export default function AgentInterviewDrawer({
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#D6D0C3] bg-white text-xs font-mono">
+      <div className="flex border-b border-[#D6D0C3] bg-white text-xs font-mono" role="tablist" aria-label="Interview Drawer Tabs">
         <button
+          role="tab"
+          aria-selected={activeTab === "chat"}
+          aria-label="Interrogate one-on-one tab"
           onClick={() => setActiveTab("chat")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
             activeTab === "chat" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
@@ -200,6 +204,9 @@ export default function AgentInterviewDrawer({
           <span>Interrogate (1-on-1)</span>
         </button>
         <button
+          role="tab"
+          aria-selected={activeTab === "vault"}
+          aria-label={`Evidence Vault tab with ${filteredEvidence.length} items`}
           onClick={() => setActiveTab("vault")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
             activeTab === "vault" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
@@ -209,6 +216,9 @@ export default function AgentInterviewDrawer({
           <span>Evidence Vault ({filteredEvidence.length})</span>
         </button>
         <button
+          role="tab"
+          aria-selected={activeTab === "claims"}
+          aria-label={`Claims and Debates tab with ${agentClaims.length} items`}
           onClick={() => setActiveTab("claims")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
             activeTab === "claims" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
@@ -315,6 +325,7 @@ export default function AgentInterviewDrawer({
               <button
                 type="submit"
                 disabled={loading || !inputPrompt.trim()}
+                aria-label="Send interrogation message to specialist"
                 className="px-4 py-2.5 rounded-lg bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1 shadow-sm"
               >
                 <Send className="w-3.5 h-3.5" />

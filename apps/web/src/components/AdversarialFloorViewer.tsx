@@ -89,6 +89,7 @@ export default function AdversarialFloorViewer({
       {/* Pause / Resume Debate Floor */}
       <button
         onClick={onTogglePause}
+        aria-label={isPaused ? "Resume automated multi-agent debate" : "Pause debate floor to inspect claims"}
         className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center space-x-1.5 cursor-pointer border transition-colors ${
           isPaused
             ? "bg-[#EAF2ED] text-[#264D3B] border-[#264D3B]/40 hover:bg-[#d8e8dc]"
@@ -103,6 +104,7 @@ export default function AdversarialFloorViewer({
       {/* Intervene & Inject Counter-Evidence */}
       <button
         onClick={() => setShowInterveneModal(true)}
+        aria-label="Open modal to inject counter-evidence into debate floor"
         className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#172B27] hover:bg-[#233F3A] text-white flex items-center space-x-1.5 cursor-pointer shadow-sm transition-colors"
       >
         <PlusCircle className="w-3.5 h-3.5" />
@@ -121,7 +123,9 @@ export default function AdversarialFloorViewer({
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setShowInterveneModal(false)}
+                aria-label="Close intervention modal"
                 className="text-[#79756C] hover:text-[#172B27] cursor-pointer"
               >
                 ✕
@@ -207,6 +211,7 @@ export default function AdversarialFloorViewer({
                 <button
                   type="button"
                   onClick={() => setShowInterveneModal(false)}
+                  aria-label="Cancel intervention and return to debate floor"
                   className="px-4 py-2 rounded-lg border border-[#D6D0C3] text-[#79756C] hover:bg-[#F4F1E9] cursor-pointer"
                 >
                   Cancel
@@ -214,6 +219,7 @@ export default function AdversarialFloorViewer({
                 <button
                   type="submit"
                   disabled={submitting || !counterEvidenceText.trim()}
+                  aria-label="Submit counter-evidence intervention"
                   className="px-4 py-2 rounded-lg bg-[#172B27] hover:bg-[#233F3A] text-white font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1 shadow-sm"
                 >
                   <Send className="w-3.5 h-3.5" />

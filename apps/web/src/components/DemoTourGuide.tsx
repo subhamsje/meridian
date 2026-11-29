@@ -156,6 +156,7 @@ export default function DemoTourGuide({
           <div className="flex items-center space-x-1">
             <button
               onClick={() => setIsAutoPlaying(prev => !prev)}
+              aria-label={isAutoPlaying ? "Pause Tour Autoplay" : "Resume Tour Autoplay"}
               className={`p-1 rounded text-xs transition-colors cursor-pointer ${
                 isAutoPlaying ? "bg-amber-400/20 text-amber-300" : "text-white/60 hover:text-white"
               }`}
@@ -165,6 +166,7 @@ export default function DemoTourGuide({
             </button>
             <button
               onClick={onClose}
+              aria-label="Close Tour Guide"
               className="p-1 rounded text-white/60 hover:text-white transition-colors cursor-pointer"
               title="Close Tour"
             >
@@ -215,6 +217,7 @@ export default function DemoTourGuide({
             <button
               onClick={handlePrev}
               disabled={currentStepIdx === 0}
+              aria-label="Previous tour step"
               className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white disabled:opacity-30 cursor-pointer flex items-center space-x-0.5"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -223,6 +226,7 @@ export default function DemoTourGuide({
 
             <button
               onClick={handleNext}
+              aria-label={currentStepIdx === TOUR_STEPS.length - 1 ? "Finish tour" : "Next tour stage"}
               className="px-3 py-1 rounded bg-[#A47B48] hover:bg-[#8e6838] text-white font-semibold flex items-center space-x-1 cursor-pointer shadow-xs transition-colors"
             >
               <span>{currentStepIdx === TOUR_STEPS.length - 1 ? "Finish Tour" : "Next Stage"}</span>

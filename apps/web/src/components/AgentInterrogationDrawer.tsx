@@ -210,8 +210,11 @@ export default function AgentInterrogationDrawer({
         </div>
 
         {/* Tab Navigation */}
-        <div className="h-11 border-b border-[#D6D0C3] bg-[#F4F1E9] px-4 flex items-center space-x-2 shrink-0 text-xs font-mono">
+        <div className="h-11 border-b border-[#D6D0C3] bg-[#F4F1E9] px-4 flex items-center space-x-2 shrink-0 text-xs font-mono" role="tablist" aria-label="Interrogation Drawer Tabs">
           <button
+            role="tab"
+            aria-selected={activeTab === "ask"}
+            aria-label="Interrogate agent tab"
             onClick={() => setActiveTab("ask")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
               activeTab === "ask" ? "bg-[#172B27] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#172B27]"
@@ -221,6 +224,9 @@ export default function AgentInterrogationDrawer({
             <span>Interrogate</span>
           </button>
           <button
+            role="tab"
+            aria-selected={activeTab === "evidence"}
+            aria-label={`Evidence Vault tab with ${filteredEvidence.length} items`}
             onClick={() => setActiveTab("evidence")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
               activeTab === "evidence" ? "bg-[#172B27] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#172B27]"
@@ -230,6 +236,9 @@ export default function AgentInterrogationDrawer({
             <span>Evidence Vault ({filteredEvidence.length})</span>
           </button>
           <button
+            role="tab"
+            aria-selected={activeTab === "claims"}
+            aria-label={`Claims and Challenges tab with ${agentClaims.length} items`}
             onClick={() => setActiveTab("claims")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
               activeTab === "claims" ? "bg-[#172B27] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#172B27]"
@@ -317,6 +326,7 @@ export default function AgentInterrogationDrawer({
               <button
                 type="submit"
                 disabled={loading || !inputPrompt.trim()}
+                aria-label="Send analytical query to agent"
                 className="px-3.5 py-2 rounded bg-[#172B27] hover:bg-[#233F3A] text-white font-medium text-xs flex items-center space-x-1 cursor-pointer transition-all disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />

@@ -54,6 +54,7 @@ import { ReactFlowKnowledgeGraph } from "@/components/ReactFlowKnowledgeGraph";
 import AgentInterrogationDrawer from "@/components/AgentInterrogationDrawer";
 import DemoTourGuide from "@/components/DemoTourGuide";
 import HashVerifierModal from "@/components/HashVerifierModal";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { ARCHETYPES, CompanyArchetype } from "@/lib/archetypesData";
 
 export default function FlagshipDemoPage() {
@@ -1467,65 +1468,69 @@ export default function FlagshipDemoPage() {
                 </button>
               </div>
 
-              {/* Viewport Render */}
-              {graphEngine === "canvas" ? (
-                <LivingKnowledgeGraph
-                  nodes={filteredGraphData.nodes}
-                  edges={filteredGraphData.edges}
-                  selectedNode={selectedNode}
-                  onSelectNode={(node) => {
-                    setSelectedNode(node);
-                    setSelectedEdge(null);
-                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                      setRightPanelCollapsed(false);
-                    }
-                  }}
-                  selectedEdge={selectedEdge}
-                  onSelectEdge={(edge) => {
-                    setSelectedEdge(edge);
-                    setSelectedNode(null);
-                    setInspectedGraphEdge(edge);
-                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                      setRightPanelCollapsed(false);
-                    }
-                  }}
-                  affectedEntityNames={activeHypoResult?.affected_entities || []}
-                  searchQuery={graphSearch}
-                  typeFilter={graphTypeFilter}
-                  showInternalInspector={false}
-                />
-              ) : (
-                <ReactFlowKnowledgeGraph
-                  nodes={filteredGraphData.nodes}
-                  edges={filteredGraphData.edges}
-                  selectedNode={selectedNode}
-                  onSelectNode={(node) => {
-                    setSelectedNode(node);
-                    setSelectedEdge(null);
-                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                      setRightPanelCollapsed(false);
-                    }
-                  }}
-                  selectedEdge={selectedEdge}
-                  onSelectEdge={(edge) => {
-                    setSelectedEdge(edge);
-                    setSelectedNode(null);
-                    setInspectedGraphEdge(edge);
-                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                      setRightPanelCollapsed(false);
-                    }
-                  }}
-                  searchQuery={graphSearch}
-                  typeFilter={graphTypeFilter}
-                />
-              )}
+              {/* Viewport Render wrapped in ErrorBoundary */}
+              <ErrorBoundary fallbackTitle="Knowledge Graph Render Failure">
+                {graphEngine === "canvas" ? (
+                  <LivingKnowledgeGraph
+                    nodes={filteredGraphData.nodes}
+                    edges={filteredGraphData.edges}
+                    selectedNode={selectedNode}
+                    onSelectNode={(node) => {
+                      setSelectedNode(node);
+                      setSelectedEdge(null);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                        setRightPanelCollapsed(false);
+                      }
+                    }}
+                    selectedEdge={selectedEdge}
+                    onSelectEdge={(edge) => {
+                      setSelectedEdge(edge);
+                      setSelectedNode(null);
+                      setInspectedGraphEdge(edge);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                        setRightPanelCollapsed(false);
+                      }
+                    }}
+                    affectedEntityNames={activeHypoResult?.affected_entities || []}
+                    searchQuery={graphSearch}
+                    typeFilter={graphTypeFilter}
+                    showInternalInspector={false}
+                  />
+                ) : (
+                  <ReactFlowKnowledgeGraph
+                    nodes={filteredGraphData.nodes}
+                    edges={filteredGraphData.edges}
+                    selectedNode={selectedNode}
+                    onSelectNode={(node) => {
+                      setSelectedNode(node);
+                      setSelectedEdge(null);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                        setRightPanelCollapsed(false);
+                      }
+                    }}
+                    selectedEdge={selectedEdge}
+                    onSelectEdge={(edge) => {
+                      setSelectedEdge(edge);
+                      setSelectedNode(null);
+                      setInspectedGraphEdge(edge);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                        setRightPanelCollapsed(false);
+                      }
+                    }}
+                    searchQuery={graphSearch}
+                    typeFilter={graphTypeFilter}
+                  />
+                )}
+              </ErrorBoundary>
             </div>
 
             {/* Right Panel: Contextual Entity & Provenance Inspector (Desktop Sidebar or Mobile Overlay Drawer) */}
             {rightPanelCollapsed ? (
               <div className="hidden lg:flex w-10 shrink-0 h-full flex-col items-center py-3 border-l border-[#D6D0C3] bg-white z-20 select-none">
                 <button
+                  type="button"
                   onClick={() => setRightPanelCollapsed(false)}
+                  aria-label="Expand Provenance Inspector Panel"
                   className="p-2 rounded text-[#79756C] hover:text-[#172B27] hover:bg-[#F4F1E9] transition-colors cursor-pointer"
                   title="Expand Provenance Inspector"
                 >
