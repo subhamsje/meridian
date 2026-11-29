@@ -8,6 +8,8 @@ import hashlib
 import json
 import logging
 import re
+import ipaddress
+import socket
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -18,6 +20,38 @@ import httpx
 logger = logging.getLogger("meridian.web_research")
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 (MERIDIAN-Intelligence-Auditor/2.0)"
+
+def is_safe_external_url(url: str) -> bool:
+    """
+    Enterprise SSRF Protection:
+    Ensures requested URL resolves strictly to a public external IP.
+    Blocks:
+    - Loopback (127.0.0.0/8, ::1)
+    - Private networks (RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)
+    - Cloud instance metadata (169.254.169.254, link-local)
+    - Non-HTTP/HTTPS protocols
+    """
+    try:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme not in ["http", "https"]:
+            return False
+        hostname = parsed.hostname
+        if not hostname:
+            return False
+
+        # Disallow localhost directly
+        if hostname.lower() in ["localhost", "127.0.0.1", "::1", "metadata.google.internal"]:
+            return False
+
+        # Resolve IP and verify public routability
+        ip_info = socket.gethostbyname(hostname)
+        ip_obj = ipaddress.ip_address(ip_info)
+
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved:
+            return False
+        return True
+    except Exception:
+        return False
 
 class WebResearchEngine:
     """
@@ -170,9 +204,13 @@ class WebResearchEngine:
     @classmethod
     def _fetch_page_content(cls, url: str, fallback_title: str) -> Optional[Dict[str, Any]]:
         """
-        Genuinely fetches the destination page content, verifies HTTP 200,
+        Genuinely fetches destination page content with SSRF validation, verifies HTTP 200,
         strips HTML tags, extracts meaningful text passages, and generates an SHA-256 hash.
         """
+        if not is_safe_external_url(url):
+            logger.warning(f"SSRF Protection: Blocked prohibited destination URL: {url}")
+            return None
+
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=4.5) as resp:
