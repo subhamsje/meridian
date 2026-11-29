@@ -61,6 +61,7 @@ import { SimulationAnalyticsCharts } from "@/components/SimulationAnalyticsChart
 import { AgentNetworkGraph } from "@/components/AgentNetworkGraph";
 import AgentInterviewDrawer from "@/components/AgentInterviewDrawer";
 import AdversarialFloorViewer from "@/components/AdversarialFloorViewer";
+import TemporalGraphPlayback from "@/components/TemporalGraphPlayback";
 
 interface Investigation {
   id: string;
@@ -2152,6 +2153,17 @@ export default function WorkspaceApp() {
                           onSelectEdge={(e) => { setSelectedEdge(e); setSelectedNode(null); }}
                         />
                       )}
+                    </div>
+                  )}
+
+                  {/* Temporal Playback Drawer in Graph View */}
+                  {selectedInvId && (
+                    <div className="shrink-0 p-4 bg-[#EDE8DE] border-t border-[#D6D0C3]">
+                      <TemporalGraphPlayback
+                        companyId={invDetail?.company_id || invDetail?.company?.id || selectedInvId}
+                        companyName={invDetail?.company?.name || invDetail?.company_name || "Investigated Company"}
+                        apiBaseUrl={API_BASE}
+                      />
                     </div>
                   )}
                 </div>

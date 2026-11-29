@@ -93,6 +93,9 @@ class CorporateEntityRelationship(Base):
     verification_status = Column(String(50), default="verified_disclosure") # verified_disclosure, reported, inferred
     source_reference = Column(String(255), nullable=True)
     evidence_item_id = Column(String(36), ForeignKey("evidence_items.id", ondelete="SET NULL"), nullable=True)
+    valid_from = Column(String(50), nullable=True) # ISO Date or Year e.g. "2021-01-01"
+    valid_until = Column(String(50), nullable=True) # ISO Date or Year, NULL if active
+    historical_status = Column(String(50), default="active") # active, terminated, disputed
     start_period = Column(String(50), nullable=True)
     end_period = Column(String(50), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -237,5 +240,65 @@ class AgentInterviewMessage(Base):
     timestamp = Column(DateTime, default=datetime.utcnow)
 
     session = relationship("AgentInterviewSession", back_populates="messages")
+
+
+# ==============================================================================
+# PHASE 5: CONTINUOUS SURVEILLANCE, THESIS VERSIONING & INSTITUTIONAL MEMORY
+# ==============================================================================
+
+class MonitoringEvent(Base):
+    __tablename__ = "monitoring_events"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    watchlist_id = Column(String(36), ForeignKey("company_watchlists.id", ondelete="SET NULL"), nullable=True, index=True)
+    event_type = Column(String(50), nullable=False, index=True) # sec_filing, press_release, insider_trade, guidance_revision, litigation
+    filing_type = Column(String(20), nullable=True, index=True) # 8-K, 10-Q, 10-K, Form 4, PR
+    headline = Column(String(255), nullable=False)
+    source_url = Column(String(500), nullable=True)
+    raw_payload = Column(JSON, default=dict)
+    sha256_hash = Column(String(64), nullable=False, index=True)
+    processed = Column(Boolean, default=False)
+    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+
+    company = relationship("Company")
+    watchlist = relationship("CompanyWatchlist")
+
+
+class InvestmentThesisVersion(Base):
+    __tablename__ = "investment_thesis_versions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    thesis_id = Column(String(36), ForeignKey("investment_theses.id", ondelete="CASCADE"), nullable=False, index=True)
+    version_number = Column(Integer, nullable=False, default=1)
+    thesis_title = Column(String(255), nullable=False)
+    core_thesis = Column(Text, nullable=False)
+    conviction_status = Column(String(50), nullable=False) # high_conviction, neutral, weakened, invalidated
+    invalidation_score = Column(Float, default=0.15)
+    key_assumptions = Column(JSON, default=list)
+    invalidation_triggers = Column(JSON, default=list)
+    change_reason = Column(Text, nullable=False) # Explanation of trigger breach or thesis evolution
+    triggering_event_id = Column(String(36), ForeignKey("monitoring_events.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    thesis = relationship("InvestmentThesis")
+    triggering_event = relationship("MonitoringEvent")
+
+
+class InstitutionalMemoryRecord(Base):
+    __tablename__ = "institutional_memory_records"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    investigation_id = Column(String(36), ForeignKey("investigations.id", ondelete="SET NULL"), nullable=True, index=True)
+    record_type = Column(String(50), nullable=False, index=True) # established_fact, past_projection, invalidated_assumption, source_reputation
+    entity_key = Column(String(100), nullable=False, index=True)
+    summary = Column(Text, nullable=False)
+    prior_value = Column(String(100), nullable=True)
+    realized_value = Column(String(100), nullable=True)
+    accuracy_score = Column(Float, nullable=True) # 0.0 to 1.0 calibration
+    supporting_citations = Column(JSON, default=list)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    company = relationship("Company")
+    investigation = relationship("Investigation")
+
 
 

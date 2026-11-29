@@ -2483,5 +2483,101 @@ def hybrid_search_investigation_evidence(
     results = engine.hybrid_search(query=query, top_k=top_k)
     return {"query": query, "results": results, "total_candidates": len(documents)}
 
+# ---- Phase 5: Continuous Surveillance, Thesis Invalidation & Temporal Graph ----
+
+@app.post("/api/v1/companies/{company_id}/surveillance/events")
+def ingest_surveillance_monitoring_event(
+    company_id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Ingests a new regulatory or corporate event, running automated thesis invalidation checks.
+    """
+    event_type = payload.get("event_type", "sec_filing")
+    headline = payload.get("headline", "")
+    filing_type = payload.get("filing_type")
+    source_url = payload.get("source_url")
+    raw_payload = payload.get("raw_payload", {})
+
+    if not headline:
+        raise HTTPException(status_code=400, detail="Event headline is required")
+
+    from continuous_monitoring_service import ContinuousMonitoringService
+    ev = ContinuousMonitoringService.ingest_monitoring_event(
+        company_id=company_id,
+        event_type=event_type,
+        headline=headline,
+        filing_type=filing_type,
+        source_url=source_url,
+        raw_payload=raw_payload,
+        db=db
+    )
+    return {
+        "event_id": ev.id,
+        "headline": ev.headline,
+        "event_type": ev.event_type,
+        "sha256": ev.sha256_hash,
+        "timestamp": ev.timestamp.isoformat() if ev.timestamp else None
+    }
+
+@app.get("/api/v1/companies/{company_id}/theses/versions")
+def get_company_thesis_versions(
+    company_id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Retrieves version history (thesis_v1 -> thesis_v2) and invalidation evolution.
+    """
+    from extended_models import InvestmentThesis, InvestmentThesisVersion
+
+    versions = db.query(InvestmentThesisVersion).join(InvestmentThesis).filter(
+        InvestmentThesis.company_id == company_id
+    ).order_by(InvestmentThesisVersion.version_number.asc()).all()
+
+    return [
+        {
+            "id": v.id,
+            "version_number": v.version_number,
+            "thesis_title": v.thesis_title,
+            "conviction_status": v.conviction_status,
+            "invalidation_score": v.invalidation_score,
+            "change_reason": v.change_reason,
+            "created_at": v.created_at.isoformat() if v.created_at else None
+        }
+        for v in versions
+    ]
+
+@app.get("/api/v1/companies/{company_id}/temporal-graph")
+def get_company_temporal_graph(
+    company_id: str,
+    year: int = 2026,
+    db: Session = Depends(get_db)
+):
+    """
+    Retrieves relationship graph active at a specific historical year.
+    """
+    from temporal_graph_engine import TemporalGraphEngine
+    return TemporalGraphEngine.get_temporal_graph_at_year(
+        company_id=company_id,
+        target_year=year,
+        db=db
+    )
+
+@app.get("/api/v1/companies/{company_id}/institutional-memory")
+def get_company_institutional_memory_dossier(
+    company_id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Retrieves cumulative institutional memory, historical guidance fulfillment, and model accuracy.
+    """
+    from institutional_memory_service import InstitutionalMemoryService
+    return InstitutionalMemoryService.get_company_institutional_memory(
+        company_id=company_id,
+        db=db
+    )
+
+
 
 
