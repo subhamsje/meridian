@@ -1229,7 +1229,7 @@ export default function WorkspaceApp() {
                     </span>
                   </div>
                   <div className="text-[10px] text-[#79756C] font-mono truncate">
-                    {new Date(inv.created_at).toLocaleDateString()} â€¢ {inv.depth || "6 Agents"}
+                    {new Date(inv.created_at).toLocaleDateString()}  {inv.depth || "6 Agents"}
                   </div>
                 </button>
               ))
@@ -1331,7 +1331,7 @@ export default function WorkspaceApp() {
                       </span>
                     </div>
                     <div className="text-[10px] text-[#79756C] font-mono truncate">
-                      {new Date(inv.created_at).toLocaleDateString()} â€¢ {inv.depth || "6 Agents"}
+                      {new Date(inv.created_at).toLocaleDateString()}  {inv.depth || "6 Agents"}
                     </div>
                   </button>
                 ))}
@@ -1385,11 +1385,11 @@ export default function WorkspaceApp() {
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-[#79756C] font-mono flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
                     <span className="glass-pill-light px-2 py-0.5 rounded text-[10px] font-mono">{invDetail.debate_mode || "Adversarial"}</span>
-                    <span>â€¢</span>
+                    <span></span>
                     <span className="font-semibold text-[#0F172A]">{societyAgents.length} Agents</span>
-                    <span className="hidden sm:inline">â€¢</span>
+                    <span className="hidden sm:inline"></span>
                     <span className="hidden sm:inline">{interactions.length} Interactions</span>
-                    <span className="hidden md:inline">â€¢</span>
+                    <span className="hidden md:inline"></span>
                     <span className="hidden md:inline font-mono text-[#4F46E5] font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
                   </div>
                 </div>
@@ -1609,7 +1609,7 @@ export default function WorkspaceApp() {
                         <Network className="w-3 h-3" />
                         <strong className="text-[#0F172A] font-sans">LIVING KNOWLEDGE GRAPH</strong>
                       </span>
-                      <span>{graphData.nodes.length} ENTITIES â€¢ {graphData.edges.length} RELATIONS</span>
+                      <span>{graphData.nodes.length} ENTITIES  {graphData.edges.length} RELATIONS</span>
                     </div>
                     <div className="flex-1 relative">
                       <LivingKnowledgeGraph
@@ -1791,10 +1791,10 @@ export default function WorkspaceApp() {
                         <div>12:00:00.120 | Agents Assembled: {societyAgents.length} specialists active</div>
                         <div>12:00:00.124 | Knowledge Graph: {graphData.nodes.length} entities, {graphData.edges.length} relations</div>
                         <div>12:00:00.128 | Modeled Duration: 72 hours institutional deliberation</div>
-                        <div>12:00:00.132 | Status: {invDetail.status} â€¢ Total Interactions: {interactions.length}</div>
+                        <div>12:00:00.132 | Status: {invDetail.status}  Total Interactions: {interactions.length}</div>
                         {interactions.length > 0 && (
                           <div className="text-[#A47B48]">
-                            12:00:05.880 | Last Epoch: #{interactions[interactions.length - 1]?.round_number || 1} â€¢ {interactions[interactions.length - 1]?.interaction_type}
+                            12:00:05.880 | Last Epoch: #{interactions[interactions.length - 1]?.round_number || 1}  {interactions[interactions.length - 1]?.interaction_type}
                           </div>
                         )}
                         <div className="text-[#79756C]">
@@ -1818,9 +1818,9 @@ export default function WorkspaceApp() {
                       <div>
                         <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] uppercase mb-1">
                           <span>Sector: {invDetail?.company?.sector || "Semiconductors & AI Systems"}</span>
-                          <span>â€¢</span>
+                          <span></span>
                           <span className="text-[#A47B48] font-semibold">{invDetail?.company?.ticker || "EQUITY"}</span>
-                          <span>â€¢</span>
+                          <span></span>
                           <span className="text-[#4F46E5] font-semibold">{invDetail?.status || "ACTIVE"}</span>
                         </div>
                         <h2 className="text-xl font-serif font-bold text-[#0F172A]">
@@ -1837,7 +1837,7 @@ export default function WorkspaceApp() {
                           {invDetail?.depth || "Institutional"}
                         </div>
                         <div className="text-[10px] font-mono text-[#A47B48] mt-1">
-                          Budget: ${invDetail?.budget_limit_usd || 150} â€¢ Time: {invDetail?.time_limit_minutes || 60}m
+                          Budget: ${invDetail?.budget_limit_usd || 150}  Time: {invDetail?.time_limit_minutes || 60}m
                         </div>
                       </div>
                     </div>
@@ -1874,9 +1874,9 @@ export default function WorkspaceApp() {
                         {activeExecution && (
                           <>
                             <span>Run: <strong className="text-white">{activeExecution.execution_number ? `#${activeExecution.execution_number}` : activeExecution.id?.slice(0, 8)}</strong></span>
-                            <span>â€¢</span>
+                            <span></span>
                             <span>Tokens: <strong className="text-white">{activeExecution.total_tokens || 0}</strong></span>
-                            <span>â€¢</span>
+                            <span></span>
                             <span>Cost: <strong className="text-white">${(activeExecution.estimated_cost_usd || 0).toFixed(4)}</strong></span>
                           </>
                         )}
@@ -1891,7 +1891,7 @@ export default function WorkspaceApp() {
                           >
                             {executionsList.map((ex: any, idx: number) => (
                               <option key={ex.id || `exec-${idx}`} value={ex.id || ""}>
-                                Run #{ex.execution_number || (executionsList.length - idx)} â€¢ {ex.status} ({ex.progress_percentage || 0}%)
+                                Run #{ex.execution_number || (executionsList.length - idx)}  {ex.status} ({ex.progress_percentage || 0}%)
                               </option>
                             ))}
                           </select>
@@ -2240,9 +2240,9 @@ export default function WorkspaceApp() {
                                   </div>
                                   <div className="text-[10px] text-[#79756C] font-mono flex items-center space-x-3">
                                     <span>{(doc.file_size_bytes / 1024).toFixed(1)} KB</span>
-                                    <span>â€¢</span>
+                                    <span></span>
                                     <span>{doc.page_or_sheet_count} {doc.file_type === "xlsx" ? "sheets" : "pages"}</span>
-                                    <span>â€¢</span>
+                                    <span></span>
                                     <span>SHA: {doc.checksum_sha256?.slice(0, 10)}...</span>
                                   </div>
                                 </div>
@@ -2414,7 +2414,7 @@ export default function WorkspaceApp() {
                       <div className="p-4 rounded-xl bg-white border border-[#D6D0C3] flex items-center justify-between">
                         <div>
                           <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
-                            Autonomous Research Director Â· Falsifiable Hypotheses
+                            Autonomous Research Director · Falsifiable Hypotheses
                           </div>
                           <h3 className="font-serif font-bold text-[#0F172A] text-lg mt-0.5">
                             Competing Explanations & Evidence Coverage
@@ -2437,7 +2437,7 @@ export default function WorkspaceApp() {
                                 h.status === "contradicted" ? "bg-red-100 text-red-800" :
                                 "bg-amber-100 text-amber-800"
                               }`}>
-                                {h.status?.toUpperCase()} Â· {(h.confidence_score * 100).toFixed(0)}% Conf
+                                {h.status?.toUpperCase()} · {(h.confidence_score * 100).toFixed(0)}% Conf
                               </span>
                             </div>
                             <div className="font-serif text-[#0F172A] font-semibold text-sm leading-relaxed">
@@ -2599,7 +2599,7 @@ export default function WorkspaceApp() {
                                 {an.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
                               <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">
-                                {an.severity?.toUpperCase()} Â· {(an.confidence_score * 100).toFixed(0)}% Conf
+                                {an.severity?.toUpperCase()} · {(an.confidence_score * 100).toFixed(0)}% Conf
                               </span>
                             </div>
                             <p className="text-xs text-[#303633] font-serif leading-relaxed">
@@ -3000,9 +3000,9 @@ export default function WorkspaceApp() {
                             <div>
                               <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] uppercase mb-1">
                                 <span>{stockData.exchange || "NASDAQ"}</span>
-                                <span>â€¢</span>
+                                <span></span>
                                 <span className="text-[#A47B48] font-semibold">{stockData.ticker}</span>
-                                <span>â€¢</span>
+                                <span></span>
                                 <span>Live Market Quote (SEC Grounded)</span>
                               </div>
                               <div className="flex items-baseline space-x-3">
@@ -3122,7 +3122,7 @@ export default function WorkspaceApp() {
                               </div>
                             </div>
                             <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-[#F4F1E9] text-[#94671A] border border-[#94671A]/40 font-semibold">
-                              Private Entity â€¢ Non-Reporting
+                              Private Entity  Non-Reporting
                             </span>
                           </div>
 
@@ -3429,16 +3429,16 @@ export default function WorkspaceApp() {
                             <tr className="border-b border-[#D6D0C3] text-[#79756C] text-[10px] uppercase">
                               <th className="pb-2.5 px-3">Valuation & Solvency Metric</th>
                               <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "base" ? "bg-[#0F172A]/10 text-[#0F172A] font-bold" : ""}`}>
-                                Base Case {activeScenario === "base" ? "â€¢ Active" : ""}
+                                Base Case {activeScenario === "base" ? " Active" : ""}
                               </th>
                               <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bull" ? "bg-[#0F172A]/10 text-[#4F46E5] font-bold" : ""}`}>
-                                Bull (+38.9%) {activeScenario === "bull" ? "â€¢ Active" : ""}
+                                Bull (+38.9%) {activeScenario === "bull" ? " Active" : ""}
                               </th>
                               <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bear" ? "bg-[#0F172A]/10 text-[#94671A] font-bold" : ""}`}>
-                                Bear (-30.5%) {activeScenario === "bear" ? "â€¢ Active" : ""}
+                                Bear (-30.5%) {activeScenario === "bear" ? " Active" : ""}
                               </th>
                               <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "stress" ? "bg-[#0F172A]/10 text-[#8B2834] font-bold" : ""}`}>
-                                Stress (-56.2%) {activeScenario === "stress" ? "â€¢ Active" : ""}
+                                Stress (-56.2%) {activeScenario === "stress" ? " Active" : ""}
                               </th>
                               <th className="pb-2.5 px-3">Verification Source</th>
                             </tr>
@@ -3497,7 +3497,7 @@ export default function WorkspaceApp() {
                         {dossierData?.title || primaryReport?.title || "Executive Investment Dossier"}
                       </h2>
                       <div className="text-xs text-[#79756C] font-mono mt-1">
-                        {dossierData?.sections?.length || 19}-Section Exhaustive Institutional Memorandum â€¢ Grounded in Audited Primary Evidence
+                        {dossierData?.sections?.length || 19}-Section Exhaustive Institutional Memorandum  Grounded in Audited Primary Evidence
                       </div>
                     </div>
 
@@ -3585,7 +3585,7 @@ export default function WorkspaceApp() {
                           <div key={sec.number} className="p-5 rounded-xl bg-white border border-[#D6D0C3] space-y-2.5 shadow-xs">
                             <div className="flex items-center space-x-2 text-xs font-mono uppercase text-[#A47B48] font-semibold">
                               <span>Section 0{sec.number}</span>
-                              <span>â€¢</span>
+                              <span></span>
                               <span className="text-[#0F172A] font-bold">{sec.title}</span>
                             </div>
                             <div className="text-xs text-[#303633] font-serif leading-relaxed whitespace-pre-line">
@@ -3847,7 +3847,7 @@ export default function WorkspaceApp() {
                           {compTicker}
                         </span>
                       )}
-                      <span className="text-[10px] text-[#79756C] font-mono">â€¢ {compSector}</span>
+                      <span className="text-[10px] text-[#79756C] font-mono"> {compSector}</span>
                     </div>
                   </div>
                 </div>
@@ -4000,9 +4000,9 @@ export default function WorkspaceApp() {
                           <label className="block text-[#79756C] font-mono text-[10px] uppercase mb-1">Society Size & Depth</label>
                           <div className="grid grid-cols-3 gap-2">
                             {[
-                              { key: "rapid", label: "Rapid", detail: "3 Specialists â€¢ ~6s" },
-                              { key: "standard", label: "Standard", detail: "8 Specialists â€¢ ~15s" },
-                              { key: "comprehensive", label: "Full Committee", detail: "16 Specialists + PDF â€¢ ~25s" }
+                              { key: "rapid", label: "Rapid", detail: "3 Specialists  ~6s" },
+                              { key: "standard", label: "Standard", detail: "8 Specialists  ~15s" },
+                              { key: "comprehensive", label: "Full Committee", detail: "16 Specialists + PDF  ~25s" }
                             ].map((d) => (
                               <button
                                 type="button"
@@ -4226,7 +4226,7 @@ export default function WorkspaceApp() {
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#A47B48]">1-on-1 Post-Simulation Interview</span>
                 <h3 className="text-base font-serif font-bold text-[#0F172A]">{interviewAgent.name}</h3>
-                <p className="text-[11px] text-[#79756C] font-mono">{interviewAgent.role} â€¢ {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
+                <p className="text-[11px] text-[#79756C] font-mono">{interviewAgent.role}  {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
               </div>
               <button onClick={() => setShowInterviewModal(false)} className="text-[#79756C] hover:text-[#303633]">âœ•</button>
             </div>
@@ -4446,7 +4446,7 @@ export default function WorkspaceApp() {
                             isCond ? "bg-[#292214] text-[#94671A] border border-[#94671A]/30" :
                             "bg-[#291414] text-[#ef4444] border border-[#ef4444]/30"
                           }`}>
-                            {resp.verdict} â€¢ {Math.round(resp.confidence * 100)}% Conf
+                            {resp.verdict}  {Math.round(resp.confidence * 100)}% Conf
                           </span>
                         </div>
                         <p className="text-[#303633] font-serif leading-relaxed text-[11.5px]">
@@ -4478,7 +4478,7 @@ export default function WorkspaceApp() {
             <div className="p-4 border-b border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono text-[#4F46E5] font-bold uppercase tracking-wider block">
-                  Forensic Visual Provenance â€¢ Original Web Snapshot
+                  Forensic Visual Provenance  Original Web Snapshot
                 </span>
                 <h3 className="text-sm font-serif font-bold text-[#0F172A] truncate mt-0.5">
                   {previewSnapshot.title}

@@ -965,11 +965,10 @@ export default function FlagshipDemoPage() {
 
             <Link
               href="/app?demo=nvda"
-              className="text-xs px-4 py-1.5 font-sans font-medium transition-all flex items-center space-x-1.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-full shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98] group"
+              className="text-xs px-4 py-1.5 font-sans font-medium transition-all flex items-center bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-full shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Workspace</span>
               <span className="sm:hidden">App</span>
-              <span className="text-xs leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">â†—</span>
             </Link>
           </div>
         </div>
@@ -983,7 +982,7 @@ export default function FlagshipDemoPage() {
           <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-3 sm:px-6 md:px-8 pt-16 sm:pt-20 pb-12 max-w-5xl mx-auto w-full">
             <div className="mb-8 border-b border-[#D6D0C3] pb-6">
               <div className="text-[11px] font-mono uppercase tracking-wider text-[#79756C] mb-1">
-                Stage 01 â€¢ Institutional Grounding & Primary Disclosures
+                Stage 01  Institutional Grounding & Primary Disclosures
               </div>
               <div className="flex items-start justify-between">
                 <div>
@@ -991,7 +990,7 @@ export default function FlagshipDemoPage() {
                     {demoData?.company?.name || "NVIDIA Corporation"} ({demoData?.company?.ticker ? `NASDAQ: ${demoData.company.ticker}` : "NASDAQ: NVDA"})
                   </h1>
                   <p className="text-xs text-[#5C5850] mt-1">
-                    Sector: {demoData?.company?.sector || "Semiconductors & AI Compute Systems"} â€¢ Delaware Corporate Jurisdiction â€¢ Audited by PricewaterhouseCoopers LLP
+                    Sector: {demoData?.company?.sector || "Semiconductors & AI Compute Systems"}  Delaware Corporate Jurisdiction  Audited by PricewaterhouseCoopers LLP
                   </p>
                 </div>
                 <div className="text-right font-mono text-xs text-[#79756C]">
@@ -1083,7 +1082,7 @@ export default function FlagshipDemoPage() {
                       ? "bg-rose-100 text-rose-800 border border-rose-300 animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.3)]" 
                       : "bg-emerald-100 text-emerald-800 border border-emerald-300"
                   }`}>
-                    {customSiliconPct >= 35 ? "BREACHED (CRITICAL RISK)" : "ACTIVE SURVEILLANCE â€¢ UNBREACHED"}
+                    {customSiliconPct >= 35 ? "BREACHED (CRITICAL RISK)" : "ACTIVE SURVEILLANCE  UNBREACHED"}
                   </span>
                   <span className="text-xs font-mono font-bold text-[#0F172A]">
                     Model Conviction:{" "}
@@ -1234,7 +1233,7 @@ export default function FlagshipDemoPage() {
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#A47B48] font-bold">
-                    Stage Gate 01 â€¢ Investigation Checkpoint
+                    Stage Gate 01  Investigation Checkpoint
                   </span>
                 </div>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0F172A]/10 text-[#0F172A] font-semibold border border-[#0F172A]/20">
@@ -1425,7 +1424,7 @@ export default function FlagshipDemoPage() {
                   <span className="text-[10px] font-mono text-[#0F172A] font-semibold">2026 (Present)</span>
                 </div>
                 <div className="text-[10px] font-mono text-[#79756C] hidden sm:block">
-                  Active: {filteredGraphData.nodes.length} Nodes â€¢ {filteredGraphData.edges.length} Edges
+                  Active: {filteredGraphData.nodes.length} Nodes  {filteredGraphData.edges.length} Edges
                 </div>
               </div>
 
@@ -1578,7 +1577,7 @@ export default function FlagshipDemoPage() {
                     <h2 className="text-base font-serif font-bold text-[#0F172A] mb-1">{selectedNode.label}</h2>
                     {selectedNode.sector && (
                       <div className="text-[11px] text-[#79756C] mb-3">
-                        Sector: {selectedNode.sector} {selectedNode.ticker ? `â€¢ ${selectedNode.ticker}` : ""}
+                        Sector: {selectedNode.sector} {selectedNode.ticker ? ` ${selectedNode.ticker}` : ""}
                       </div>
                     )}
 
@@ -2205,7 +2204,7 @@ export default function FlagshipDemoPage() {
                         </span>
                       </div>
                       <div className="text-[10px] font-mono text-[#79756C] mt-1">
-                        POST /api/simulation/start â€¢ Multi-Agent Institutional Society
+                        POST /api/simulation/start  Multi-Agent Institutional Society
                       </div>
                     </div>
                   </div>
@@ -2446,9 +2445,9 @@ export default function FlagshipDemoPage() {
                 </div>
                 <div className="flex items-center space-x-3 text-[11px] text-[#79756C]">
                   <span>Tokens Generated: <strong className="text-[#0F172A]">{reasoningTokens.toLocaleString()}</strong></span>
-                  <span>â€¢</span>
+                  <span></span>
                   <span>Inference Latency: <strong className="text-[#0F172A]">280ms</strong></span>
-                  <span>â€¢</span>
+                  <span></span>
                   <span className="text-emerald-700 font-semibold">Multi-Model: Claude 3.5 Sonnet / GPT-4o</span>
                 </div>
               </div>
@@ -2531,7 +2530,7 @@ export default function FlagshipDemoPage() {
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-bold">
-                      Stage Gate 02 â€¢ Deliberation Checkpoint
+                      Stage Gate 02  Deliberation Checkpoint
                     </span>
                   </div>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 font-semibold border border-emerald-500/20">
@@ -2648,7 +2647,7 @@ export default function FlagshipDemoPage() {
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-bold">
-                    Stage Gate 03 â€¢ Final Synthesis Approved
+                    Stage Gate 03  Final Synthesis Approved
                   </span>
                 </div>
                 <div className="text-xs text-[#79756C]">
@@ -2668,13 +2667,13 @@ export default function FlagshipDemoPage() {
                 <div className="border-b border-[#D6D0C3] pb-6 flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-bold mb-1">
-                      Institutional Intelligence Dossier â€¢ {dossierData.sections?.length || 19}-Section Institutional Audit
+                      Institutional Intelligence Dossier  {dossierData.sections?.length || 19}-Section Institutional Audit
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
                       {dossierData.title || `Institutional Investment Memorandum: ${demoData?.company?.name || "NVIDIA Corporation"}`}
                     </h1>
                     <p className="text-xs font-mono text-[#79756C] mt-1">
-                      CIK: {demoData?.company?.cik || "0001045810"} â€¢ NASDAQ: {demoData?.company?.ticker || "NVDA"} â€¢ Audit Date: {new Date().toLocaleDateString()}
+                      CIK: {demoData?.company?.cik || "0001045810"}  NASDAQ: {demoData?.company?.ticker || "NVDA"}  Audit Date: {new Date().toLocaleDateString()}
                     </p>
                   </div>
                   <div className="flex items-center space-x-2 relative">
@@ -2777,7 +2776,7 @@ export default function FlagshipDemoPage() {
                     <section key={sec.number} className="p-5 sm:p-6 rounded bg-white border border-[#D6D0C3] space-y-3 shadow-xs">
                       <div className="flex items-center space-x-2 text-xs font-mono uppercase text-[#A47B48] font-semibold border-b border-[#E5E0D5] pb-2">
                         <span>Section {String(sec.number).padStart(2, '0')}</span>
-                        <span>â€¢</span>
+                        <span></span>
                         <span className="text-[#0F172A] font-bold">{sec.title}</span>
                       </div>
                       <div className="text-xs text-[#303633] font-serif leading-relaxed whitespace-pre-line">
@@ -2859,8 +2858,8 @@ export default function FlagshipDemoPage() {
                       {sec.committee_verdict && (
                         <div className="mt-3 p-4 rounded bg-[#102A22] text-[#F7F5EF] space-y-1.5">
                           <div className="text-[10px] font-mono uppercase text-[#D6B575] font-bold tracking-wider">Formal Investment Committee Mandate</div>
-                          <div className="text-sm font-serif font-bold text-white">{sec.committee_verdict.Action} â€¢ Conviction {sec.committee_verdict["Conviction Score"]}</div>
-                          <div className="text-xs text-[#D6D0C3] font-serif">Holding Horizon: {sec.committee_verdict["Target Holding Horizon"]} â€¢ Hedge: {sec.committee_verdict["Primary Hedge"]}</div>
+                          <div className="text-sm font-serif font-bold text-white">{sec.committee_verdict.Action}  Conviction {sec.committee_verdict["Conviction Score"]}</div>
+                          <div className="text-xs text-[#D6D0C3] font-serif">Holding Horizon: {sec.committee_verdict["Target Holding Horizon"]}  Hedge: {sec.committee_verdict["Primary Hedge"]}</div>
                         </div>
                       )}
 
@@ -2873,7 +2872,7 @@ export default function FlagshipDemoPage() {
                           </div>
                           <div className="space-y-1.5">
                             {sec.evidence_audit_ledger.map((ledgerItem: string, idx: number) => {
-                              const parts = ledgerItem.split('â€¢');
+                              const parts = ledgerItem.split('');
                               const hashPart = parts[0]?.trim() || "";
                               const sourcePart = parts[1]?.trim() || "SEC 10-K Primary Filing Passage";
                               const rawHashMatch = hashPart.match(/([a-f0-9]{12,64})/i);
@@ -2914,11 +2913,11 @@ export default function FlagshipDemoPage() {
                 <div className="border-b border-[#D6D0C3] pb-6 flex items-start justify-between">
                   <div>
                     <div className="text-[10px] font-mono uppercase tracking-wider text-[#A47B48] font-semibold mb-1">
-                      Institutional Intelligence Dossier â€¢ Final Report v{primaryReport.version}
+                      Institutional Intelligence Dossier  Final Report v{primaryReport.version}
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">{primaryReport.title}</h1>
                     <p className="text-xs font-mono text-[#79756C] mt-1">
-                      CIK: {demoData?.company?.cik || "0001045810"} â€¢ NASDAQ: {demoData?.company?.ticker || "NVDA"} â€¢ Prepared: {new Date(primaryReport.created_at).toLocaleDateString()}
+                      CIK: {demoData?.company?.cik || "0001045810"}  NASDAQ: {demoData?.company?.ticker || "NVDA"}  Prepared: {new Date(primaryReport.created_at).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="flex items-center space-x-2">
@@ -3019,7 +3018,7 @@ export default function FlagshipDemoPage() {
           <span className="text-[#1E293B]">|</span>
           <span className="text-[#D6D0C3]">{demoData?.company?.ticker || "NVDA"}-2026-INV</span>
           <span className="text-[#1E293B] hidden sm:inline">|</span>
-          <span className="hidden sm:inline">{graphData.nodes.length} Entities Â· {graphData.edges.length} Links</span>
+          <span className="hidden sm:inline">{graphData.nodes.length} Entities · {graphData.edges.length} Links</span>
           <span className="text-[#1E293B] hidden md:inline">|</span>
           <span className="text-[#8DE3B9] hidden md:inline font-semibold">100% SEC 10-K Audited</span>
         </div>
@@ -3070,7 +3069,7 @@ export default function FlagshipDemoPage() {
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#A47B48] font-semibold">{selectedSourceForModal.category}</span>
                 <h3 className="text-base font-serif font-bold text-[#0F172A] mt-0.5">{selectedSourceForModal.title}</h3>
-                <p className="text-xs text-[#79756C] font-mono mt-0.5">{selectedSourceForModal.publisher} â€¢ {selectedSourceForModal.date}</p>
+                <p className="text-xs text-[#79756C] font-mono mt-0.5">{selectedSourceForModal.publisher}  {selectedSourceForModal.date}</p>
               </div>
               <button
                 onClick={() => setSelectedSourceForModal(null)}
@@ -3176,7 +3175,7 @@ export default function FlagshipDemoPage() {
             <div className="p-4 border-b border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#4F46E5] font-bold tracking-wider block">
-                  Forensic Provenance Archive â€¢ Verified Web Snapshot
+                  Forensic Provenance Archive  Verified Web Snapshot
                 </span>
                 <h4 className="text-sm font-serif font-bold text-[#0F172A] mt-0.5">
                   {demoSnapshotPreview.title}
@@ -3205,7 +3204,7 @@ export default function FlagshipDemoPage() {
               />
             </div>
             <div className="p-3 border-t border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between text-[11px] font-mono text-[#79756C]">
-              <span>SHA-256 Checksum Verified â€¢ Full-Page DOM State Archived</span>
+              <span>SHA-256 Checksum Verified  Full-Page DOM State Archived</span>
               <button
                 onClick={() => setDemoSnapshotPreview(null)}
                 className="px-3 py-1 rounded bg-[#0F172A] text-white hover:bg-[#1E293B] transition-colors cursor-pointer text-xs"
