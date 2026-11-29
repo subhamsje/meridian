@@ -216,10 +216,6 @@ export default function LandingPage() {
               <div className="absolute inset-0 bg-[#E8F3EE]/60 rounded-full blur-3xl -z-10" />
               <Earth3D texturePath="/earth_texture.jpg" className="w-full h-full" />
             </div>
-            <div className="flex items-center space-x-2 text-[10px] font-mono text-[#7B8580] uppercase tracking-wider mt-2">
-              <span className="w-2 h-2 rounded-full bg-[#2D6A4F] animate-pulse"></span>
-              <span>Photorealistic 3D Earth · Drag to Rotate · Scroll to Zoom</span>
-            </div>
           </motion.div>
         </div>
 
