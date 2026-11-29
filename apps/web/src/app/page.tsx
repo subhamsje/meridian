@@ -51,7 +51,7 @@ export default function LandingPage() {
           TOP INSTITUTIONAL NAVIGATION (Executive Forest & Gold Masthead)
          ========================================================================= */}
       <header className="fixed top-0 inset-x-0 z-50 bg-[#0B1E18]/95 text-[#F7F5EF] border-b border-[#1C4135] shadow-lg backdrop-blur-xl h-16 transition-all">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
           {/* Masthead Logo & Institutional Indicator */}
           <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
@@ -62,56 +62,58 @@ export default function LandingPage() {
                 MERIDIAN
               </span>
             </Link>
-            <div className="hidden xl:flex items-center space-x-1.5 pl-3 border-l border-[#224A3D] text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
+            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-[#224A3D] text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
               <span className="tracking-widest uppercase font-semibold">Institutional Intelligence</span>
             </div>
           </div>
 
-          {/* Institutional Navigation Links — Streamlined & Symmetrically Spaced */}
-          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-5 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
+          {/* Institutional Navigation Links — Adaptive compact & standard modes */}
+          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-4 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
             <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="xl:hidden">Thesis</span>
-              <span className="hidden xl:inline">Forensic Thesis</span>
+              <span className="2xl:inline hidden">Forensic Thesis</span>
+              <span className="2xl:hidden">Thesis</span>
             </Link>
             <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="xl:hidden">Graph</span>
-              <span className="hidden xl:inline">Knowledge Graph</span>
+              <span className="2xl:inline hidden">Knowledge Graph</span>
+              <span className="2xl:hidden">Graph</span>
             </Link>
             <Link href="#society" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="xl:hidden">Specialists</span>
-              <span className="hidden xl:inline">Specialist Society</span>
+              <span className="2xl:inline hidden">Specialist Society</span>
+              <span className="2xl:hidden">Specialists</span>
             </Link>
             <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="xl:hidden">Evidence</span>
-              <span className="hidden xl:inline">Evidence Standard</span>
+              <span className="2xl:inline hidden">Evidence Standard</span>
+              <span className="2xl:hidden">Evidence</span>
             </Link>
             <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="xl:hidden">Valuation</span>
-              <span className="hidden xl:inline">Valuation Engine</span>
+              <span className="2xl:inline hidden">Valuation Engine</span>
+              <span className="2xl:hidden">Valuation</span>
             </Link>
             <Link href="#architecture" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
               Architecture
             </Link>
           </nav>
 
-          {/* Action CTAs — Always Fully Visible */}
-          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
+          {/* Action CTAs & Mobile Hamburger — Fully Visible & Non-Overflowing */}
+          <div className="flex items-center space-x-2 shrink-0">
             <Link 
               href="/demo"
-              className="whitespace-nowrap text-xs px-3 sm:px-3.5 py-1.5 rounded-[4px] bg-[#14392E] hover:bg-[#1C4D3E] text-[#F7F5EF] border border-[#B58A4F]/70 font-mono transition-all flex items-center space-x-1.5 shadow-xs hover:border-[#E5B842] shrink-0"
+              className="hidden sm:inline-flex whitespace-nowrap text-xs px-2.5 sm:px-3 py-1.5 rounded-[4px] bg-[#14392E] hover:bg-[#1C4D3E] text-[#F7F5EF] border border-[#B58A4F]/70 font-mono transition-all items-center space-x-1.5 shadow-xs hover:border-[#E5B842] shrink-0"
             >
               <span>Demo</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B58A4F]" />
+              <ArrowRight className="w-3 h-3 text-[#B58A4F]" />
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-3 sm:px-4 py-1.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
+              className="whitespace-nowrap text-xs px-3 sm:px-3.5 py-1.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
             >
-              Launch Workspace
+              <span className="hidden sm:inline">Launch Workspace</span>
+              <span className="sm:hidden">Workspace</span>
             </Link>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
+              aria-expanded={mobileMenuOpen}
               className="lg:hidden p-1.5 rounded-[4px] text-[#D6D0C3] hover:text-white hover:bg-[#14392E] transition-colors cursor-pointer shrink-0"
               aria-label="Toggle mobile navigation menu"
             >
@@ -123,7 +125,7 @@ export default function LandingPage() {
 
       {/* Mobile Slide-Down Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden animate-fadeIn">
+        <div className="fixed inset-0 z-40 lg:hidden animate-fadeIn">
           <div className="fixed inset-0 bg-[#0B1E18]/85 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
           <nav className="fixed top-16 inset-x-0 bg-[#0B1E18] border-b border-[#1C4135] p-6 shadow-2xl flex flex-col space-y-3 text-sm font-medium z-50 text-[#D6D0C3]">
             <Link href="#process" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Forensic Thesis</Link>
@@ -927,8 +929,8 @@ export default function LandingPage() {
           })()}
 
           {/* Full Scenario Comparative Datagrid */}
-          <div className="p-6 rounded-[4px] border border-[#D6D0C3] bg-white overflow-x-auto text-xs font-mono shadow-xs">
-            <table className="w-full text-left">
+          <div className="p-4 sm:p-6 rounded-[4px] border border-[#D6D0C3] bg-white overflow-x-auto text-xs font-mono shadow-xs">
+            <table className="w-full text-left min-w-[580px]">
               <thead>
                 <tr className="border-b border-[#D6D0C3] text-[#79756C] text-[10px] uppercase">
                   <th className="pb-2.5 px-3">Valuation & Solvency Metric</th>
@@ -1261,7 +1263,7 @@ export default function LandingPage() {
             </span>
           </div>
 
-          <div className="flex items-center space-x-6 text-[11px]">
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-[11px]">
             <Link href="/demo" className="hover:text-white transition-colors">Flagship Demo</Link>
             <Link href="/app" className="hover:text-white transition-colors">Custom Workspace</Link>
             <span className="hover:text-white cursor-pointer">SEC 10-K Compliance</span>
