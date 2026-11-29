@@ -50,58 +50,58 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#FBF9F4] text-[#111815] font-sans selection:bg-[#2D6A4F] selection:text-[#FBF9F4]">
       {/* =========================================================================
-          TOP NAVIGATION (Oxio-style warm off-white frosted header)
+          TOP NAVIGATION (Meridian Pill Header: rounded badge, floating nav pill, high-contrast action)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-18 transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 transition-all">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
-          {/* Brand Mark: Oxio-style soft circular badge + wide-spaced brand text */}
+          {/* Brand Mark: Solid dark square badge with serif M + refined wordmark */}
           <div className="flex items-center space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
-              <div className="w-9 h-9 rounded-full bg-[#E8F3EE] border border-[#C5E1D4] flex items-center justify-center font-serif font-bold text-[#2D6A4F] text-base shadow-xs group-hover:bg-[#2D6A4F] group-hover:text-white transition-all">
-                ✦
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
+                M
               </div>
-              <span className="font-sans font-semibold text-sm tracking-[0.25em] uppercase text-[#111815] group-hover:text-[#2D6A4F] transition-colors">
-                MERIDIAN
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+                Meridian<span className="text-[#4F46E5]">.</span>
               </span>
             </Link>
           </div>
 
-          {/* Clean Editorial Navigation (Wide-spaced uppercase sans/mono) */}
-          <nav className="hidden lg:flex items-center space-x-8 text-xs font-mono uppercase tracking-[0.2em] text-[#6B726F] shrink-0" aria-label="Main Navigation">
-            <Link href="#process" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+          {/* Floating Pill Center Navigation: rounded-full capsule with active state pill */}
+          <nav className="hidden lg:flex items-center bg-white/80 p-1.5 rounded-full border border-[#EAE6DE] shadow-xs text-xs font-sans tracking-normal text-[#555E59] shrink-0" aria-label="Main Navigation">
+            <Link href="#process" className="px-4 py-2 rounded-full font-medium bg-[#111815] text-white transition-all shadow-xs">
               Thesis
             </Link>
-            <Link href="#topology" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+            <Link href="#topology" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
               Topology
             </Link>
-            <Link href="#graph" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+            <Link href="#graph" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
               Graph
             </Link>
-            <Link href="#society" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+            <Link href="#society" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
               Specialists
             </Link>
-            <Link href="#provenance" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+            <Link href="#provenance" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
               Evidence
             </Link>
-            <Link href="#financials" className="whitespace-nowrap hover:text-[#111815] transition-colors py-1">
+            <Link href="#financials" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
               Valuation
             </Link>
           </nav>
 
-          {/* Action Triggers — Oxio-style rounded-full pill buttons with arrow */}
+          {/* Action Trigger — High-contrast dark pill with subtle arrow */}
           <div className="flex items-center space-x-3 shrink-0">
             <Link 
               href="/demo"
-              className="hidden sm:inline-flex whitespace-nowrap text-xs px-4 py-2 rounded-full border border-[#D5CFBF] hover:border-[#2D6A4F] bg-white/70 text-[#111815] font-mono tracking-wider transition-all items-center space-x-1.5 shadow-xs"
+              className="hidden sm:inline-flex whitespace-nowrap text-xs px-4 py-2.5 rounded-full border border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815] font-sans font-medium tracking-normal transition-all items-center space-x-1.5 shadow-xs"
             >
-              <span>FLAGSHIP DEMO</span>
-              <ArrowRight className="w-3 h-3 text-[#2D6A4F]" />
+              <span>Explore Demo</span>
+              <span className="text-sm leading-none">↗</span>
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-5 py-2.5 rounded-full border border-[#2D6A4F] bg-white hover:bg-[#2D6A4F] text-[#2D6A4F] hover:text-white font-mono uppercase tracking-wider font-semibold transition-all shadow-xs active:scale-[0.98] flex items-center space-x-1.5"
+              className="whitespace-nowrap text-xs px-6 py-2.5 rounded-full bg-[#111815] hover:bg-[#2D6A4F] text-white font-sans font-medium transition-all shadow-sm active:scale-[0.98] flex items-center space-x-2"
             >
-              <span>LAUNCH WORKSPACE</span>
+              <span>Launch Platform</span>
               <span className="text-sm leading-none">↗</span>
             </Link>
             <button
@@ -140,24 +140,24 @@ export default function LandingPage() {
       )}
 
       {/* =========================================================================
-          HERO SECTION: Oxio High-End Editorial Clarity & Counter Strip
+          HERO SECTION: High-End Editorial Clarity with Lavender Accent Callouts
          ========================================================================= */}
-      <section className="relative pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
-        {/* Soft radial green atmosphere in background (subtle Oxio glow) */}
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-[#E2F0E8]/50 via-[#EBF5EF]/20 to-transparent blur-3xl pointer-events-none -z-10" />
+      <section className="relative pt-36 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
+        {/* Soft radial atmospheric backdrop glow */}
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-[#EEF2FF]/60 via-[#F5F3FF]/30 to-transparent blur-3xl pointer-events-none -z-10" />
 
-        {/* Hero split layout: Editorial Typography Left, Interactive 3D Financial Node Globe Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 mb-8">
+        {/* Hero split layout: Editorial Typography Left, Interactive 3D Earth Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10 mb-8">
           <div className="lg:col-span-7 text-left space-y-6">
-            {/* Eyebrow header with green horizontal accent rule */}
+            {/* Eyebrow header with thin horizontal rule matching video */}
             <motion.div 
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="inline-flex items-center space-x-3"
             >
-              <span className="w-6 h-[1.5px] bg-[#2D6A4F]"></span>
-              <span className="text-xs font-mono text-[#2D6A4F] uppercase tracking-[0.25em] font-semibold">
+              <span className="w-6 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-[#6B726F] font-semibold">
                 OUR THESIS · COMPANY INTELLIGENCE
               </span>
             </motion.div>
@@ -166,9 +166,9 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-6.5xl font-serif tracking-tight text-[#111815] leading-[1.08] font-normal"
+              className="text-5xl sm:text-7xl lg:text-[76px] font-serif tracking-tight text-[#111815] leading-[1.04] font-normal"
             >
-              Understand the company <span className="text-[#2D6A4F] italic font-serif">behind the numbers.</span>
+              Understand the company <span className="text-[#4F46E5] italic font-serif">behind the numbers.</span>
             </motion.h1>
             
             <motion.p 
@@ -180,7 +180,7 @@ export default function LandingPage() {
               Independent corporate intelligence backed by primary evidence, multi-agent adversarial debate, and deterministic financial modeling across global capital markets.
             </motion.p>
 
-            {/* Clean Oxio-Style Pill Actions */}
+            {/* Clean Pill Actions: High Contrast Black Pill + White Pill with subtle arrow */}
             <motion.div 
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -189,17 +189,17 @@ export default function LandingPage() {
             >
               <Link 
                 href="/app"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#111815] hover:bg-[#2D6A4F] text-[#FBF9F4] font-medium transition-all flex items-center justify-center space-x-2.5 text-xs tracking-wider font-mono shadow-sm"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white font-medium transition-all flex items-center justify-center space-x-2 text-xs tracking-normal font-sans shadow-sm group"
               >
-                <span>START AN INVESTIGATION</span>
-                <span className="text-sm leading-none">↗</span>
+                <span>Start an investigation</span>
+                <span className="text-sm leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
               </Link>
               <Link 
                 href="/demo"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] font-medium transition-all text-xs tracking-wider font-mono flex items-center justify-center space-x-2.5 shadow-sm"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] font-medium transition-all text-xs tracking-normal font-sans flex items-center justify-center space-x-2 shadow-xs group"
               >
-                <span>EXPLORE DEMO (NVIDIA)</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#2D6A4F]" />
+                <span>Explore demo (NVIDIA)</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F46E5] group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </motion.div>
           </div>
@@ -232,7 +232,7 @@ export default function LandingPage() {
             <MeridianTopology />
           </motion.div>
 
-          {/* Oxio-Style "Three movements of investigation" Cards with Green Accents & SIGNATURE Badge */}
+          {/* Reference Video Style: "Three movements of investigation" Cards with 01/02/03 indices & rounded icons */}
           <motion.div 
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -241,14 +241,14 @@ export default function LandingPage() {
             className="text-left mt-20 mb-8"
           >
             <div className="inline-flex items-center space-x-2 mb-2">
-              <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-              <span className="text-xs font-mono text-[#2D6A4F] uppercase tracking-[0.22em] font-semibold">
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans text-[#6B726F] uppercase tracking-[0.22em] font-semibold">
                 EXECUTION FLOW
               </span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight">
-                Three movements of <span className="text-[#2D6A4F] italic">investigation</span>
+              <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight">
+                Three movements of <span className="text-[#4F46E5] italic">investigation.</span>
               </h2>
               <p className="text-xs font-sans text-[#6B726F] max-w-sm leading-relaxed">
                 Every target is ingested through raw statutory disclosures, deliberated by specialist agents, and adjudicated into an audited memo.
@@ -263,152 +263,152 @@ export default function LandingPage() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="my-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-left"
           >
-            {/* Card 1: Venture / Ingestion */}
+            {/* Card 1: Ingestion */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="p-7 rounded-2xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
+              className="p-8 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
             >
-              <div className="space-y-4">
-                <div className="text-[11px] font-mono text-[#2D6A4F] uppercase tracking-[0.2em] font-semibold">
-                  INGESTION
-                </div>
-                <div className="font-serif text-2xl sm:text-3xl font-normal text-[#111815]">
-                  Origin
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#F4F1E9] flex items-center justify-center text-[#111815]">
+                    <ShieldCheck className="w-5 h-5 text-[#111815]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#7B8580]">01</span>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xl sm:text-2xl font-serif text-[#111815]">
-                    SEC EDGAR <span className="text-xs font-mono text-[#7B8580] font-normal">CIK SEARCH</span>
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 01 · INGESTION
                   </div>
-                  <p className="text-xs font-mono text-[#7B8580] pt-1">
-                    Raw 10-K, 10-Q &amp; statutory disclosures
-                  </p>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Origin <span className="text-[#4F46E5] italic">truth</span>
+                  </h3>
                 </div>
-                <p className="text-sm text-[#555E59] leading-relaxed pt-3 border-t border-[#F0ECE1]">
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
                   Drop any company ticker or official regulatory filing. Meridian validates document integrity before parsing a single token.
                 </p>
-                <div className="space-y-2 pt-2 text-[#3A433E]">
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Cryptographic SHA-256 chunk hashing</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Table-level statutory financial extraction</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Deterministic entity relationship mapping</span>
                   </div>
                 </div>
               </div>
               <div className="pt-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2D6A4F] bg-[#EBF5EF] px-3 py-1 rounded-full font-semibold">
-                  ✓ ZERO HALLUCINATION INGESTION
+                <span className="text-[10px] font-sans tracking-wide text-[#4F46E5] bg-[#EEF2FF] px-3.5 py-1.5 rounded-full font-medium">
+                  Zero Hallucination Ingestion
                 </span>
               </div>
             </motion.div>
 
-            {/* Card 2: Growth / Deliberation (Oxio SIGNATURE Style) */}
+            {/* Card 2: Deliberation (Highlighted with Subtle Indigo Border) */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="p-7 rounded-2xl bg-white border-2 border-[#2D6A4F] shadow-[0_8px_32px_rgba(45,106,79,0.08)] flex flex-col justify-between space-y-6 relative hover:shadow-[0_12px_40px_rgba(45,106,79,0.12)] hover:-translate-y-1 transition-all"
+              className="p-8 rounded-3xl bg-white border-2 border-[#4F46E5] shadow-[0_8px_32px_rgba(79,70,229,0.08)] flex flex-col justify-between space-y-6 relative hover:shadow-[0_12px_40px_rgba(79,70,229,0.12)] hover:-translate-y-1 transition-all"
             >
-              {/* Oxio Signature Pill Badge */}
-              <div className="absolute -top-3.5 left-7 px-3.5 py-1 rounded-full bg-[#2D6A4F] text-white font-mono text-[10px] uppercase tracking-widest font-semibold flex items-center space-x-1.5 shadow-xs">
-                <span>👑</span>
-                <span>SIGNATURE</span>
+              {/* Highlight Pill Badge */}
+              <div className="absolute -top-3.5 left-8 px-4 py-1 rounded-full bg-[#4F46E5] text-white font-sans text-[11px] font-medium tracking-wide flex items-center space-x-1.5 shadow-xs">
+                <span>✦</span>
+                <span>Core Engine</span>
               </div>
 
-              <div className="space-y-4 pt-2">
-                <div className="text-[11px] font-mono text-[#2D6A4F] uppercase tracking-[0.2em] font-semibold">
-                  DELIBERATION
-                </div>
-                <div className="font-serif text-2xl sm:text-3xl font-normal text-[#111815]">
-                  Momentum
+              <div className="space-y-5 pt-1">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#EEF2FF] flex items-center justify-center text-[#4F46E5]">
+                    <MessageSquare className="w-5 h-5 text-[#4F46E5]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#4F46E5] font-semibold">02</span>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xl sm:text-2xl font-serif text-[#2D6A4F]">
-                    14 Specialists <span className="text-xs font-mono text-[#7B8580] font-normal">RED-TEAM</span>
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 02 · DELIBERATION
                   </div>
-                  <p className="text-xs font-mono text-[#7B8580] pt-1">
-                    Multi-round adversarial cross-examination
-                  </p>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Adversarial <span className="text-[#4F46E5] italic">debate</span>
+                  </h3>
                 </div>
-                <p className="text-sm text-[#555E59] leading-relaxed pt-3 border-t border-[#F0ECE1]">
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
                   Independent specialist personas challenge assumptions, probe customer concentration, and cross-examine management commentary.
                 </p>
-                <div className="space-y-2 pt-2 text-[#3A433E]">
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Formal debate actions (CHALLENGE / CONCEDE)</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Supply chain single points of failure</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Real-time SSE deliberation streaming</span>
                   </div>
                 </div>
               </div>
               <div className="pt-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2D6A4F] bg-[#EBF5EF] px-3 py-1 rounded-full font-semibold">
-                  ✓ ADVERSARIAL INTEGRITY
+                <span className="text-[10px] font-sans tracking-wide text-white bg-[#4F46E5] px-3.5 py-1.5 rounded-full font-medium">
+                  Multi-Agent Rigor
                 </span>
               </div>
             </motion.div>
 
-            {/* Card 3: Continuum / Adjudication */}
+            {/* Card 3: Adjudication */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="p-7 rounded-2xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
+              className="p-8 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
             >
-              <div className="space-y-4">
-                <div className="text-[11px] font-mono text-[#2D6A4F] uppercase tracking-[0.2em] font-semibold">
-                  SYNTHESIS
-                </div>
-                <div className="font-serif text-2xl sm:text-3xl font-normal text-[#111815]">
-                  Continuum
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#F4F1E9] flex items-center justify-center text-[#111815]">
+                    <Layers className="w-5 h-5 text-[#111815]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#7B8580]">03</span>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xl sm:text-2xl font-serif text-[#111815]">
-                    Adjudicated <span className="text-xs font-mono text-[#7B8580] font-normal">MEMO</span>
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 03 · ADJUDICATION
                   </div>
-                  <p className="text-xs font-mono text-[#7B8580] pt-1">
-                    Deterministic valuation &amp; conviction score
-                  </p>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Audited <span className="text-[#4F46E5] italic">memo</span>
+                  </h3>
                 </div>
-                <p className="text-sm text-[#555E59] leading-relaxed pt-3 border-t border-[#F0ECE1]">
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
                   A judicial verdict synthesizing consensus and minority dissents with DuckDB OLAP calculations and full PDF / Excel export.
                 </p>
-                <div className="space-y-2 pt-2 text-[#3A433E]">
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Four-scenario valuation stress testing</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
-                    <span>Indian numbering standard (₹ Cr)</span>
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Deterministic DuckDB OLAP calculations</span>
                   </div>
                   <div className="flex items-center space-x-2.5">
-                    <Check className="w-4 h-4 text-[#2D6A4F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
                     <span>Full evidence citation audit trail</span>
                   </div>
                 </div>
               </div>
               <div className="pt-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2D6A4F] bg-[#EBF5EF] px-3 py-1 rounded-full font-semibold">
-                  ✓ VERIFIABLE MEMO EXPORT
+                <span className="text-[10px] font-sans tracking-wide text-[#4F46E5] bg-[#EEF2FF] px-3.5 py-1.5 rounded-full font-medium">
+                  Verifiable Memo Export
                 </span>
               </div>
             </motion.div>
@@ -624,11 +624,11 @@ export default function LandingPage() {
             className="max-w-3xl mb-14"
           >
             <div className="inline-flex items-center space-x-2 mb-3">
-              <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-              <span className="text-xs font-mono uppercase text-[#2D6A4F] tracking-[0.22em] font-semibold">The Forensic Thesis</span>
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">The Forensic Thesis</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
-              LLMs generate plausible text. Institutional research requires <span className="text-[#2D6A4F] italic">defensible truth.</span>
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
+              LLMs generate plausible text. Institutional research requires <span className="text-[#4F46E5] italic">defensible truth.</span>
             </h2>
             <p className="text-base text-[#555E59] leading-relaxed font-normal">
               When millions in capital allocation or strategic acquisitions are at stake, synthetic hallucinations, agreeable prompt-following, and unverified summaries are catastrophic failure modes.
@@ -642,11 +642,11 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 rounded-2xl border border-[#F0ECE1] bg-[#FBF9F4] space-y-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)]"
+              className="p-8 rounded-3xl border border-[#F0ECE1] bg-[#FBF9F4] space-y-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)]"
             >
               <div className="flex items-center space-x-2 text-[#991B1B]">
                 <ShieldAlert className="w-5 h-5 text-[#DC2626]" />
-                <h3 className="font-mono uppercase font-bold tracking-wider text-xs">Generic AI Chatbots &amp; Summarizers</h3>
+                <h3 className="font-sans uppercase font-semibold tracking-wider text-xs text-[#DC2626]">Generic AI Chatbots &amp; Summarizers</h3>
               </div>
               <ul className="space-y-3.5 text-[#555E59] text-sm">
                 <li className="flex items-start space-x-3">
@@ -670,23 +670,23 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 rounded-2xl border border-[#C5E1D4] bg-[#F4F9F6] space-y-5 shadow-[0_4px_24px_rgba(45,106,79,0.04)]"
+              className="p-8 rounded-3xl border border-[#C7D2FE] bg-[#F5F7FF] space-y-5 shadow-[0_4px_24px_rgba(79,70,229,0.04)]"
             >
-              <div className="flex items-center space-x-2 text-[#2D6A4F]">
-                <ShieldCheck className="w-5 h-5 text-[#2D6A4F]" />
-                <h3 className="font-mono uppercase font-bold tracking-wider text-xs">MERIDIAN Research Architecture</h3>
+              <div className="flex items-center space-x-2 text-[#4F46E5]">
+                <ShieldCheck className="w-5 h-5 text-[#4F46E5]" />
+                <h3 className="font-sans uppercase font-semibold tracking-wider text-xs text-[#4F46E5]">MERIDIAN Research Architecture</h3>
               </div>
               <ul className="space-y-3.5 text-[#111815] text-sm">
                 <li className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-[#2D6A4F] shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
                   <span><strong>Deterministic DuckDB OLAP:</strong> Financial ratios and sensitivity analysis calculated directly from verified disclosures in &lt;2ms.</span>
                 </li>
                 <li className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-[#2D6A4F] shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
                   <span><strong>Adversarial Specialist Society:</strong> Red-team forensic accountants actively interrogate growth theses and force concessions.</span>
                 </li>
                 <li className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-[#2D6A4F] shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
                   <span><strong>SHA-256 Cryptographic Provenance:</strong> Every claim bound to an exact immutable paragraph from SEC filings or official records.</span>
                 </li>
               </ul>
@@ -709,11 +709,11 @@ export default function LandingPage() {
           >
             <div>
               <div className="inline-flex items-center space-x-2 mb-2">
-                <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-                <span className="text-xs font-mono uppercase text-[#2D6A4F] tracking-[0.22em] font-semibold">Graph Intelligence</span>
+                <span className="w-5 h-[1px] bg-[#111815]"></span>
+                <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Graph Intelligence</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight">
-                Visualizing corporate lineage, <span className="text-[#2D6A4F] italic">dependencies,</span> and risk.
+              <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight">
+                Visualizing corporate lineage, <span className="text-[#4F46E5] italic">dependencies,</span> and risk.
               </h2>
             </div>
             <p className="text-xs text-[#6B726F] font-mono mt-3 md:mt-0 tracking-wider">
@@ -797,11 +797,11 @@ export default function LandingPage() {
             className="max-w-3xl mb-12"
           >
             <div className="inline-flex items-center space-x-2 mb-2">
-              <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-              <span className="text-xs font-mono uppercase text-[#2D6A4F] tracking-[0.22em] font-semibold">Adversarial Deliberation</span>
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Adversarial Deliberation</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-3">
-              13+ Specialist Personas. Structured Cross-Examination. <span className="text-[#2D6A4F] italic">Zero Scripted Outcomes.</span>
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-3">
+              13+ Specialist Personas. Structured Cross-Examination. <span className="text-[#4F46E5] italic">Zero Scripted Outcomes.</span>
             </h2>
             <p className="text-base text-[#555E59] leading-relaxed font-normal">
               Every specialist operates under an independent mandate with private memories, permitted tools, and formal debate actions (`CHALLENGE`, `REBUT`, `CONCEDE`).
@@ -823,15 +823,15 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="p-6 rounded-2xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-3 shadow-xs hover:border-[#2D6A4F] hover:-translate-y-1 transition-all"
+                className="p-7 rounded-3xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-4 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#2D6A4F] font-semibold tracking-wider uppercase">{sp.role}</span>
-                  <span className="text-[#7B8580]">#{idx + 1}</span>
+                <div className="flex items-center justify-between text-[11px] font-sans">
+                  <span className="text-[#4F46E5] font-semibold tracking-wider uppercase">{sp.role}</span>
+                  <span className="text-[#7B8580] font-mono">0{idx + 1}</span>
                 </div>
-                <div className="font-serif text-xl text-[#111815] font-normal">{sp.name}</div>
+                <div className="font-serif text-2xl text-[#111815] font-normal">{sp.name}</div>
                 <p className="text-[#555E59] leading-relaxed text-xs">{sp.mandate}</p>
-                <div className="text-[10px] font-mono text-[#7B8580] pt-2 border-t border-[#EAE6DE]">
+                <div className="text-[10px] font-sans text-[#7B8580] pt-2 border-t border-[#EAE6DE]">
                   Style: {sp.style}
                 </div>
               </motion.div>
@@ -853,11 +853,11 @@ export default function LandingPage() {
             className="max-w-3xl mb-14"
           >
             <div className="inline-flex items-center space-x-2 mb-3">
-              <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-              <span className="text-xs font-mono uppercase text-[#2D6A4F] tracking-[0.22em] font-semibold">Cryptographic Ground Truth</span>
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Cryptographic Ground Truth</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
-              Every strategic thesis anchored to primary proof. <span className="text-[#2D6A4F] italic">Zero synthetic citations.</span>
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
+              Every strategic thesis anchored to primary proof. <span className="text-[#4F46E5] italic">Zero synthetic citations.</span>
             </h2>
             <p className="text-base text-[#555E59] leading-relaxed font-normal">
               MERIDIAN enforces an institutional 4-tier evidentiary verification hierarchy. Every claim, graph edge, and debate argument is mathematically bound to raw regulatory disclosures with immutable SHA-256 integrity checksums.
@@ -1496,18 +1496,18 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          FINAL CALL TO ACTION & OXIO EDITORIAL FOOTER
+          FINAL CALL TO ACTION & BRAND FOOTER (Matching Studio Video Contrast)
          ========================================================================= */}
       <section className="py-28 border-t border-[#EAE6DE] bg-[#FBF9F4] text-[#111815] relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7 relative z-10">
           <div className="inline-flex items-center space-x-2">
-            <span className="w-5 h-[1.5px] bg-[#2D6A4F]"></span>
-            <span className="text-xs font-mono uppercase px-3 py-1 rounded-full bg-[#EBF5EF] text-[#2D6A4F] border border-[#C5E1D4] font-semibold tracking-widest">
+            <span className="w-5 h-[1px] bg-[#111815]"></span>
+            <span className="text-[11px] font-sans uppercase px-3.5 py-1.5 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-semibold tracking-widest">
               DEPLOYMENT READINESS
             </span>
           </div>
-          <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight leading-tight">
-            Experience corporate intelligence <span className="text-[#2D6A4F] italic">as it should be.</span>
+          <h2 className="text-5xl sm:text-7xl font-serif text-[#111815] font-normal tracking-tight leading-tight">
+            Experience corporate intelligence <span className="text-[#4F46E5] italic">as it should be.</span>
           </h2>
           <p className="text-base text-[#555E59] max-w-xl mx-auto leading-relaxed">
             Run your first autonomous investigation in under two minutes. Access live corporate knowledge graphs, specialist debates, and deterministic financial valuations.
@@ -1515,56 +1515,57 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link 
               href="/app"
-              className="px-8 py-3.5 rounded-full bg-[#111815] hover:bg-[#2D6A4F] text-[#FBF9F4] text-xs font-mono uppercase tracking-wider transition-all shadow-sm flex items-center space-x-2"
+              className="px-8 py-3.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white text-xs font-sans tracking-normal font-medium transition-all shadow-sm flex items-center space-x-2 group"
             >
-              <span>LAUNCH WORKSPACE</span>
-              <span className="text-sm leading-none">↗</span>
+              <span>Launch workspace</span>
+              <span className="text-sm leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </Link>
             <Link 
               href="/demo"
-              className="px-8 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] text-xs font-mono uppercase tracking-wider transition-all shadow-sm flex items-center space-x-2"
+              className="px-8 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] text-xs font-sans tracking-normal font-medium transition-all shadow-sm flex items-center space-x-2 group"
             >
-              <span>EXPLORE FLAGSHIP DEMO</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#2D6A4F]" />
+              <span>Explore flagship demo</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#4F46E5] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Oxio Editorial Footer with Giant Watermark Typography */}
-      <footer className="border-t border-[#EAE6DE] bg-[#FBF9F4] py-16 px-4 sm:px-6 lg:px-8 text-xs text-[#6B726F] relative overflow-hidden">
-        {/* Subtle Giant MERIDIAN Watermark (Oxio Reference Style) */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 font-serif text-[110px] sm:text-[180px] font-bold text-[#EFECE3] select-none pointer-events-none opacity-60 leading-none whitespace-nowrap tracking-wider">
-          MERIDIAN
+      {/* Dark Footer Contrast — inspired by bottom section of the reference video */}
+      <footer className="border-t border-[#1E293B] bg-[#0F172A] py-16 px-4 sm:px-6 lg:px-8 text-xs text-[#94A3B8] relative overflow-hidden">
+        {/* Giant Watermark Typography in dark section */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 font-serif text-[110px] sm:text-[180px] font-bold text-white/[0.03] select-none pointer-events-none leading-none whitespace-nowrap tracking-wider">
+          Meridian.
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-12">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#EAE6DE]">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#1E293B]">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-[#EBF5EF] border border-[#C5E1D4] flex items-center justify-center font-serif font-bold text-[#2D6A4F] text-sm">
-                ✦
+              <div className="w-8 h-8 rounded-xl bg-white text-[#0F172A] flex items-center justify-center font-serif font-bold text-base">
+                M
               </div>
-              <span className="font-sans font-semibold text-sm tracking-[0.25em] uppercase text-[#111815]">
-                MERIDIAN
+              <span className="font-serif text-xl font-bold tracking-tight text-white">
+                Meridian<span className="text-[#818CF8]">.</span>
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-mono uppercase tracking-wider text-[#6B726F]">
-              <Link href="#process" className="hover:text-[#111815] transition-colors">THESIS</Link>
-              <Link href="#graph" className="hover:text-[#111815] transition-colors">GRAPH</Link>
-              <Link href="#society" className="hover:text-[#111815] transition-colors">SPECIALISTS</Link>
-              <Link href="#provenance" className="hover:text-[#111815] transition-colors">EVIDENCE</Link>
-              <Link href="#financials" className="hover:text-[#111815] transition-colors">VALUATION</Link>
-              <Link href="/demo" className="hover:text-[#111815] transition-colors">DEMO ↗</Link>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-sans tracking-normal text-[#94A3B8]">
+              <Link href="#process" className="hover:text-white transition-colors">Thesis</Link>
+              <Link href="#topology" className="hover:text-white transition-colors">Topology</Link>
+              <Link href="#graph" className="hover:text-white transition-colors">Graph</Link>
+              <Link href="#society" className="hover:text-white transition-colors">Specialists</Link>
+              <Link href="#provenance" className="hover:text-white transition-colors">Evidence</Link>
+              <Link href="#financials" className="hover:text-white transition-colors">Valuation</Link>
+              <Link href="/demo" className="hover:text-[#818CF8] transition-colors">Demo ↗</Link>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono text-[#7B8580]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-sans text-[#64748B]">
             <p>
               Meridian is an enterprise autonomous equity research and corporate intelligence platform.
             </p>
             <p>
-              © 2026 MERIDIAN INTELLIGENCE INC. · AD VERITATEM
+              © 2026 Meridian Intelligence Inc. · All rights reserved.
             </p>
           </div>
         </div>
