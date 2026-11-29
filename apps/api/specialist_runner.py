@@ -61,7 +61,7 @@ class IndependentSpecialistRunner:
 
         evidence_corpus = "\n\n".join(evidence_snippets) if evidence_snippets else "No domain records found. Rely strictly on primary verified filings."
 
-        # Construct isolated specialist prompt
+        # Construct isolated specialist prompt with explicit scope and negative constraints
         mandate_schema = AgentMandateSchema(
             agent_id=task.task_id,
             role_name=task.specialist_role,
@@ -70,29 +70,51 @@ class IndependentSpecialistRunner:
             permitted_tools=task.permitted_tools
         )
 
+        # Anti-sycophancy instruction: agent operates under epistemic boundary without visibility into other specialists
         user_prompt = (
             f"Subject Company: {company.name} ({company.ticker or 'PRIVATE'})\n"
             f"Sector: {company.sector or 'Unspecified'} | Archetype: {company.description or 'Operating Enterprise'}\n\n"
             f"ASSIGNED RESEARCH QUESTIONS:\n" + "\n".join([f"- {q}" for q in task.specific_questions]) + "\n\n"
-            f"SCOPE BOUNDARIES:\n{task.scope_boundaries}\n"
-            f"EXCLUDED AREAS (DO NOT EVALUATE):\n" + ", ".join(task.excluded_areas) + "\n\n"
-            f"RELEVANT VERIFIED EVIDENCE:\n{evidence_corpus}\n\n"
+            f"STRICT SCOPE BOUNDARIES:\n{task.scope_boundaries}\n"
+            f"EXPLICIT NEGATIVE CONSTRAINTS (DO NOT EVALUATE OR SPECULATE ON):\n" + ", ".join(task.excluded_areas) + "\n\n"
+            f"RELEVANT DOMAIN-ISOLATED EVIDENCE (NO CROSS-AGENT HYPOTHESES):\n{evidence_corpus}\n\n"
+            f"ANTI-SYCOPHANCY RULE: You have zero visibility into any other specialist's hypotheses. "
+            f"You must strictly evaluate your domain. If you are a Forensic Accountant, do not speculate on geopolitics. "
+            f"If you are a Sovereign Risk Officer, do not evaluate software unit margins.\n\n"
             f"MANDATORY INSTRUCTION: You must synthesize 1 to 2 specific, falsifiable factual propositions regarding {company.name}. "
             f"Each claim must explicitly reference which Evidence ID supports it, specify its materiality (critical/high/medium), "
             f"state underlying assumptions, and provide an epistemic confidence rating between 0.0 and 1.0."
         )
 
-        # Execute model inference
-        result = ModelOrchestrationService.execute_specialist_prompt(
-            agent_mandate=mandate_schema,
-            evidence_context=evidence_corpus,
-            user_query=user_prompt,
-            model=execution.model_name
-        )
+        # Check for cached zero-LLM replay before calling external models
+        cached_exec = db.query(ModelExecution).filter(
+            ModelExecution.specialist_task_id == task.id,
+            ModelExecution.status == "success"
+        ).first()
+
+        if cached_exec and not os.getenv("FORCE_FRESH_INFERENCE"):
+            result = {
+                "status": "cached_replay",
+                "provider": cached_exec.provider,
+                "model_used": cached_exec.model_identifier,
+                "content": cached_exec.response_content,
+                "tokens_consumed": cached_exec.total_tokens,
+                "cost_usd": 0.0
+            }
+        else:
+            # Execute model inference with task-specific routing
+            result = ModelOrchestrationService.execute_specialist_prompt(
+                agent_mandate=mandate_schema,
+                evidence_context=evidence_corpus,
+                user_query=user_prompt,
+                model=execution.model_name,
+                investigation_id=execution.investigation_id,
+                phase="independent_research"
+            )
 
         latency_ms = int((time.time() - start_time) * 1000)
 
-        # 1. Record ModelExecution provenance
+        # 1. Record ModelExecution provenance (tamper-evident audit trail)
         model_exec = ModelExecution(
             execution_id=execution.id,
             specialist_task_id=task.id,
@@ -107,8 +129,8 @@ class IndependentSpecialistRunner:
             execution_latency_ms=latency_ms,
             request_messages=[{"role": "user", "content": user_prompt[:800]}],
             response_content=result.get("content", ""),
-            parsed_output={"status": result.get("status")},
-            status="success" if result.get("status") == "success" else "fallback",
+            parsed_output={"status": result.get("status"), "domain": task.specialist_role},
+            status="success" if result.get("status") in ["success", "cached_replay"] else "fallback",
             error_detail=result.get("error_detail")
         )
         db.add(model_exec)
