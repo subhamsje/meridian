@@ -2007,3 +2007,147 @@ def get_telemetry_metrics():
 def get_telemetry_traces(limit: int = 50):
     """Returns recent distributed tracing spans with trace IDs, span IDs, and durations."""
     return telemetry.get_recent_traces(limit=limit)
+
+# ---- Production Export & Financial Intelligence Endpoints ----
+
+@app.get("/api/v1/investigations/{id}/export/json")
+def export_investigation_json(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Returns full provenance ledger, claims tree, evidence citations,
+    and debate transcripts in structured JSON.
+    """
+    inv = db.query(Investigation).filter(Investigation.id == id).first()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Investigation not found")
+
+    company = inv.company
+    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    evidence = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
+    manifest = db.query(ExecutionManifest).join(
+        InvestigationExecution, ExecutionManifest.execution_id == InvestigationExecution.id
+    ).filter(InvestigationExecution.investigation_id == id).first()
+
+    export_payload = {
+        "investigation_id": inv.id,
+        "title": inv.title,
+        "company": {
+            "name": company.name,
+            "ticker": company.ticker,
+            "sector": company.sector,
+            "jurisdiction": company.jurisdiction
+        },
+        "status": inv.status,
+        "created_at": inv.created_at.isoformat() if inv.created_at else None,
+        "exported_at": datetime.utcnow().isoformat(),
+        "claims_count": len(claims),
+        "claims": [
+            {
+                "id": c.id,
+                "statement": c.statement,
+                "category": c.category,
+                "confidence": c.confidence,
+                "materiality": c.materiality,
+                "status": c.status,
+                "disputed": c.disputed
+            }
+            for c in claims
+        ],
+        "evidence_count": len(evidence),
+        "evidence": [
+            {
+                "id": ev.id,
+                "passage": ev.extracted_passage,
+                "source_title": ev.source.title if ev.source else "Audited Filing",
+                "source_url": ev.source.url if ev.source else None,
+                "reliability": ev.reliability_assessment
+            }
+            for ev in evidence
+        ],
+        "execution_manifest": {
+            "checksums": manifest.document_checksums if manifest else [],
+            "plan_snapshot": manifest.research_plan_snapshot if manifest else {},
+            "claims_tree": manifest.claims_tree if manifest else []
+        }
+    }
+    return export_payload
+
+@app.get("/api/v1/investigations/{id}/export/csv")
+def export_investigation_csv(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Exports verified claims and financial parameters as a structured CSV document.
+    """
+    import io
+    import csv
+
+    inv = db.query(Investigation).filter(Investigation.id == id).first()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Investigation not found")
+
+    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow([
+        "Claim ID", "Investigation ID", "Company", "Category",
+        "Statement", "Confidence", "Materiality", "Status", "Disputed"
+    ])
+
+    for c in claims:
+        writer.writerow([
+            c.id, inv.id, inv.company.name, c.category,
+            c.statement, c.confidence, c.materiality, c.status, c.disputed
+        ])
+
+    csv_content = output.getvalue()
+    return Response(
+        content=csv_content,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f"attachment; filename=meridian_investigation_{id[:8]}.csv"
+        }
+    )
+
+@app.get("/api/v1/companies/{ticker}/xbrl")
+def get_company_xbrl_financials(ticker: str):
+    """
+    Returns normalized multi-year financial statements and deterministic ratios
+    extracted directly from SEC EDGAR XBRL facts.
+    """
+    from xbrl_engine import AdvancedXBRLFinancialEngine
+    data = AdvancedXBRLFinancialEngine.construct_normalized_financials(ticker, ticker)
+    return data
+
+@app.get("/api/v1/research/plan")
+def get_autonomous_research_plan(
+    company: str,
+    ticker: Optional[str] = None,
+    sector: Optional[str] = None
+):
+    """
+    Generates dynamic multi-specialist research plan across business dimensions.
+    """
+    from autonomous_research_engine import AdvancedAutonomousResearchEngine
+    return AdvancedAutonomousResearchEngine.generate_research_plan(company, ticker, sector)
+
+@app.get("/api/v1/inference/routes")
+def get_model_routing_policies():
+    """
+    Returns current intelligent model routing policies and active routes.
+    """
+    from model_router import IntelligentModelRouter, TaskType
+    routes = {
+        tt.value: IntelligentModelRouter.select_route(tt)
+        for tt in TaskType
+    }
+    return {
+        "version": "v2.5-enterprise",
+        "routes": routes,
+        "recent_audit_count": len(IntelligentModelRouter.get_audit_trail())
+    }
+
