@@ -59,6 +59,8 @@ import LivingKnowledgeGraph, { GraphNode, GraphEdge, INSTITUTIONAL_CATEGORIES } 
 import { ReactFlowKnowledgeGraph } from "@/components/ReactFlowKnowledgeGraph";
 import { SimulationAnalyticsCharts } from "@/components/SimulationAnalyticsCharts";
 import { AgentNetworkGraph } from "@/components/AgentNetworkGraph";
+import AgentInterviewDrawer from "@/components/AgentInterviewDrawer";
+import AdversarialFloorViewer from "@/components/AdversarialFloorViewer";
 
 interface Investigation {
   id: string;
@@ -2458,10 +2460,20 @@ export default function WorkspaceApp() {
                         <span className="font-mono text-[#79756C] uppercase tracking-wider">
                           Live Multi-Agent Deliberation Thread
                         </span>
-                        <span className="text-[10px] font-mono text-[#264D3B] flex items-center space-x-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#264D3B] animate-ping" />
-                          <span>Streaming Active</span>
-                        </span>
+                        <div className="flex items-center space-x-3">
+                          <AdversarialFloorViewer
+                            investigationId={selectedInvId || ""}
+                            token={token || ""}
+                            claims={claims}
+                            onInterventionSuccess={() => {
+                              if (selectedInvId) selectInvestigation(selectedInvId);
+                            }}
+                          />
+                          <span className="text-[10px] font-mono text-[#264D3B] flex items-center space-x-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#264D3B] animate-ping" />
+                            <span>Streaming Active</span>
+                          </span>
+                        </div>
                       </div>
 
                       <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -3929,6 +3941,20 @@ export default function WorkspaceApp() {
       )}
 
       {/* =========================================================================
+          SLIDE-OVER DRAWER: Interactive Agent Interview Drawer (Phase 3)
+         ========================================================================= */}
+      <AgentInterviewDrawer
+        isOpen={showInterviewModal && !!interviewAgent}
+        onClose={() => setShowInterviewModal(false)}
+        investigationId={selectedInvId || ""}
+        agent={interviewAgent}
+        evidenceItems={evidenceItems}
+        claims={claims}
+        token={token || ""}
+        apiBase={API_BASE}
+      />
+
+      {/* =========================================================================
           MODAL 3: 1-on-1 Agent Interview Modal
          ========================================================================= */}
       {showInterviewModal && interviewAgent && (
@@ -3982,6 +4008,20 @@ export default function WorkspaceApp() {
           </div>
         </div>
       )}
+
+      {/* =========================================================================
+          SLIDE-OVER DRAWER: Interactive Agent Interview Drawer (Phase 3)
+         ========================================================================= */}
+      <AgentInterviewDrawer
+        isOpen={showInterviewModal && !!interviewAgent}
+        onClose={() => setShowInterviewModal(false)}
+        investigationId={selectedInvId || ""}
+        agent={interviewAgent}
+        evidenceItems={evidenceItems}
+        claims={claims}
+        token={token || ""}
+        apiBase={API_BASE}
+      />
 
       {/* =========================================================================
           MODAL 4: Plenary Broadcast Survey Modal (MiroFish Step 5 Feature)

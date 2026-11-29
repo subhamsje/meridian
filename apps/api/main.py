@@ -2,7 +2,7 @@ import asyncio
 import json
 from datetime import datetime
 from typing import List, Optional, Dict, Any, Union
-from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks, Header, UploadFile, File
+from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks, Header, UploadFile, File, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, Response
 from pydantic import BaseModel, EmailStr
@@ -2301,4 +2301,122 @@ def get_model_routing_policies():
         "routes": routes,
         "recent_audit_count": len(IntelligentModelRouter.get_audit_trail())
     }
+
+# ==============================================================================
+# PHASE 3: AGENT INTERVIEW & ADVERSARIAL DEBATE INTERVENTION ENDPOINTS
+# ==============================================================================
+
+@app.post("/api/v1/investigations/{id}/agents/{agent_id}/interview/messages")
+def send_agent_interview_message(
+    id: str,
+    agent_id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Sends an analyst prompt to a specific specialist agent and returns a strictly grounded response.
+    """
+    prompt = payload.get("content") or payload.get("prompt", "")
+    if not prompt:
+        raise HTTPException(status_code=400, detail="Message prompt content is required")
+
+    from agent_interview_service import AgentInterviewService
+    return AgentInterviewService.handle_user_query(
+        investigation_id=id,
+        specialist_role=agent_id,
+        user_prompt=prompt,
+        db=db
+    )
+
+@app.get("/api/v1/investigations/{id}/agents/{agent_id}/interview/history")
+def get_agent_interview_history(
+    id: str,
+    agent_id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Retrieves chronological multi-turn interview history with a specialist agent.
+    """
+    from agent_interview_service import AgentInterviewService
+    return AgentInterviewService.get_interview_history(
+        investigation_id=id,
+        specialist_role=agent_id,
+        db=db
+    )
+
+@app.post("/api/v1/investigations/{id}/agents/{agent_id}/research-directive")
+def issue_agent_research_directive(
+    id: str,
+    agent_id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Issues a new targeted follow-up research task to a specialist, retrieving fresh sources and appending claims.
+    """
+    directive = payload.get("directive") or payload.get("prompt", "")
+    if not directive:
+        raise HTTPException(status_code=400, detail="Research directive description is required")
+
+    from agent_interview_service import AgentInterviewService
+    return AgentInterviewService.execute_research_directive(
+        investigation_id=id,
+        specialist_role=agent_id,
+        directive_prompt=directive,
+        db=db
+    )
+
+@app.post("/api/v1/investigations/{id}/debate/intervene")
+def intervene_in_debate(
+    id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Human analyst intervention on the Adversarial Debate floor.
+    Injects counter-evidence and direct challenges against specific claims.
+    """
+    claim_id = payload.get("claim_id")
+    analyst_note = payload.get("analyst_note", "Human analyst counter-challenge")
+    counter_evidence = payload.get("counter_evidence") or payload.get("counter_evidence_text", "")
+    source_url = payload.get("source_url")
+
+    if not claim_id or not counter_evidence:
+        raise HTTPException(status_code=400, detail="claim_id and counter_evidence are required")
+
+    from claim_debate_engine import ClaimDrivenDebateEngine
+    return ClaimDrivenDebateEngine.inject_user_counter_evidence(
+        investigation_id=id,
+        claim_id=claim_id,
+        analyst_note=analyst_note,
+        counter_evidence_text=counter_evidence,
+        source_url=source_url,
+        db=db
+    )
+
+@app.post("/api/v1/investigations/{id}/debate/adjudicate-override")
+def override_adjudication(
+    id: str,
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Solicits a fresh judicial ruling incorporating the analyst's interjection.
+    """
+    claim_id = payload.get("claim_id")
+    override_verdict = payload.get("verdict", "partially_supported")
+    override_rationale = payload.get("rationale", "Adjudicated following analyst counter-evidence submission.")
+
+    if not claim_id:
+        raise HTTPException(status_code=400, detail="claim_id is required")
+
+    from claim_debate_engine import ClaimDrivenDebateEngine
+    return ClaimDrivenDebateEngine.adjudicate_override(
+        investigation_id=id,
+        claim_id=claim_id,
+        override_verdict=override_verdict,
+        override_rationale=override_rationale,
+        db=db
+    )
+
 

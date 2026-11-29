@@ -27,10 +27,18 @@ if DATABASE_URL.startswith("postgresql"):
 elif DATABASE_URL.startswith("sqlite"):
     engine = create_engine(
         DATABASE_URL,
-        connect_args={"check_same_thread": False},
+        connect_args={"check_same_thread": False, "timeout": 30.0},
         poolclass=NullPool if ":memory:" in DATABASE_URL else None,
         echo=False
     )
+
+    # Enable WAL mode for high concurrency in SQLite
+    @event.listens_for(engine, "connect")
+    def set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
+        cursor.close()
 else:
     engine = create_engine(DATABASE_URL, echo=False)
 

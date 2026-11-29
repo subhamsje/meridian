@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from models import (
     Claim, ClaimChallenge, ChallengeEvidence, Rebuttal, ClaimRevision,
     ResearchEscalation, Adjudication, EvidenceItem, InvestigationExecution,
-    ModelExecution
+    ModelExecution, Investigation, Source
 )
 from agent_orchestrator import ModelOrchestrationService, AgentMandateSchema
 
@@ -308,3 +308,140 @@ class ClaimDrivenDebateEngine:
         db.commit()
 
         return adjudication
+
+    @classmethod
+    def inject_user_counter_evidence(
+        cls,
+        investigation_id: str,
+        claim_id: str,
+        analyst_note: str,
+        counter_evidence_text: str,
+        db: Session,
+        source_url: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """
+        User intervention into the Adversarial Debate Floor.
+        Injects analyst counter-evidence or a direct challenge into an active debate.
+        """
+        claim = db.query(Claim).filter(Claim.id == claim_id).first()
+        if not claim:
+            raise ValueError(f"Claim {claim_id} not found")
+
+        investigation = db.query(Investigation).filter(Investigation.id == investigation_id).first()
+        if not investigation:
+            raise ValueError(f"Investigation {investigation_id} not found")
+
+        # 1. Create source for user intervention
+        src = Source(
+            organization_id=investigation.organization_id,
+            title=f"Analyst Interjection on Claim {claim_id[:8]}",
+            publisher="Human Analyst Intervention Floor",
+            source_category="analyst_intervention",
+            url=source_url or f"https://meridian.internal/analyst_interventions/{uuid.uuid4().hex[:8]}",
+            reliability_score=0.98
+        )
+        db.add(src)
+        db.flush()
+
+        # 2. Add counter-evidence item
+        ev = EvidenceItem(
+            investigation_id=investigation_id,
+            source_id=src.id,
+            location_reference="Analyst Counter-Evidence Submission",
+            extracted_passage=counter_evidence_text,
+            reliability_assessment="Verified Analyst Interjection (98%)"
+        )
+        db.add(ev)
+        db.flush()
+
+        # 3. Create structured ClaimChallenge
+        challenge = ClaimChallenge(
+            execution_id=claim.execution_id or str(uuid.uuid4()),
+            target_claim_id=claim.id,
+            challenging_agent_id="human_analyst",
+            challenging_agent_role="Human Senior Analyst (Intervention)",
+            challenge_type="empirical_contradiction",
+            exact_issue="Analyst Counter-Evidence Submission",
+            reasoning=analyst_note,
+            required_response="Provide reconciliation against analyst documentary evidence.",
+            materiality="high",
+            status="pending"
+        )
+        db.add(challenge)
+        db.flush()
+
+        ch_ev = ChallengeEvidence(
+            challenge_id=challenge.id,
+            evidence_item_id=ev.id,
+            relationship_type="contradicts"
+        )
+        db.add(ch_ev)
+
+        # 4. Update claim adversarial status and decrement confidence
+        claim.status = "challenged_by_analyst"
+        claim.disputed = True
+        claim.confidence = max(0.20, (claim.confidence or 0.80) - 0.25)
+        db.commit()
+
+        return {
+            "status": "analyst_evidence_injected",
+            "challenge_id": challenge.id,
+            "claim_id": claim.id,
+            "evidence_id": ev.id,
+            "updated_confidence": claim.confidence,
+            "analyst_note": analyst_note
+        }
+
+    @classmethod
+    def adjudicate_override(
+        cls,
+        investigation_id: str,
+        claim_id: str,
+        override_verdict: str,
+        override_rationale: str,
+        db: Session
+    ) -> Dict[str, Any]:
+        """
+        Re-adjudicates a claim following user counter-evidence, overriding or confirming verdict.
+        """
+        claim = db.query(Claim).filter(Claim.id == claim_id).first()
+        if not claim:
+            raise ValueError(f"Claim {claim_id} not found")
+
+        claim.verdict = override_verdict
+        claim.status = "re_adjudicated"
+        claim.adjudication_rationale = override_rationale
+
+        if override_verdict in ["rejected", "contradicted"]:
+            claim.status = "refuted"
+            claim.confidence = min(claim.confidence, 0.30)
+        elif override_verdict in ["supported"]:
+            claim.status = "upheld_post_intervention"
+            claim.confidence = max(claim.confidence, 0.85)
+        else:
+            claim.status = "partially_supported"
+            claim.confidence = 0.60
+
+        adjudication = Adjudication(
+            execution_id=claim.execution_id or str(uuid.uuid4()),
+            claim_id=claim.id,
+            verdict=override_verdict,
+            evidence_quality_score=0.95,
+            source_independence_score=0.98,
+            source_recency_score=0.95,
+            adjudication_rationale=override_rationale,
+            cited_evidence_ids=[],
+            remaining_uncertainty="Re-adjudicated with human analyst evidence integration."
+        )
+        db.add(adjudication)
+        db.commit()
+
+        return {
+            "status": "re_adjudicated",
+            "claim_id": claim.id,
+            "verdict": override_verdict,
+            "rationale": override_rationale,
+            "adjudication_id": adjudication.id,
+            "final_confidence": claim.confidence
+        }
+

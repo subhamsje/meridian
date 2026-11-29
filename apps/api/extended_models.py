@@ -208,3 +208,34 @@ class FinancialRatioRecord(Base):
 
     company = relationship("Company")
 
+
+# ==============================================================================
+# PHASE 3: INTERACTIVE AGENT INTERVIEW & ANALYST INTERVENTION ENTITIES
+# ==============================================================================
+
+class AgentInterviewSession(Base):
+    __tablename__ = "agent_interview_sessions"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    investigation_id = Column(String(36), ForeignKey("investigations.id", ondelete="CASCADE"), nullable=False, index=True)
+    specialist_task_id = Column(String(36), ForeignKey("specialist_tasks.id", ondelete="SET NULL"), nullable=True, index=True)
+    specialist_role = Column(String(100), nullable=False, index=True)
+    status = Column(String(50), default="active") # active, archived
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    investigation = relationship("Investigation")
+    messages = relationship("AgentInterviewMessage", back_populates="session", cascade="all, delete-orphan", order_by="AgentInterviewMessage.timestamp")
+
+
+class AgentInterviewMessage(Base):
+    __tablename__ = "agent_interview_messages"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    session_id = Column(String(36), ForeignKey("agent_interview_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    sender = Column(String(50), nullable=False) # user, specialist
+    content = Column(Text, nullable=False)
+    supporting_evidence_ids = Column(JSON, default=list)
+    referenced_claim_ids = Column(JSON, default=list)
+    timestamp = Column(DateTime, default=datetime.utcnow)
+
+    session = relationship("AgentInterviewSession", back_populates="messages")
+
+
