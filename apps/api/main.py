@@ -2153,10 +2153,11 @@ def export_investigation_csv(
     )
 
 @app.get("/api/v1/companies/{ticker}/xbrl")
+@app.get("/api/v1/xbrl/{ticker}/statements")
 def get_company_xbrl_financials(ticker: str):
     """
     Returns normalized multi-year financial statements and deterministic ratios
-    extracted directly from SEC EDGAR XBRL facts.
+    extracted directly from SEC EDGAR XBRL facts via DuckDBAnalyticsEngine.
     """
     from xbrl_engine import AdvancedXBRLFinancialEngine
     data = AdvancedXBRLFinancialEngine.construct_normalized_financials(ticker, ticker)
