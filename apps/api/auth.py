@@ -38,11 +38,25 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
+# In-memory JWT denylist fallback with Redis capability
+REVOKED_TOKENS = set()
+
+def revoke_token(token: str):
+    """Adds a token to the revoked token denylist."""
+    REVOKED_TOKENS.add(token)
+
+def is_token_revoked(token: str) -> bool:
+    """Checks whether the token has been revoked."""
+    return token in REVOKED_TOKENS
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ) -> User:
     token = credentials.credentials
+    if is_token_revoked(token):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token has been revoked")
+
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id: str = payload.get("sub")

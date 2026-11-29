@@ -117,7 +117,7 @@ class AdvancedAutonomousResearchEngine:
             "sector": sec,
             "objective": user_objective or "Comprehensive Institutional Evidence Synthesis",
             "created_at": datetime.utcnow().isoformat(),
-            "assignments": [a.dict() for a in assignments]
+            "assignments": [a.model_dump() for a in assignments]
         }
 
     @classmethod

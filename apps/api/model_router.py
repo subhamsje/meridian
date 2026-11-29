@@ -262,5 +262,5 @@ class IntelligentModelRouter:
         Returns recent audit logs filtered by investigation ID.
         """
         if investigation_id:
-            return [l.dict() for l in cls._audit_history if l.investigation_id == investigation_id]
-        return [l.dict() for l in cls._audit_history]
+            return [l.model_dump() for l in cls._audit_history if l.investigation_id == investigation_id]
+        return [l.model_dump() for l in cls._audit_history]
