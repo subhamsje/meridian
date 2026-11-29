@@ -416,65 +416,43 @@ class WebResearchEngine:
     def _fetch_page_content(cls, url: str, fallback_title: str) -> Optional[Dict[str, Any]]:
         """
         Genuinely fetches destination page content with SSRF validation, verifies HTTP 200,
-        strips HTML tags, extracts meaningful text passages, and generates an SHA-256 hash.
+        strips HTML tags, extracts meaningful text passages, captures visual screenshots,
+        and generates an SHA-256 hash. Uses Playwright headless Chromium for SPAs and
+        investor portals when available, with fast HTTP fallback.
         """
         if not is_safe_external_url(url):
             logger.warning(f"SSRF Protection: Blocked prohibited destination URL: {url}")
             return None
 
+        # Check if URL belongs to an SPA investor portal or client-rendered domain
+        domain = urllib.parse.urlparse(url).netloc.lower()
+        is_spa_domain = any(term in domain for term in ["investor", "ir.", "shareholder", "newsroom", "press"])
+        
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=4.5) as resp:
-                status_code = resp.status
-                if status_code != 200:
-                    return None
+            from headless_browser_scraper import PlaywrightWebScraper
+            if is_spa_domain and PlaywrightWebScraper.is_playwright_available():
+                try:
+                    # Run async Playwright in event loop or via sync runner
+                    try:
+                        loop = asyncio.get_event_loop()
+                        if loop.is_running():
+                            # If loop is already running, run in background thread to avoid nested loop error
+                            import concurrent.futures
+                            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+                                future = executor.submit(asyncio.run, PlaywrightWebScraper.fetch_page(url, fallback_title))
+                                res = future.result(timeout=15.0)
+                        else:
+                            res = loop.run_until_complete(PlaywrightWebScraper.fetch_page(url, fallback_title))
+                    except RuntimeError:
+                        res = asyncio.run(PlaywrightWebScraper.fetch_page(url, fallback_title))
 
-                raw_html = resp.read().decode("utf-8", errors="ignore")
-                checksum = hashlib.sha256(raw_html.encode("utf-8")).hexdigest()
+                    if res and res.get("passages"):
+                        return res
+                except Exception as ex:
+                    logger.debug(f"Dynamic scraping for {url} timed out or fell back: {ex}")
 
-                # Extract title
-                title_match = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.IGNORECASE | re.DOTALL)
-                page_title = title_match.group(1).strip() if title_match else fallback_title
-                page_title = re.sub(r"\s+", " ", re.sub(r"&[a-z]+;", " ", page_title)).strip()
-
-                # Strip script, style, nav, footer
-                cleaned_html = re.sub(r"<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", raw_html, flags=re.IGNORECASE | re.DOTALL)
-                
-                # Extract paragraphs
-                paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", cleaned_html, re.IGNORECASE | re.DOTALL)
-                passages = []
-                for p in paragraphs:
-                    clean_p = re.sub(r"<[^>]+>", " ", p)
-                    clean_p = re.sub(r"&[a-z]+;", " ", clean_p)
-                    clean_p = re.sub(r"\s+", " ", clean_p).strip()
-                    if len(clean_p) >= 60 and not clean_p.startswith("Cookie") and not clean_p.startswith("JavaScript"):
-                        passages.append(clean_p)
-                    if len(passages) >= 4:
-                        break
-
-                if not passages:
-                    # Extract general text chunks if no <p> tags
-                    text_only = re.sub(r"<[^>]+>", " ", cleaned_html)
-                    text_only = re.sub(r"\s+", " ", text_only).strip()
-                    if len(text_only) > 100:
-                        passages = [text_only[:350]]
-
-                if not passages:
-                    return None
-
-                domain = urllib.parse.urlparse(url).netloc
-
-                return {
-                    "title": page_title[:120] if page_title else fallback_title,
-                    "publisher": f"{domain} Digital Publication",
-                    "category": "market_data" if any(w in domain for w in ["finance", "money", "bloomberg", "reuters", "wsj"]) else "company_website",
-                    "url": url,
-                    "reliability": 0.91 if any(w in domain for w in ["gov", "edu", "sec", "org"]) else 0.86,
-                    "retrieved_at": datetime.utcnow().isoformat(),
-                    "http_status": status_code,
-                    "content_checksum": checksum,
-                    "passages": passages
-                }
+            # Standard fast HTTP GET fallback with visual screenshot artifact creation
+            return PlaywrightWebScraper._fetch_with_http_fallback(url, fallback_title)
         except Exception as e:
             logger.debug(f"Failed fetching page '{url}': {e}")
             return None
