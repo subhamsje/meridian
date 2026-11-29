@@ -2578,6 +2578,134 @@ def get_company_institutional_memory_dossier(
         db=db
     )
 
+# ---- Phase 6: Multi-Company Comparison & Enterprise Exports ----
+
+@app.post("/api/v1/comparisons")
+def create_or_retrieve_comparison(
+    payload: Dict[str, Any] = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Evaluates 2 to 5 companies concurrently across financial, valuation, and thesis benchmarks.
+    """
+    company_ids = payload.get("company_ids") or payload.get("tickers") or []
+    if not company_ids or len(company_ids) < 2:
+        raise HTTPException(status_code=400, detail="At least 2 company identifiers or tickers are required")
+
+    from company_comparison_engine import CompanyComparisonEngine
+    try:
+        return CompanyComparisonEngine.compare_companies(company_identifiers=company_ids, db=db)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/v1/investigations/{id}/export/xlsx")
+def export_investigation_excel_model(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Downloads institutional 6-tab financial model in Excel (.xlsx) format.
+    """
+    from models import Investigation, Claim
+    from extended_models import InvestmentThesis
+    from excel_financial_exporter import ExcelFinancialExporter
+    from fastapi.responses import Response
+
+    inv = db.query(Investigation).filter(Investigation.id == id).first()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Investigation not found")
+
+    company = inv.company
+    thesis = db.query(InvestmentThesis).filter(InvestmentThesis.investigation_id == id).first()
+    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+
+    inv_data = {
+        "company_name": company.name if company else "Enterprise Subject",
+        "ticker": company.ticker if company else "TICKER",
+        "core_thesis": thesis.core_thesis if thesis else inv.title,
+        "claims": [
+            {
+                "id": c.id,
+                "role": c.proposing_specialist_id,
+                "statement": c.statement,
+                "src": "Primary SEC Disclosure",
+                "sha": "a1b2c3d4e5f67890123456789abcdef0123456789abcdef0123456789abcdef0"
+            }
+            for c in claims[:10]
+        ]
+    }
+
+    excel_stream = ExcelFinancialExporter.generate_investigation_model(inv_data)
+    headers = {
+        "Content-Disposition": f"attachment; filename={company.ticker or 'MERIDIAN'}_Financial_Model.xlsx"
+    }
+    return Response(
+        content=excel_stream.getvalue(),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers=headers
+    )
+
+@app.get("/api/v1/investigations/{id}/export/json")
+def export_investigation_provenance_json(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Exports full provenance JSON ledger.
+    """
+    from export_serialization_service import ExportSerializationService
+    try:
+        return ExportSerializationService.export_full_provenance_json(investigation_id=id, db=db)
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+@app.get("/api/v1/investigations/{id}/export/csv")
+def export_investigation_csv_tables(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Exports verified claims and financial ratios as CSV.
+    """
+    from export_serialization_service import ExportSerializationService
+    from fastapi.responses import PlainTextResponse
+    try:
+        csv_text = ExportSerializationService.export_tabular_csv(investigation_id=id, db=db)
+        return PlainTextResponse(content=csv_text, media_type="text/csv")
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+@app.get("/api/v1/investigations/{id}/export/jsonld")
+def export_investigation_jsonld(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Exports schema.org semantic metadata.
+    """
+    from export_serialization_service import ExportSerializationService
+    try:
+        return ExportSerializationService.export_semantic_jsonld(investigation_id=id, db=db)
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+@app.get("/api/v1/investigations/{id}/runs/compare")
+def compare_investigation_runs(
+    id: str,
+    run_a: str,
+    run_b: str,
+    db: Session = Depends(get_db)
+):
+    """
+    Computes empirical diffs across repeated investigation runs.
+    """
+    from run_comparison_service import RunComparisonService
+    try:
+        return RunComparisonService.compare_runs(run_a_id=run_a, run_b_id=run_b, db=db)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 
 
 

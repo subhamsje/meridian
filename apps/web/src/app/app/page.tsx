@@ -62,6 +62,7 @@ import { AgentNetworkGraph } from "@/components/AgentNetworkGraph";
 import AgentInterviewDrawer from "@/components/AgentInterviewDrawer";
 import AdversarialFloorViewer from "@/components/AdversarialFloorViewer";
 import TemporalGraphPlayback from "@/components/TemporalGraphPlayback";
+import ExportActionMenu from "@/components/ExportActionMenu";
 
 interface Investigation {
   id: string;
@@ -3268,6 +3269,13 @@ export default function WorkspaceApp() {
                     </div>
 
                     <div className="flex items-center space-x-2">
+                      {selectedInvId && (
+                        <ExportActionMenu
+                          investigationId={selectedInvId}
+                          companyName={invDetail?.company?.name || invDetail?.company_name || "Enterprise_Dossier"}
+                          apiBaseUrl={API_BASE}
+                        />
+                      )}
                       <a
                         href={`${API_BASE}/investigations/${selectedInvId}/export/json`}
                         target="_blank"
