@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import AnimatedRelationshipGraph from "@/components/AnimatedRelationshipGraph";
 import MeridianTopology from "@/components/MeridianTopology";
+import { SpotlightCard, NumberTicker, AnimatedGradientBadge, InteractiveDotGrid } from "@/components/OpenSourceVisuals";
 
 export default function LandingPage() {
   const [activePreviewTab, setActivePreviewTab] = useState<"graph" | "debate" | "financials" | "provenance">("graph");
@@ -50,12 +51,12 @@ export default function LandingPage() {
       {/* =========================================================================
           TOP INSTITUTIONAL NAVIGATION (Unified VisionOS Liquid Glass)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 meridian-glass-nav h-16 transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 meridian-liquid-glass-nav h-16 transition-all">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
           {/* Masthead Logo & Institutional Indicator */}
           <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
-              <div className="w-8 h-8 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white shadow-inner group-hover:border-[#E5B842] transition-colors">
+              <div className="w-8 h-8 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white shadow-inner group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all">
                 M
               </div>
               <span className="font-serif font-extrabold text-sm sm:text-base tracking-[0.2em] uppercase text-[#F7F5EF] group-hover:text-white transition-colors">
@@ -194,14 +195,14 @@ export default function LandingPage() {
             <MeridianTopology />
           </motion.div>
 
-          {/* 30-Second Visual Architecture Flow Cards */}
+          {/* 30-Second Visual Architecture Flow Cards with Spotlight Card Highlights */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
             className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
           >
-            <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3">
+            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
               <div className="w-7 h-7 rounded bg-[#172B27] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
                 01
               </div>
@@ -214,9 +215,9 @@ export default function LandingPage() {
                   ✓ SHA-256 Checksum Hashing
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
 
-            <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3">
+            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
               <div className="w-7 h-7 rounded bg-[#A47B48] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
                 02
               </div>
@@ -229,9 +230,9 @@ export default function LandingPage() {
                   ⚡ 3-Round Adversarial Debate
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
 
-            <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3">
+            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
               <div className="w-7 h-7 rounded bg-[#526C60] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
                 03
               </div>
@@ -244,7 +245,7 @@ export default function LandingPage() {
                   📄 Institutional PDF Export
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
 
           <motion.div 
@@ -381,22 +382,30 @@ export default function LandingPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
                   <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
                     <div className="text-[10px] text-[#79756C] uppercase">FY2023 Revenue</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">\$2,225M</div>
+                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                      <NumberTicker value={2225} prefix="$" suffix="M" />
+                    </div>
                     <div className="text-[10px] text-[#264D3B]">+17.5% YoY</div>
                   </div>
                   <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
                     <div className="text-[10px] text-[#79756C] uppercase">Gross Margin</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">79.5%</div>
+                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                      <NumberTicker value={79.5} decimalPlaces={1} suffix="%" />
+                    </div>
                     <div className="text-[10px] text-[#264D3B]">Benchmark Top Quartile</div>
                   </div>
                   <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
                     <div className="text-[10px] text-[#79756C] uppercase">Cash Reserves</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">\$3,670M</div>
+                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                      <NumberTicker value={3670} prefix="$" suffix="M" />
+                    </div>
                     <div className="text-[10px] text-[#526C60]">Zero Debt Balance</div>
                   </div>
                   <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
                     <div className="text-[10px] text-[#79756C] uppercase">Operating Cash Flow</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">\$580M</div>
+                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                      <NumberTicker value={580} prefix="$" suffix="M" />
+                    </div>
                     <div className="text-[10px] text-[#264D3B]">26.1% Margin</div>
                   </div>
                 </div>
@@ -600,7 +609,7 @@ export default function LandingPage() {
               { role: "Strategic Growth Lead", name: "Alexander Sterling", mandate: "Identify strategic moats, rapid adoption curves, and enterprise lock-in.", style: "Empirical Expansion Optimism" },
               { role: "Independent Adjudicator", name: "Hon. Evelyn Cross", mandate: "Ensure debate integrity, weight evidence, and synthesize ground truth.", style: "Objective Evidentiary Arbitration" }
             ].map((sp, idx) => (
-              <div key={idx} className="p-4 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] space-y-2 shadow-xs">
+              <SpotlightCard key={idx} className="p-4 bg-[#F4F1E9] space-y-2 shadow-xs">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-[#172B27] font-semibold">{sp.role}</span>
                   <span className="text-[#79756C]">#{idx + 1}</span>
@@ -610,7 +619,7 @@ export default function LandingPage() {
                 <div className="text-[10px] font-mono text-[#79756C] pt-1 border-t border-[#D6D0C3]">
                   Style: {sp.style}
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

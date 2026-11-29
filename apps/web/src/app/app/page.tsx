@@ -1358,7 +1358,7 @@ export default function WorkspaceApp() {
         {invDetail ? (
           <>
             {/* Header: Title, Live Counters & Playback Controls with Unified Glassmorphism */}
-            <header className="meridian-glass-nav-light h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-40 backdrop-blur-xl">
+            <header className="meridian-liquid-glass-light h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-40">
               <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
                 <button
                   onClick={() => setMobileSidebarOpen(true)}

@@ -820,11 +820,11 @@ export default function FlagshipDemoPage() {
     <div className="app-shell bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
       {/* GLOBAL TOP NAVIGATION — Unified Glassmorphism System */}
       <header className="fixed top-2.5 inset-x-0 z-40 px-3 md:px-6 select-none pointer-events-none">
-        <div className="h-14 px-3 sm:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] meridian-glass-nav rounded-[10px] pointer-events-auto">
+        <div className="h-14 px-3 sm:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] meridian-liquid-glass-nav rounded-[10px] pointer-events-auto">
           {/* Brand & Corporate Identity Group */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-7 h-7 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white text-xs group-hover:border-[#E5B842] transition-all shadow-inner">
+              <div className="w-7 h-7 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white text-xs group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all shadow-inner">
                 M
               </div>
               <span className="font-serif font-bold text-xs tracking-wider uppercase text-white/95 group-hover:text-white transition-colors">
