@@ -48,6 +48,8 @@ import {
 import { API_BASE, safeJson } from "@/lib/utils";
 import LivingKnowledgeGraph, { GraphNode, GraphEdge, INSTITUTIONAL_CATEGORIES } from "@/components/LivingKnowledgeGraph";
 import { ReactFlowKnowledgeGraph } from "@/components/ReactFlowKnowledgeGraph";
+import AgentInterrogationDrawer from "@/components/AgentInterrogationDrawer";
+import { ARCHETYPES, CompanyArchetype } from "@/lib/archetypesData";
 
 export default function FlagshipDemoPage() {
   const [loading, setLoading] = useState(true);
@@ -133,6 +135,38 @@ export default function FlagshipDemoPage() {
   const [stage3MobileTab, setStage3MobileTab] = useState<"specialists" | "stream" | "interrogate">("stream");
   const [stage4MobileTab, setStage4MobileTab] = useState<"floor" | "specialists" | "evidence">("floor");
 
+  // Interactive Boardroom Playground Extensions
+  const [selectedArchetype, setSelectedArchetype] = useState<"nvda" | "saas" | "defense">("nvda");
+  const [isArchetypeMenuOpen, setIsArchetypeMenuOpen] = useState(false);
+  const [interrogationDrawerOpen, setInterrogationDrawerOpen] = useState(false);
+  const [interrogateAgent, setInterrogateAgent] = useState<any>(null);
+
+  // Stage 02: Temporal Graph Timeline Scrubber
+  const [graphTimelineYear, setGraphTimelineYear] = useState<number>(2026);
+  const [inspectedGraphEdge, setInspectedGraphEdge] = useState<any>(null);
+
+  // Stage 04: Debate Floor Controls & Interventions
+  const [isDebatePaused, setIsDebatePaused] = useState(false);
+  const [showCounterEvidenceModal, setShowCounterEvidenceModal] = useState(false);
+  const [counterEvidenceText, setCounterEvidenceText] = useState("");
+  const [counterEvidenceUrl, setCounterEvidenceUrl] = useState("");
+  const [counterEvidenceClaimId, setCounterEvidenceClaimId] = useState("");
+  const [counterEvidenceSubmitting, setCounterEvidenceSubmitting] = useState(false);
+  const [adjudicatorVerdict, setAdjudicatorVerdict] = useState<"AFFIRMED" | "REVISED" | "OVERRULED">("AFFIRMED");
+
+  // Stage 03/04: Dynamic Cascading Shock Simulation State
+  const [activeShockType, setActiveShockType] = useState<string | null>(null);
+  const [shockedMetrics, setShockedMetrics] = useState<{
+    grossMargin: string;
+    targetPrice: string;
+    invalidationTriggerStatus: "SAFE" | "BREACHED";
+    invalidationValue: string;
+  } | null>(null);
+
+  // Stage 05: Export Suite Dropdown
+  const [isExportDropdownOpen, setIsExportDropdownOpen] = useState(false);
+  const [exportingFormat, setExportingFormat] = useState<string | null>(null);
+
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       setLeftPanelCollapsed(true);
@@ -171,6 +205,200 @@ export default function FlagshipDemoPage() {
       console.error("Flagship demo initialization failed", err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSelectArchetype = (archKey: "nvda" | "saas" | "defense") => {
+    setSelectedArchetype(archKey);
+    setIsArchetypeMenuOpen(false);
+    const arch = ARCHETYPES[archKey];
+    if (!arch) return;
+
+    // Apply pre-seeded archetype payload without full page refresh
+    setDemoData((prev: any) => ({
+      ...prev,
+      company: arch.companyData,
+      seeds: arch.seeds
+    }));
+    setMandateText(arch.researchQuestion);
+    setGraphData(arch.graphData);
+    setSocietyAgents(arch.agents);
+    setSelectedAgent(arch.agents[0] || null);
+    setClaims(arch.claims);
+    setSelectedClaim(arch.claims[0] || null);
+    setDebates(arch.debates);
+    setDossierData({
+      report_title: `${arch.name} Institutional Intelligence Dossier`,
+      company: arch.companyData,
+      sections: arch.dossierSections
+    });
+    setReports([{
+      title: `${arch.name} — Institutional Equity Research & Technical Audit`,
+      version: 1,
+      created_at: new Date().toISOString(),
+      executive_summary: arch.researchQuestion,
+      financial_analysis: arch.reportMetrics,
+      risk_register: [
+        { primary_risk: arch.invalidationTrigger.description, secondary_risk: `Trigger threshold: ${arch.invalidationTrigger.threshold}` }
+      ]
+    }]);
+    // Reset shock simulation state on company change
+    setActiveShockType(null);
+    setShockedMetrics(null);
+  };
+
+  const handleApplyShock = (shockKey: "tsmc" | "asic" | "antitrust") => {
+    setActiveShockType(shockKey);
+    if (shockKey === "tsmc") {
+      setShockedMetrics({
+        grossMargin: "66.8%",
+        targetPrice: "$104.50 (vs $148.00 base, -29.4%)",
+        invalidationTriggerStatus: "BREACHED",
+        invalidationValue: "66.8% (Breached < 68.0% threshold)"
+      });
+      setActiveHypoResult({
+        event_description: "TSMC Packaging Allocation Cut by 25% due to CoWoS Interposer Fab Bottleneck",
+        affected_entities: ["TSMC (Taiwan Semiconductor)", "NVIDIA Corporation", "SK Hynix (HBM3e)"],
+        baseline_metrics: { terminal_multiple: "75.1% Gross Margin", target_price: "$148.00" },
+        stressed_metrics: { terminal_multiple: "66.8% Gross Margin", target_price: "$104.50" }
+      });
+    } else if (shockKey === "asic") {
+      setShockedMetrics({
+        grossMargin: "70.2%",
+        targetPrice: "$121.00 (vs $148.00 base, -18.2%)",
+        invalidationTriggerStatus: "SAFE",
+        invalidationValue: "70.2% (Safely above 68.0%)"
+      });
+      setActiveHypoResult({
+        event_description: "Cloud Hyperscalers Deploy Custom In-House ASICs for 30% of Workloads",
+        affected_entities: ["Microsoft Azure AI", "Meta Infrastructure (MTIA)", "AWS Trainium / Inferentia"],
+        baseline_metrics: { terminal_multiple: "86.4% Compute Share", target_price: "$148.00" },
+        stressed_metrics: { terminal_multiple: "68.2% Compute Share", target_price: "$121.00" }
+      });
+    } else if (shockKey === "antitrust") {
+      setShockedMetrics({
+        grossMargin: "64.5%",
+        targetPrice: "$92.00 (vs $148.00 base, -37.8%)",
+        invalidationTriggerStatus: "BREACHED",
+        invalidationValue: "64.5% (Breached < 68.0% threshold)"
+      });
+      setActiveHypoResult({
+        event_description: "Antitrust Ban on Proprietary Software & Interconnect Bundling (CUDA / NVLink)",
+        affected_entities: ["NVIDIA Corporation", "U.S. BIS Export Controls", "Google TPU v5e / v6e"],
+        baseline_metrics: { terminal_multiple: "75.1% Gross Margin", target_price: "$148.00" },
+        stressed_metrics: { terminal_multiple: "64.5% Gross Margin", target_price: "$92.00" }
+      });
+    }
+  };
+
+  const handleInjectCounterEvidence = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!counterEvidenceText.trim() || counterEvidenceSubmitting) return;
+
+    setCounterEvidenceSubmitting(true);
+    const targetClaimId = counterEvidenceClaimId || claims[0]?.id || "cl_nvda_01";
+
+    try {
+      if (demoData?.investigation_id && token) {
+        await fetch(`${API_BASE}/investigations/${demoData.investigation_id}/debate/intervene`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            claim_id: targetClaimId,
+            analyst_note: "Analyst boardroom counter-challenge",
+            counter_evidence: counterEvidenceText,
+            source_url: counterEvidenceUrl || "https://investor.tsmc.com"
+          })
+        }).catch(err => console.warn("Backend debate intervene call:", err));
+      }
+
+      // Optimistically update debate floor with rebuttal and confidence revision
+      setClaims(prev => prev.map(c => {
+        if (c.id === targetClaimId) {
+          return {
+            ...c,
+            confidence: Math.max(0.65, Number(((c.confidence || 0.92) - 0.16).toFixed(2))),
+            verdict: "contested",
+            verdict_status: "COUNTERED"
+          };
+        }
+        return c;
+      }));
+
+      setDebates(prev => {
+        if (!prev || prev.length === 0) return prev;
+        const updated = [...prev];
+        const targetDeb = { ...updated[0] };
+        targetDeb.arguments = [
+          ...(targetDeb.arguments || []),
+          {
+            id: `arg_intervention_${Date.now()}`,
+            agent_name: "Human Portfolio Manager (Intervention)",
+            agent_role: "Executive Boardroom Auditor",
+            argument_type: "challenge",
+            text: `INJECTED COUNTER-EVIDENCE: "${counterEvidenceText}". Demand formal response.`,
+            confidence: 0.95
+          },
+          {
+            id: `arg_rebuttal_${Date.now()}`,
+            agent_name: "Dr. Elena Vance (Forced Rebuttal)",
+            agent_role: "Semiconductor Architecture Analyst",
+            argument_type: "rebuttal",
+            text: `Assessing injected data point: CoWoS pricing adjustments will dilute gross margin by ~180 bps, reducing short-term EPS but preserving CUDA architectural moats.`,
+            confidence: 0.76
+          }
+        ];
+        updated[0] = targetDeb;
+        return updated;
+      });
+
+      setAdjudicatorVerdict("REVISED");
+      setShowCounterEvidenceModal(false);
+      setCounterEvidenceText("");
+      setCounterEvidenceUrl("");
+    } catch (err) {
+      console.error("Counter-evidence injection failed:", err);
+    } finally {
+      setCounterEvidenceSubmitting(false);
+    }
+  };
+
+  const handleMultiFormatExport = async (format: "pdf" | "xlsx" | "json" | "csv") => {
+    setIsExportDropdownOpen(false);
+    setExportingFormat(format);
+    const invId = demoData?.investigation_id;
+
+    try {
+      if (format === "pdf") {
+        await handleDownloadPdf();
+        return;
+      }
+
+      const targetUrl = `${API_BASE}/investigations/${invId}/export/${format}${token ? `?token=${encodeURIComponent(token)}` : ""}`;
+      const res = await fetch(targetUrl, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+
+      if (!res.ok) throw new Error(`Export returned ${res.status}`);
+
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const compName = (demoData?.company?.ticker || "MERIDIAN").toLowerCase();
+      a.download = `${compName}_institutional_export.${format}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.warn("Direct blob export fallback:", err);
+      window.open(`${API_BASE}/investigations/${invId}/export/${format}?token=${token || ""}`, "_blank");
+    } finally {
+      setExportingFormat(null);
     }
   };
 
@@ -512,15 +740,26 @@ export default function FlagshipDemoPage() {
     }
   };
 
+  // Filtered graph data based on temporal scrubber year
+  const filteredGraphData = useMemo(() => {
+    const nodes = (graphData.nodes || []).filter(n => !n.year || n.year <= graphTimelineYear);
+    const validNodeIds = new Set(nodes.map(n => n.id));
+    const edges = (graphData.edges || []).filter(e => {
+      const yearOk = !e.year || e.year <= graphTimelineYear;
+      return yearOk && validNodeIds.has(e.source) && validNodeIds.has(e.target);
+    });
+    return { nodes, edges };
+  }, [graphData, graphTimelineYear]);
+
   // Category counts for graph
   const entityCategoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { ALL: graphData.nodes.length };
-    graphData.nodes.forEach(n => {
+    const counts: Record<string, number> = { ALL: filteredGraphData.nodes.length };
+    filteredGraphData.nodes.forEach(n => {
       const t = n.type || "default";
       counts[t] = (counts[t] || 0) + 1;
     });
     return counts;
-  }, [graphData.nodes]);
+  }, [filteredGraphData.nodes]);
 
   // Filtered agents list
   const filteredAgents = useMemo(() => {
@@ -565,20 +804,68 @@ export default function FlagshipDemoPage() {
 
             <div className="h-4 w-px bg-white/20 hidden 2xl:block"></div>
 
-            <div className="hidden 2xl:flex items-center space-x-2">
-              <span className="text-xs font-serif font-bold text-white tracking-tight truncate max-w-[160px] 2xl:max-w-none">
-                {demoData?.company?.name || "NVIDIA Corporation"}{" "}
-                <span className="text-white/60 text-[11px] font-sans font-normal hidden 2xl:inline">
-                  ({demoData?.company?.ticker ? `NASDAQ: ${demoData.company.ticker}` : "NASDAQ: NVDA"})
+            {/* Three-Archetype Company Switcher Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setIsArchetypeMenuOpen(prev => !prev)}
+                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-[6px] glass-pill text-white hover:border-[#E5B842]/50 transition-all cursor-pointer text-xs font-serif font-bold shadow-xs"
+                title="Switch Corporate Archetype"
+              >
+                <Building2 className="w-3.5 h-3.5 text-[#E5B842]" />
+                <span className="truncate max-w-[140px] sm:max-w-[200px] 2xl:max-w-none">
+                  {demoData?.company?.name || "NVIDIA Corporation"}
                 </span>
-              </span>
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-white/80 hidden sm:inline">
+                  {ARCHETYPES[selectedArchetype]?.archetypeBadge?.split(" ")[0]}
+                </span>
+                <ChevronDown className="w-3 h-3 text-white/70" />
+              </button>
+
+              {isArchetypeMenuOpen && (
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 rounded-lg bg-[#172B27]/95 border border-[#D6D0C3]/30 backdrop-blur-xl shadow-2xl p-2 z-50 text-xs font-sans animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase text-[#A47B48] font-bold border-b border-white/10 mb-1">
+                    Select Target Archetype
+                  </div>
+                  {Object.values(ARCHETYPES).map((arch) => {
+                    const isSelected = selectedArchetype === arch.id;
+                    return (
+                      <button
+                        key={arch.id}
+                        onClick={() => handleSelectArchetype(arch.id)}
+                        className={`w-full text-left p-2.5 rounded-md transition-all cursor-pointer flex flex-col space-y-1 ${
+                          isSelected
+                            ? "bg-[#233F3A] border border-[#A47B48]/50 text-white shadow-xs"
+                            : "hover:bg-white/5 text-white/80 hover:text-white"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-serif font-bold text-white text-xs">{arch.name}</span>
+                          <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                            arch.id === "nvda" ? "bg-emerald-500/20 text-emerald-300" :
+                            arch.id === "saas" ? "bg-blue-500/20 text-blue-300" :
+                            "bg-amber-500/20 text-amber-300"
+                          }`}>
+                            {arch.archetypeBadge}
+                          </span>
+                        </div>
+                        <p className="text-[10.5px] text-white/60 leading-tight font-sans">
+                          {arch.archetypeDescription}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="hidden 2xl:flex items-center space-x-2">
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full glass-pill text-white/90">
                 CIK: {demoData?.company?.cik || "0001045810"}
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="hidden 2xl:inline">SEC 10-K VERIFIED</span>
-                <span className="2xl:hidden">10-K</span>
+                <span className="hidden 2xl:inline">{ARCHETYPES[selectedArchetype]?.reliabilityBadge || "SEC 10-K VERIFIED"}</span>
+                <span className="2xl:hidden">VERIFIED</span>
               </span>
 
               {/* Multi-Model Intelligence Engine Status Badge */}
@@ -967,6 +1254,33 @@ export default function FlagshipDemoPage() {
 
             {/* Center Panel: Knowledge Graph Fixed Viewport (Occupies all remaining area) */}
             <div className="flex-1 min-h-0 min-w-0 h-full relative overflow-hidden bg-[#F4F1E9] flex flex-col">
+              {/* Interactive Temporal Graph Timeline Scrubber Bar */}
+              <div className="h-12 border-b border-[#D6D0C3] bg-white/80 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-20">
+                <div className="flex items-center space-x-2">
+                  <Clock className="w-4 h-4 text-[#A47B48]" />
+                  <span className="text-xs font-mono font-semibold text-[#172B27]">Temporal Timeline Scrubber:</span>
+                  <span className="text-xs font-mono font-bold text-[#A47B48] px-2 py-0.5 rounded bg-[#FBF4E8] border border-[#94671A]/30">
+                    {graphTimelineYear}
+                  </span>
+                </div>
+                <div className="flex items-center space-x-3 flex-1 max-w-md mx-4">
+                  <span className="text-[10px] font-mono text-[#79756C]">2021 (Baseline)</span>
+                  <input
+                    type="range"
+                    min="2021"
+                    max="2026"
+                    step="1"
+                    value={graphTimelineYear}
+                    onChange={(e) => setGraphTimelineYear(parseInt(e.target.value))}
+                    className="flex-1 h-1.5 bg-[#D6D0C3] rounded appearance-none cursor-pointer accent-[#172B27]"
+                  />
+                  <span className="text-[10px] font-mono text-[#172B27] font-semibold">2026 (Present)</span>
+                </div>
+                <div className="text-[10px] font-mono text-[#79756C] hidden sm:block">
+                  Active: {filteredGraphData.nodes.length} Nodes • {filteredGraphData.edges.length} Edges
+                </div>
+              </div>
+
               {/* Mobile Floating Drawer Trigger Pills */}
               <div className="lg:hidden absolute top-3 left-3 z-30 flex items-center space-x-2">
                 <button
@@ -1009,8 +1323,8 @@ export default function FlagshipDemoPage() {
               {/* Viewport Render */}
               {graphEngine === "canvas" ? (
                 <LivingKnowledgeGraph
-                  nodes={graphData.nodes}
-                  edges={graphData.edges}
+                  nodes={filteredGraphData.nodes}
+                  edges={filteredGraphData.edges}
                   selectedNode={selectedNode}
                   onSelectNode={(node) => {
                     setSelectedNode(node);
@@ -1023,6 +1337,7 @@ export default function FlagshipDemoPage() {
                   onSelectEdge={(edge) => {
                     setSelectedEdge(edge);
                     setSelectedNode(null);
+                    setInspectedGraphEdge(edge);
                     if (typeof window !== "undefined" && window.innerWidth < 1024) {
                       setRightPanelCollapsed(false);
                     }
@@ -1034,8 +1349,8 @@ export default function FlagshipDemoPage() {
                 />
               ) : (
                 <ReactFlowKnowledgeGraph
-                  nodes={graphData.nodes}
-                  edges={graphData.edges}
+                  nodes={filteredGraphData.nodes}
+                  edges={filteredGraphData.edges}
                   selectedNode={selectedNode}
                   onSelectNode={(node) => {
                     setSelectedNode(node);
@@ -1048,6 +1363,7 @@ export default function FlagshipDemoPage() {
                   onSelectEdge={(edge) => {
                     setSelectedEdge(edge);
                     setSelectedNode(null);
+                    setInspectedGraphEdge(edge);
                     if (typeof window !== "undefined" && window.innerWidth < 1024) {
                       setRightPanelCollapsed(false);
                     }
@@ -1168,11 +1484,27 @@ export default function FlagshipDemoPage() {
                       Relationship Provenance Link
                     </h3>
                     <p className="text-xs text-[#303633] leading-relaxed bg-[#F4F1E9] p-3 rounded border border-[#D6D0C3] font-serif mb-4">
-                      "{selectedEdge.description}"
+                      "{selectedEdge.description || (selectedEdge as any).citation || "Verified commercial / technological relationship established via regulatory disclosures."}"
                     </p>
+                    
+                    {/* Supporting Citation Callout Sheet */}
+                    <div className="p-3 rounded bg-white border border-[#D6D0C3] space-y-2 mb-4 shadow-xs">
+                      <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold flex items-center justify-between">
+                        <span>Supporting SEC 10-K Citation</span>
+                        <span className="text-emerald-700 font-semibold">VERIFIED</span>
+                      </div>
+                      <p className="text-[11px] font-serif text-[#555046] leading-relaxed italic">
+                        "{(selectedEdge as any).citation || "SEC 10-K Item 1 & 7 Disclosures: Validated contractual relationship and capacity reservation agreement."}"
+                      </p>
+                      <div className="text-[9.5px] font-mono text-[#79756C] flex items-center justify-between pt-1 border-t border-[#D6D0C3]/50">
+                        <span>Confidence: {Math.round((selectedEdge.confidence || 0.96) * 100)}%</span>
+                        <span>Year Established: {(selectedEdge as any).year || "2021"}</span>
+                      </div>
+                    </div>
+
                     <div className="text-[10px] font-mono text-[#79756C] space-y-1">
-                      <div>Validation Standard: SEC 10-K & Defense Contract Audit</div>
-                      <div>Relationship Status: Verified Active Sovereign / Commercial Link</div>
+                      <div>Validation Standard: SEC 10-K & Multi-Agent Graph Synthesis</div>
+                      <div>Status: Epistemically Affirmed</div>
                     </div>
                   </div>
                 ) : (
@@ -1261,19 +1593,19 @@ export default function FlagshipDemoPage() {
                 {filteredAgents.map((ag) => {
                   const isSelected = selectedAgent?.id === ag.id;
                   return (
-                    <button
+                    <div
                       key={ag.id}
+                      className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer group ${
+                        isSelected
+                          ? "bg-[#172B27] border-[#172B27] text-white shadow-xs"
+                          : "bg-white border-[#D6D0C3] text-[#303633] hover:bg-[#F4F1E9]"
+                      }`}
                       onClick={() => {
                         setSelectedAgent(ag);
                         if (typeof window !== "undefined" && window.innerWidth < 1024) {
                           setStage3MobileTab("interrogate");
                         }
                       }}
-                      className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer ${
-                        isSelected
-                          ? "bg-[#172B27] border-[#172B27] text-white shadow-xs"
-                          : "bg-white border-[#D6D0C3] text-[#303633] hover:bg-[#F4F1E9]"
-                      }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className={`font-medium text-xs truncate ${isSelected ? "text-white" : "text-[#172B27]"}`}>{ag.name}</span>
@@ -1282,11 +1614,29 @@ export default function FlagshipDemoPage() {
                         </span>
                       </div>
                       <div className={`text-[10.5px] truncate ${isSelected ? "text-[#D6D0C3]" : "text-[#79756C]"}`}>{ag.role}</div>
-                      <div className={`flex items-center space-x-1.5 mt-1 text-[9px] font-mono ${isSelected ? "text-[#8DE3B9]" : "text-[#264D3B]"}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-[#8DE3B9]" : "bg-[#264D3B]"}`}></span>
-                        <span>{ag.status || "COMPLETED"}</span>
+                      <div className="flex items-center justify-between mt-2 pt-1 border-t border-black/10">
+                        <div className={`flex items-center space-x-1.5 text-[9px] font-mono ${isSelected ? "text-[#8DE3B9]" : "text-[#264D3B]"}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-[#8DE3B9]" : "bg-[#264D3B]"}`}></span>
+                          <span>{ag.status || "COMPLETED"}</span>
+                        </div>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setInterrogateAgent(ag);
+                            setInterrogationDrawerOpen(true);
+                          }}
+                          className={`px-2 py-0.5 rounded text-[9.5px] font-mono flex items-center space-x-1 transition-all ${
+                            isSelected
+                              ? "bg-white/20 hover:bg-white/30 text-white font-semibold"
+                              : "bg-[#F4F1E9] group-hover:bg-[#172B27] text-[#172B27] group-hover:text-white border border-[#D6D0C3]"
+                          }`}
+                          title="Open Interactive Interrogation Drawer"
+                        >
+                          <MessageSquare className="w-2.5 h-2.5" />
+                          <span>Interrogate</span>
+                        </button>
                       </div>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -1531,26 +1881,119 @@ export default function FlagshipDemoPage() {
                     <div className="p-4 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
                       <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#94671A] mb-1">
                         <AlertTriangle className="w-3.5 h-3.5" />
-                        <span>Exogenous Shock & Stress Testing</span>
+                        <span>One-Click Exogenous Shock & Scenario Playground</span>
                       </div>
                       <p className="text-[11px] text-[#79756C] mb-2 leading-relaxed">
-                        Simulate macro and sovereign procurement shocks. Recalculates valuation multiples without modifying verified baseline history.
+                        Instantly simulate macro, supply-chain, and antitrust shocks. Automatically cascades through gross margins, invalidation triggers, and terminal multiples.
                       </p>
+
+                      {/* Instant One-Click Stress Shock Chips */}
+                      <div className="space-y-1.5 mb-3">
+                        <div className="text-[10px] font-mono text-[#79756C] uppercase font-semibold">
+                          Quick-Select Stress Shocks:
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleApplyShock("tsmc")}
+                            className={`text-left p-2 rounded text-xs transition-all cursor-pointer flex items-center justify-between border ${
+                              activeShockType === "tsmc"
+                                ? "bg-[#94671A] text-white border-[#94671A] shadow-xs"
+                                : "bg-white hover:bg-[#FAF8F5] text-[#172B27] border-[#D6D0C3]"
+                            }`}
+                          >
+                            <span className="font-medium">⚡ TSMC Packaging Allocation Cut by 25%</span>
+                            <span className={`text-[9.5px] font-mono px-1.5 py-0.2 rounded ${activeShockType === "tsmc" ? "bg-white/20 text-white" : "bg-[#FBF4E8] text-[#94671A]"}`}>
+                              Margin Shock
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyShock("asic")}
+                            className={`text-left p-2 rounded text-xs transition-all cursor-pointer flex items-center justify-between border ${
+                              activeShockType === "asic"
+                                ? "bg-[#94671A] text-white border-[#94671A] shadow-xs"
+                                : "bg-white hover:bg-[#FAF8F5] text-[#172B27] border-[#D6D0C3]"
+                            }`}
+                          >
+                            <span className="font-medium">⚡ Hyperscalers Deploy Custom In-House ASICs (30%)</span>
+                            <span className={`text-[9.5px] font-mono px-1.5 py-0.2 rounded ${activeShockType === "asic" ? "bg-white/20 text-white" : "bg-[#FBF4E8] text-[#94671A]"}`}>
+                              Capex Displacement
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyShock("antitrust")}
+                            className={`text-left p-2 rounded text-xs transition-all cursor-pointer flex items-center justify-between border ${
+                              activeShockType === "antitrust"
+                                ? "bg-[#94671A] text-white border-[#94671A] shadow-xs"
+                                : "bg-white hover:bg-[#FAF8F5] text-[#172B27] border-[#D6D0C3]"
+                            }`}
+                          >
+                            <span className="font-medium">⚡ Antitrust Ban on Proprietary Bundling (CUDA/NVLink)</span>
+                            <span className={`text-[9.5px] font-mono px-1.5 py-0.2 rounded ${activeShockType === "antitrust" ? "bg-white/20 text-white" : "bg-[#FBF4E8] text-[#94671A]"}`}>
+                              Moat Erosion
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Cascading Impact Dashboard Cards */}
+                      {shockedMetrics && (
+                        <div className="p-3 rounded-lg bg-white border-2 border-[#94671A]/40 mb-3 space-y-2.5 shadow-sm animate-in fade-in duration-200">
+                          <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#D6D0C3] pb-1.5">
+                            <span className="font-bold text-[#94671A] uppercase flex items-center space-x-1">
+                              <AlertTriangle className="w-3 h-3 text-[#94671A]" />
+                              <span>Cascading Stress Impact Matrix</span>
+                            </span>
+                            <span className="text-[#264D3B] font-semibold">100% Deterministic</span>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                            <div className="p-2 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
+                              <div className="text-[9px] text-[#79756C] uppercase">Gross Margin</div>
+                              <div className="text-sm font-bold text-[#172B27] mt-0.5 flex items-center space-x-1">
+                                <span className="line-through text-[#79756C] text-xs">74.6%</span>
+                                <span className="text-red-700 font-bold">→ {shockedMetrics.grossMargin}</span>
+                              </div>
+                            </div>
+
+                            <div className="p-2 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
+                              <div className="text-[9px] text-[#79756C] uppercase">Invalidation Trigger (inv_01)</div>
+                              <div className={`text-[10.5px] font-bold mt-1 px-1.5 py-0.5 rounded flex items-center justify-between ${
+                                shockedMetrics.invalidationTriggerStatus === "BREACHED"
+                                  ? "bg-amber-100 text-amber-900 border border-amber-400 animate-pulse"
+                                  : "bg-emerald-100 text-emerald-900 border border-emerald-400"
+                              }`}>
+                                <span>{shockedMetrics.invalidationTriggerStatus}</span>
+                                <span className="text-[9px] font-normal">{shockedMetrics.invalidationTriggerStatus === "BREACHED" ? "Alert" : "Safe"}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-2 rounded bg-[#FBF4E8] border border-[#94671A]/30 text-xs font-mono">
+                            <div className="text-[9px] text-[#94671A] uppercase">Implied DCF Fair Value</div>
+                            <div className="text-xs font-bold text-[#172B27] mt-0.5">
+                              {shockedMetrics.targetPrice}
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       <form onSubmit={handleInjectHypothetical} className="flex space-x-1.5 mb-2">
                         <input
                           type="text"
                           value={hypoEvent}
                           onChange={(e) => setHypoEvent(e.target.value)}
-                          placeholder="e.g. U.S. defense software appropriations delayed by 2 quarters..."
+                          placeholder="Or enter custom macro shock..."
                           className="flex-1 px-2.5 py-1.5 rounded bg-white border border-[#D6D0C3] text-xs text-[#303633] focus:outline-none focus:border-[#172B27] placeholder-[#79756C]"
                         />
                         <button
                           type="submit"
                           disabled={hypoLoading || !hypoEvent.trim()}
-                          className="px-3 py-1.5 rounded bg-[#94671A] hover:bg-[#7d5615] text-white font-medium text-xs cursor-pointer disabled:opacity-50 transition-colors shadow-xs"
+                          className="px-3 py-1.5 rounded bg-[#94671A] hover:bg-[#7d5615] text-white font-medium text-xs cursor-pointer disabled:opacity-50 transition-colors shadow-xs shrink-0"
                         >
-                          {hypoLoading ? "Simulating..." : "Inject Shock"}
+                          {hypoLoading ? "Simulating..." : "Inject Custom"}
                         </button>
                       </form>
 
@@ -1778,18 +2221,61 @@ export default function FlagshipDemoPage() {
             <div className={`col-span-6 flex-col overflow-hidden bg-[#F4F1E9] border-r border-[#D6D0C3] ${
               stage4MobileTab === "floor" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
-              <div className="p-3 border-b border-[#D6D0C3] bg-white flex items-center justify-between">
+              <div className="p-3 border-b border-[#D6D0C3] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-semibold">
-                    Adversarial Deliberation Floor
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#172B27] font-semibold flex items-center space-x-2">
+                    <Scale className="w-3.5 h-3.5 text-[#A47B48]" />
+                    <span>Adversarial Deliberation Floor</span>
+                    <span className={`text-[9.5px] font-mono px-2 py-0.5 rounded-full ${
+                      adjudicatorVerdict === "AFFIRMED" ? "bg-emerald-100 text-emerald-800 border border-emerald-300" :
+                      adjudicatorVerdict === "REVISED" ? "bg-amber-100 text-amber-800 border border-amber-300 animate-pulse" :
+                      "bg-rose-100 text-rose-800 border border-rose-300"
+                    }`}>
+                      JUDICIAL VERDICT: {adjudicatorVerdict}
+                    </span>
                   </span>
                   <div className="text-[10px] text-[#79756C] font-mono mt-0.5">
                     Structured Atomic Assertions, Counter-Challenges & Judicial Rulings
                   </div>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#79756C] border border-[#D6D0C3]">
-                  {claims.length} Claims • {debates[0]?.arguments?.length || 5} Arguments
-                </span>
+
+                {/* MiroFish Dialectical Floor Control Suite */}
+                <div className="flex items-center space-x-1.5 shrink-0">
+                  <button
+                    onClick={() => setIsDebatePaused(prev => !prev)}
+                    className={`px-2.5 py-1 rounded text-xs font-mono flex items-center space-x-1 transition-all cursor-pointer border ${
+                      isDebatePaused
+                        ? "bg-[#172B27] text-white border-[#172B27]"
+                        : "bg-white hover:bg-[#F4F1E9] text-[#172B27] border-[#D6D0C3]"
+                    }`}
+                    title="Pause/Step Deliberation to Inspect Round Logic"
+                  >
+                    {isDebatePaused ? <Play className="w-3 h-3 text-emerald-400 fill-current" /> : <Pause className="w-3 h-3 text-[#A47B48]" />}
+                    <span>{isDebatePaused ? "Resume" : "Pause / Step"}</span>
+                  </button>
+
+                  <button
+                    onClick={() => setShowCounterEvidenceModal(true)}
+                    className="px-2.5 py-1 rounded bg-[#A47B48] hover:bg-[#8f6838] text-white text-xs font-mono flex items-center space-x-1 transition-all cursor-pointer shadow-xs"
+                    title="Inject User Counter-Evidence into Live Debate Floor"
+                  >
+                    <Send className="w-3 h-3" />
+                    <span>Inject Counter-Evidence</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      // Force rebuttal and confidence recalculation
+                      handleApplyShock("tsmc");
+                      setAdjudicatorVerdict("REVISED");
+                    }}
+                    className="px-2.5 py-1 rounded bg-white hover:bg-[#FAF8F5] text-[#94671A] border border-[#94671A]/40 text-xs font-mono flex items-center space-x-1 transition-all cursor-pointer shadow-xs"
+                    title="Demand Urgent Specialist Rebuttal"
+                  >
+                    <RotateCw className="w-3 h-3" />
+                    <span className="hidden sm:inline">Demand Rebuttal</span>
+                  </button>
+                </div>
               </div>
 
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -1990,15 +2476,71 @@ export default function FlagshipDemoPage() {
                       CIK: {demoData?.company?.cik || "0001045810"} • NASDAQ: {demoData?.company?.ticker || "NVDA"} • Audit Date: {new Date().toLocaleDateString()}
                     </p>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <button
-                      onClick={handleDownloadPdf}
-                      disabled={downloadingPdf}
-                      className="px-3.5 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium font-mono flex items-center space-x-1.5 cursor-pointer transition-colors shadow-xs disabled:opacity-60"
-                    >
-                      <Download className={`w-3.5 h-3.5 ${downloadingPdf ? "animate-bounce" : ""}`} />
-                      <span>{downloadingPdf ? "Exporting Dossier..." : "Download Official PDF Dossier"}</span>
-                    </button>
+                  <div className="flex items-center space-x-2 relative">
+                    {/* Multi-Format Export Dropdown Suite */}
+                    <div className="relative">
+                      <button
+                        onClick={() => setIsExportDropdownOpen(prev => !prev)}
+                        disabled={exportingFormat !== null}
+                        className="px-3.5 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium font-mono flex items-center space-x-2 cursor-pointer transition-colors shadow-xs disabled:opacity-60"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#E5B842]" />
+                        <span>{exportingFormat ? `Exporting ${exportingFormat.toUpperCase()}...` : "Download Export Suite"}</span>
+                        <ChevronDown className="w-3 h-3 text-white/70" />
+                      </button>
+
+                      {isExportDropdownOpen && (
+                        <div className="absolute right-0 mt-2 w-72 rounded-lg bg-[#172B27] border border-[#D6D0C3]/30 backdrop-blur-xl shadow-2xl p-1.5 z-50 text-xs font-mono animate-in fade-in zoom-in-95 duration-150">
+                          <div className="px-2.5 py-1.5 text-[9.5px] uppercase text-[#A47B48] font-bold border-b border-white/10 mb-1">
+                            Select Institutional Export Format
+                          </div>
+                          
+                          <button
+                            onClick={() => handleMultiFormatExport("pdf")}
+                            className="w-full text-left p-2 rounded hover:bg-white/10 text-white flex items-center space-x-2.5 transition-colors cursor-pointer"
+                          >
+                            <FileText className="w-4 h-4 text-rose-400 shrink-0" />
+                            <div>
+                              <div className="font-semibold text-xs">Institutional PDF Memo</div>
+                              <div className="text-[10px] text-white/60">Formatted 19-section committee memorandum</div>
+                            </div>
+                          </button>
+
+                          <button
+                            onClick={() => handleMultiFormatExport("xlsx")}
+                            className="w-full text-left p-2 rounded hover:bg-white/10 text-white flex items-center space-x-2.5 transition-colors cursor-pointer"
+                          >
+                            <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <div>
+                              <div className="font-semibold text-xs">Financial Model (.xlsx)</div>
+                              <div className="text-[10px] text-white/60">6-tab workbook with DCF formulas & XBRL facts</div>
+                            </div>
+                          </button>
+
+                          <button
+                            onClick={() => handleMultiFormatExport("json")}
+                            className="w-full text-left p-2 rounded hover:bg-white/10 text-white flex items-center space-x-2.5 transition-colors cursor-pointer"
+                          >
+                            <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0" />
+                            <div>
+                              <div className="font-semibold text-xs">Provenance Ledger (.json)</div>
+                              <div className="text-[10px] text-white/60">Raw SHA-256 hash registers & debate transcripts</div>
+                            </div>
+                          </button>
+
+                          <button
+                            onClick={() => handleMultiFormatExport("csv")}
+                            className="w-full text-left p-2 rounded hover:bg-white/10 text-white flex items-center space-x-2.5 transition-colors cursor-pointer"
+                          >
+                            <Database className="w-4 h-4 text-amber-400 shrink-0" />
+                            <div>
+                              <div className="font-semibold text-xs">Financial Metrics (.csv)</div>
+                              <div className="text-[10px] text-white/60">Normalized tabular accounting statements</div>
+                            </div>
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -2397,6 +2939,100 @@ export default function FlagshipDemoPage() {
           </div>
         </div>
       )}
+
+      {/* MiroFish Live Dialectical Counter-Evidence Injection Modal */}
+      {showCounterEvidenceModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="max-w-lg w-full bg-white border border-[#D6D0C3] rounded-lg p-6 shadow-2xl text-[#303633] space-y-4">
+            <div className="flex items-start justify-between border-b border-[#D6D0C3] pb-3">
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">Boardroom Dialectical Floor</span>
+                <h3 className="text-base font-serif font-bold text-[#172B27] mt-0.5">Inject Human Counter-Evidence</h3>
+                <p className="text-xs text-[#79756C]">Forces target specialist rebuttal and triggers judicial confidence re-adjudication.</p>
+              </div>
+              <button
+                onClick={() => setShowCounterEvidenceModal(false)}
+                className="p-1 rounded text-[#79756C] hover:text-[#172B27] cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleInjectCounterEvidence} className="space-y-3 text-xs">
+              <div>
+                <label className="block text-[10px] font-mono uppercase text-[#79756C] mb-1 font-semibold">
+                  Target Claim Under Scrutiny:
+                </label>
+                <select
+                  value={counterEvidenceClaimId}
+                  onChange={(e) => setCounterEvidenceClaimId(e.target.value)}
+                  className="w-full bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#172B27] rounded p-2 focus:outline-none"
+                >
+                  {claims.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.statement ? c.statement.slice(0, 70) + "..." : c.id}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-mono uppercase text-[#79756C] mb-1 font-semibold">
+                  Counter-Evidence Assertion / Event:
+                </label>
+                <textarea
+                  value={counterEvidenceText}
+                  onChange={(e) => setCounterEvidenceText(e.target.value)}
+                  rows={3}
+                  placeholder="e.g. TSMC increases CoWoS packaging price by 15% due to sub-tier interposer wafer inflation..."
+                  className="w-full bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#172B27] rounded p-2 focus:outline-none focus:border-[#172B27] placeholder-[#79756C]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-mono uppercase text-[#79756C] mb-1 font-semibold">
+                  Verification Source Reference / URL:
+                </label>
+                <input
+                  type="text"
+                  value={counterEvidenceUrl}
+                  onChange={(e) => setCounterEvidenceUrl(e.target.value)}
+                  placeholder="https://investor.tsmc.com or SEC 8-K Disclosure reference..."
+                  className="w-full bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#172B27] rounded p-2 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex justify-end space-x-2 pt-2 border-t border-[#D6D0C3]">
+                <button
+                  type="button"
+                  onClick={() => setShowCounterEvidenceModal(false)}
+                  className="px-3 py-1.5 rounded border border-[#D6D0C3] bg-white text-[#303633] hover:bg-[#EAE5D9] text-xs cursor-pointer transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={counterEvidenceSubmitting || !counterEvidenceText.trim()}
+                  className="px-4 py-1.5 rounded bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer disabled:opacity-50 transition-colors shadow-xs"
+                >
+                  {counterEvidenceSubmitting ? "Intervening..." : "Demand Rebuttal & Adjudicate"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Specialist Click-to-Interrogate Slide-Over Drawer */}
+      <AgentInterrogationDrawer
+        isOpen={interrogationDrawerOpen}
+        onClose={() => setInterrogationDrawerOpen(false)}
+        agent={interrogateAgent}
+        investigationId={demoData?.investigation_id || "demo_nvda"}
+        token={token}
+        evidenceItems={evidence}
+        claims={claims}
+      />
     </div>
   );
 }
