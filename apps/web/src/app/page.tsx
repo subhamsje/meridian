@@ -49,73 +49,63 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
       {/* =========================================================================
-          TOP INSTITUTIONAL NAVIGATION (Unified VisionOS Liquid Glass)
+          TOP NAVIGATION (Linear / Stripe Minimalist Inset Header)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 meridian-liquid-glass-nav h-16 transition-all">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
-          {/* Masthead Logo & Institutional Indicator */}
-          <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
-            <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
-              <div className="w-8 h-8 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white shadow-inner group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#0B1E18]/90 backdrop-blur-md border-b border-[#1C4135]/80 h-16 transition-all">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+          {/* Brand Mark */}
+          <div className="flex items-center space-x-3 shrink-0">
+            <Link href="/" className="flex items-center space-x-2.5 group whitespace-nowrap">
+              <div className="w-8 h-8 rounded-md bg-[#14392E] border border-[#2D5A4A] flex items-center justify-center font-serif font-bold text-white text-sm shadow-xs group-hover:border-[#B58A4F] transition-colors">
                 M
               </div>
-              <span className="font-serif font-extrabold text-sm sm:text-base tracking-[0.2em] uppercase text-[#F7F5EF] group-hover:text-white transition-colors">
+              <span className="font-serif font-bold text-sm tracking-[0.18em] uppercase text-[#F7F5EF] group-hover:text-white transition-colors">
                 MERIDIAN
               </span>
             </Link>
-            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-white/10 text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
-              <span className="tracking-widest uppercase font-semibold">Institutional Intelligence</span>
-            </div>
           </div>
 
-          {/* Institutional Navigation Links — Adaptive compact & standard modes */}
-          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-4 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
-            <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Forensic Thesis</span>
-              <span className="2xl:hidden">Thesis</span>
+          {/* Clean Editorial Navigation */}
+          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 text-xs font-mono text-[#A8A295] shrink-0" aria-label="Main Navigation">
+            <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors py-1">
+              Thesis
             </Link>
-            <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Knowledge Graph</span>
-              <span className="2xl:hidden">Graph</span>
+            <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors py-1">
+              Knowledge Graph
             </Link>
-            <Link href="#society" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Specialist Society</span>
-              <span className="2xl:hidden">Specialists</span>
+            <Link href="#society" className="whitespace-nowrap hover:text-white transition-colors py-1">
+              Specialists
             </Link>
-            <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Evidence Standard</span>
-              <span className="2xl:hidden">Evidence</span>
+            <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors py-1">
+              Evidence Standard
             </Link>
-            <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Valuation Engine</span>
-              <span className="2xl:hidden">Valuation</span>
+            <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors py-1">
+              Valuation
             </Link>
-            <Link href="#architecture" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
+            <Link href="#architecture" className="whitespace-nowrap hover:text-white transition-colors py-1">
               Architecture
             </Link>
           </nav>
 
-          {/* Action CTAs & Mobile Hamburger — Unified Glass System */}
-          <div className="flex items-center space-x-2 shrink-0">
+          {/* Action Triggers — High Contrast, Zero Gimmick */}
+          <div className="flex items-center space-x-2.5 shrink-0">
             <Link 
               href="/demo"
-              className="hidden sm:inline-flex whitespace-nowrap text-xs px-3.5 py-1.5 rounded-[6px] glass-pill text-[#F7F5EF] font-mono transition-all items-center space-x-1.5 hover:border-[#E5B842] shrink-0"
+              className="hidden sm:inline-flex whitespace-nowrap text-xs px-3.5 py-2 rounded-md border border-[#224A3D] hover:border-[#356B58] bg-[#102A22]/60 text-[#D6D0C3] hover:text-white font-mono transition-colors items-center space-x-1.5"
             >
-              <span>Demo</span>
-              <ArrowRight className="w-3 h-3 text-[#B58A4F]" />
+              <span>Flagship Demo</span>
+              <ArrowRight className="w-3 h-3 text-[#A8A295]" />
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-3.5 sm:px-4 py-1.5 rounded-[6px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
+              className="whitespace-nowrap text-xs px-4 py-2 rounded-md bg-[#F4F1E9] hover:bg-white text-[#172B27] font-semibold transition-colors shadow-xs active:scale-[0.98]"
             >
-              <span className="hidden sm:inline">Launch Workspace</span>
-              <span className="sm:hidden">Workspace</span>
+              Launch Workspace
             </Link>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-1.5 rounded-[6px] text-[#D6D0C3] hover:text-white glass-pill transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-2 rounded-md text-[#A8A295] hover:text-white hover:bg-white/5 transition-colors cursor-pointer shrink-0"
               aria-label="Toggle mobile navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -149,125 +139,114 @@ export default function LandingPage() {
       )}
 
       {/* =========================================================================
-          HERO SECTION: Institutional Editorial Typography & Warm Ivory Canvas
+          HERO SECTION: High-End Editorial Clarity & Clean Typography
          ========================================================================= */}
-      <section className="relative pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Subtle Architectural Grid Background */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[radial-gradient(#172B27_1px,transparent_1px)] [background-size:28px_28px]"></div>
-
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-[4px] border border-[#D6D0C3] bg-white text-[#172B27] text-xs font-mono mb-6 shadow-xs"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#526C60]"></span>
-            <span>ENTERPRISE COMPANY INTELLIGENCE & ADVERSARIAL RESEARCH</span>
-          </motion.div>
+      <section className="relative pt-28 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          {/* Subtle category eyebrow */}
+          <div className="mb-4">
+            <span className="text-xs font-mono text-[#8B6B3E] uppercase tracking-[0.16em] font-semibold">
+              Institutional Equity Research & Intelligence
+            </span>
+          </div>
           
           <motion.h1 
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-serif tracking-tight text-[#172B27] leading-[1.12] mb-5 max-w-4xl mx-auto"
+            transition={{ duration: 0.4 }}
+            className="text-4xl sm:text-6xl font-serif tracking-tight text-[#172B27] leading-[1.1] mb-5 font-normal"
           >
             Understand the company behind the numbers.
           </motion.h1>
           
           <motion.p 
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-[#5C5850] leading-relaxed mb-8 max-w-3xl mx-auto font-normal"
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="text-base sm:text-lg text-[#5C5850] leading-relaxed mb-8 max-w-2xl mx-auto font-normal"
           >
             Independent company intelligence, backed by evidence, specialist analysis, and adversarial debate.
           </motion.p>
 
-          {/* World-Class Autonomous Intelligence Topology (Centerpiece) */}
+          {/* Clean Primary Actions */}
+          <motion.div 
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12"
+          >
+            <Link 
+              href="/app"
+              className="w-full sm:w-auto px-6 py-3 rounded-md bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors flex items-center justify-center space-x-2 text-xs shadow-xs"
+            >
+              <span>Start an Investigation</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#B58A4F]" />
+            </Link>
+            <Link 
+              href="/demo"
+              className="w-full sm:w-auto px-6 py-3 rounded-md border border-[#D6D0C3] bg-white hover:bg-[#FAF8F5] text-[#172B27] font-medium transition-colors text-xs flex items-center justify-center space-x-2 shadow-xs"
+            >
+              <span>Explore Flagship Demo (NVIDIA)</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#79756C]" />
+            </Link>
+          </motion.div>
+
+          {/* Autonomous Intelligence Topology (Centerpiece Graph — Untouched) */}
           <motion.div
             id="topology"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.22 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="w-full my-6 scroll-mt-20"
           >
             <MeridianTopology />
           </motion.div>
 
-          {/* 30-Second Visual Architecture Flow Cards with Spotlight Card Highlights */}
+          {/* 3-Part Functional Process Flow */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
+            transition={{ duration: 0.4, delay: 0.25 }}
+            className="my-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs"
           >
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#172B27] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                01
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Upload or Search Target</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
+            <div className="p-4 rounded-lg bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3 text-left">
+              <span className="font-mono text-xs font-bold text-[#A47B48] shrink-0 mt-0.5">01</span>
+              <div className="space-y-1">
+                <div className="font-serif font-bold text-[#172B27] text-sm">Upload or Search Target</div>
+                <p className="text-[#5C5850] text-xs leading-relaxed">
                   Drop any SEC 10-K, 10-Q, pitch deck or search any global company ticker.
                 </p>
-                <div className="text-[10px] font-mono text-[#264D3B] font-semibold pt-0.5">
-                  ✓ SHA-256 Checksum Hashing
+                <div className="text-xs font-mono text-[#264D3B] font-semibold pt-0.5">
+                  SHA-256 Verified
                 </div>
               </div>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#A47B48] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                02
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Multi-Agent Deliberation</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
+            <div className="p-4 rounded-lg bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3 text-left">
+              <span className="font-mono text-xs font-bold text-[#A47B48] shrink-0 mt-0.5">02</span>
+              <div className="space-y-1">
+                <div className="font-serif font-bold text-[#172B27] text-sm">Multi-Agent Deliberation</div>
+                <p className="text-[#5C5850] text-xs leading-relaxed">
                   6 independent specialist agents challenge claims and audit failure modes.
                 </p>
-                <div className="text-[10px] font-mono text-[#A47B48] font-semibold pt-0.5">
-                  ⚡ 3-Round Adversarial Debate
+                <div className="text-xs font-mono text-[#A47B48] font-semibold pt-0.5">
+                  Adversarial Debate
                 </div>
               </div>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#526C60] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                03
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Adjudicated Intelligence Memo</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
+            <div className="p-4 rounded-lg bg-white border border-[#D6D0C3] shadow-xs flex items-start space-x-3 text-left">
+              <span className="font-mono text-xs font-bold text-[#A47B48] shrink-0 mt-0.5">03</span>
+              <div className="space-y-1">
+                <div className="font-serif font-bold text-[#172B27] text-sm">Adjudicated Intelligence Memo</div>
+                <p className="text-[#5C5850] text-xs leading-relaxed">
                   Deterministic ratios, committee conviction verdict, and 19-section institutional report.
                 </p>
-                <div className="text-[10px] font-mono text-[#172B27] font-semibold pt-0.5">
-                  📄 Institutional PDF Export
+                <div className="text-xs font-mono text-[#172B27] font-semibold pt-0.5">
+                  PDF / Excel Export
                 </div>
               </div>
-            </SpotlightCard>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 mb-4"
-          >
-            <Link 
-              href="/app"
-              className="px-6 py-3.5 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors flex items-center justify-center space-x-2 text-xs shadow-sm hover:shadow-md"
-            >
-              <span>Start an Investigation</span>
-              <ArrowRight className="w-4 h-4 text-[#A47B48]" />
-            </Link>
-            <Link 
-              href="/demo"
-              className="px-6 py-3.5 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium transition-colors text-xs flex items-center justify-center space-x-2 shadow-xs"
-            >
-              <span>Explore Flagship Demo (NVIDIA Corporation)</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#79756C]" />
-            </Link>
+            </div>
           </motion.div>
         </div>
 
