@@ -1125,18 +1125,18 @@ export default function WorkspaceApp() {
       <aside className="hidden lg:flex w-72 xl:w-80 border-r border-[#D6D0C3] bg-white flex-col justify-between shrink-0">
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
-          <div className="h-14 border-b border-[#D6D0C3] px-4 flex items-center justify-between shrink-0">
-            <Link href="/" className="flex items-center space-x-2.5">
-              <div className="w-6 h-6 rounded bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-center font-mono font-bold text-[#303633] text-xs">
+          <div className="h-16 border-b border-[#D6D0C3] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
+            <Link href="/" className="flex items-center space-x-2.5 group">
+              <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-bold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-semibold text-xs tracking-wider uppercase text-[#303633]">
-                Meridian
+              <span className="font-serif font-bold text-lg tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+                Meridian<span className="text-[#4F46E5]">.</span>
               </span>
             </Link>
             <button 
               onClick={() => setShowScenarioModal(true)}
-              className="px-2.5 py-1 rounded bg-[#172B27] hover:bg-[#233F3A] text-white transition-colors text-xs flex items-center space-x-1 cursor-pointer shadow-sm font-medium"
+              className="px-3 py-1.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white transition-all text-xs flex items-center space-x-1 cursor-pointer shadow-xs font-medium font-sans"
               title="Create New Investigation or Scenario"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -1262,13 +1262,13 @@ export default function WorkspaceApp() {
           />
           <aside className="relative w-80 max-w-[85vw] h-full bg-white border-r border-[#D6D0C3] flex flex-col justify-between z-10 shadow-2xl">
             <div className="flex flex-col flex-1 overflow-hidden">
-              <div className="h-14 border-b border-[#D6D0C3] px-4 flex items-center justify-between shrink-0">
-                <Link href="/" className="flex items-center space-x-2.5">
-                  <div className="w-6 h-6 rounded bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-center font-mono font-bold text-[#303633] text-xs">
+              <div className="h-16 border-b border-[#D6D0C3] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
+                <Link href="/" className="flex items-center space-x-2.5 group">
+                  <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-bold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
                     M
                   </div>
-                  <span className="font-semibold text-xs tracking-wider uppercase text-[#303633]">
-                    Meridian
+                  <span className="font-serif font-bold text-lg tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+                    Meridian<span className="text-[#4F46E5]">.</span>
                   </span>
                 </Link>
                 <div className="flex items-center space-x-1">
@@ -1277,14 +1277,14 @@ export default function WorkspaceApp() {
                       setShowScenarioModal(true);
                       setMobileSidebarOpen(false);
                     }}
-                    className="px-2.5 py-1 rounded bg-[#172B27] text-white text-xs flex items-center space-x-1"
+                    className="px-3 py-1.5 rounded-full bg-[#111815] text-white text-xs flex items-center space-x-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New</span>
                   </button>
                   <button 
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="p-1.5 rounded text-[#79756C] hover:text-white"
+                    className="p-1.5 rounded text-[#79756C] hover:text-[#111815]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1430,10 +1430,10 @@ export default function WorkspaceApp() {
                 <button
                   onClick={() => handleRunInvestigation(false)}
                   disabled={isExecuting}
-                  className={`px-3 sm:px-4 py-1.5 rounded-lg font-mono text-xs font-semibold flex items-center space-x-1.5 cursor-pointer shadow-md transition-all shrink-0 ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-full font-sans text-xs font-medium flex items-center space-x-1.5 cursor-pointer shadow-md transition-all shrink-0 ${
                     isExecuting
-                      ? "bg-[#A47B48] text-white animate-pulse"
-                      : "bg-[#172B27] hover:bg-[#233F3A] text-white active:scale-95 shadow-black/10"
+                      ? "bg-[#4F46E5] text-white animate-pulse"
+                      : "bg-[#111815] hover:bg-[#4F46E5] text-white active:scale-95 shadow-black/10"
                   }`}
                   title="Launch End-to-End Autonomous Multi-Agent Investigation"
                 >
@@ -1445,7 +1445,7 @@ export default function WorkspaceApp() {
                     </>
                   ) : (
                     <>
-                      <Play className="w-3.5 h-3.5 fill-current shrink-0 text-[#B58A4F]" />
+                      <Play className="w-3.5 h-3.5 fill-current shrink-0 text-[#818CF8]" />
                       <span className="hidden sm:inline">Run Investigation</span>
                       <span className="sm:hidden">Investigate</span>
                     </>
