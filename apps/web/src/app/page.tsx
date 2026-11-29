@@ -220,67 +220,6 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          {/* Oxio Minimalist Metric / Counter Strip */}
-          <motion.div 
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-10 border-y border-[#EAE6DE] my-8"
-          >
-            <div className="text-left space-y-1">
-              <div className="flex items-center space-x-2 text-[#2D6A4F] text-xs">
-                <span>✦</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#7B8580]">CIK / EDGAR</span>
-              </div>
-              <div className="text-3xl sm:text-4xl font-serif text-[#111815] font-normal">100%</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B726F]">Grounded Disclosures</div>
-            </div>
-
-            <div className="text-left space-y-1">
-              <div className="flex items-center space-x-2 text-[#2D6A4F] text-xs">
-                <span>✦</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#7B8580]">Specialists</span>
-              </div>
-              <div className="text-3xl sm:text-4xl font-serif text-[#111815] font-normal">14</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B726F]">Adversarial Personas</div>
-            </div>
-
-            <div className="text-left space-y-1">
-              <div className="flex items-center space-x-2 text-[#2D6A4F] text-xs">
-                <span>✦</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#7B8580]">DuckDB OLAP</span>
-              </div>
-              <div className="text-3xl sm:text-4xl font-serif text-[#111815] font-normal">&lt;2ms</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B726F]">Matrix Calculation</div>
-            </div>
-
-            <div className="text-left space-y-1">
-              <div className="flex items-center space-x-2 text-[#2D6A4F] text-xs">
-                <span>✦</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#7B8580]">Dual-Engine</span>
-              </div>
-              <div className="text-3xl sm:text-4xl font-serif text-[#111815] font-normal">60 FPS</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B726F]">Graph React Flow</div>
-            </div>
-          </motion.div>
-
-          {/* Oxio Sector / Domain Horizontal Ticker Marquee */}
-          <div className="py-4 border-b border-[#EAE6DE] overflow-hidden whitespace-nowrap mb-12">
-            <div className="inline-flex space-x-8 text-xs font-mono uppercase tracking-[0.25em] text-[#6B726F]">
-              <span>SEC 10-K &amp; 10-Q FILINGS</span>
-              <span className="text-[#2D6A4F]">✦</span>
-              <span>SUPPLY CHAIN GRAPH</span>
-              <span className="text-[#2D6A4F]">✦</span>
-              <span>FORENSIC ACCOUNTING</span>
-              <span className="text-[#2D6A4F]">✦</span>
-              <span>DETERMINISTIC DCF</span>
-              <span className="text-[#2D6A4F]">✦</span>
-              <span>ADVERSARIAL RED-TEAMING</span>
-              <span className="text-[#2D6A4F]">✦</span>
-              <span>GEOPOLITICAL EXPORT AUDIT</span>
-            </div>
-          </div>
-
           {/* Autonomous Intelligence Topology (Centerpiece Graph — Strictly Untouched & Preserved) */}
           <motion.div
             id="topology"
