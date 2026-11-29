@@ -819,36 +819,34 @@ export default function FlagshipDemoPage() {
   return (
     <div className="app-shell bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
       {/* GLOBAL TOP NAVIGATION — Unified Glassmorphism System */}
-      <header className="fixed top-2.5 inset-x-0 z-40 px-3 md:px-6 select-none pointer-events-none">
-        <div className="h-14 px-3 sm:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] meridian-liquid-glass-nav rounded-[10px] pointer-events-auto">
+      <header className="fixed top-2 inset-x-0 z-40 px-2 sm:px-4 md:px-6 select-none pointer-events-none">
+        <div className="h-13 sm:h-14 px-2.5 sm:px-3 md:px-4 flex items-center justify-between mx-auto w-full max-w-[1780px] meridian-liquid-glass-nav rounded-[10px] pointer-events-auto gap-2">
           {/* Brand & Corporate Identity Group */}
-          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-7 h-7 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white text-xs group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all shadow-inner">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+            <Link href="/" className="flex items-center space-x-1.5 group shrink-0">
+              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white text-[11px] sm:text-xs group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all shadow-inner">
                 M
               </div>
-              <span className="font-serif font-bold text-xs tracking-wider uppercase text-white/95 group-hover:text-white transition-colors">
+              <span className="font-serif font-bold text-xs tracking-wider uppercase text-white/95 group-hover:text-white transition-colors hidden xs:inline">
                 Meridian
               </span>
             </Link>
 
-            <div className="h-4 w-px bg-white/20 hidden 2xl:block"></div>
-
             {/* Three-Archetype Company Switcher Dropdown */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 onClick={() => setIsArchetypeMenuOpen(prev => !prev)}
-                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-[6px] glass-pill text-white hover:border-[#E5B842]/50 transition-all cursor-pointer text-xs font-serif font-bold shadow-xs"
+                className="flex items-center space-x-1 sm:space-x-1.5 px-2 py-1 rounded-[6px] glass-pill text-white hover:border-[#E5B842]/50 transition-all cursor-pointer text-xs font-serif font-bold shadow-xs max-w-[120px] xs:max-w-[160px] sm:max-w-[210px] md:max-w-[260px]"
                 title="Switch Corporate Archetype"
               >
-                <Building2 className="w-3.5 h-3.5 text-[#E5B842]" />
-                <span className="truncate max-w-[140px] sm:max-w-[200px] 2xl:max-w-none">
+                <Building2 className="w-3.5 h-3.5 text-[#E5B842] shrink-0" />
+                <span className="truncate">
                   {demoData?.company?.name || "NVIDIA Corporation"}
                 </span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-white/80 hidden sm:inline">
+                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-white/10 text-white/80 hidden md:inline shrink-0">
                   {ARCHETYPES[selectedArchetype]?.archetypeBadge?.split(" ")[0]}
                 </span>
-                <ChevronDown className="w-3 h-3 text-white/70" />
+                <ChevronDown className="w-3 h-3 text-white/70 shrink-0" />
               </button>
 
               {isArchetypeMenuOpen && (
@@ -888,38 +886,26 @@ export default function FlagshipDemoPage() {
               )}
             </div>
 
-            <div className="hidden 2xl:flex items-center space-x-2">
+            {/* Badges shown on wide desktops */}
+            <div className="hidden 3xl:flex items-center space-x-1.5">
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full glass-pill text-white/90">
                 CIK: {demoData?.company?.cik || "0001045810"}
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1.5">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="hidden 2xl:inline">{ARCHETYPES[selectedArchetype]?.reliabilityBadge || "SEC 10-K VERIFIED"}</span>
-                <span className="2xl:hidden">VERIFIED</span>
+                <span>{ARCHETYPES[selectedArchetype]?.reliabilityBadge || "SEC 10-K VERIFIED"}</span>
               </span>
-
-              {/* Multi-Model Intelligence Engine Status Badge */}
-              <div 
-                className="hidden 2xl:flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full glass-pill text-[10px] font-mono text-white/90 shadow-xs"
-                title={`LiteLLM Multi-Model Engine: ${providersData?.execution_mode || "Active"} • Default: ${providersData?.active_default_model || "gpt-4o-mini"}`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-                <span className="text-white/50">ROUTER:</span>
-                <span className="text-blue-300 font-semibold">{providersData?.active_default_model || "GPT-4o / Claude"}</span>
-                <span className="text-white/30">|</span>
-                <span className="text-emerald-300 font-medium">{providersData?.connected_count ?? 4}/4 PROVIDERS</span>
-              </div>
             </div>
           </div>
 
           {/* 5-Stage Stepper Navigation Group */}
-          <nav className="flex items-center space-x-1 p-0.5 rounded-full bg-black/25 border border-white/10 shrink-0" aria-label="Investigation Stages">
+          <nav className="flex items-center space-x-0.5 sm:space-x-1 p-0.5 rounded-full bg-black/25 border border-white/10 shrink-0 overflow-x-auto scrollbar-none" aria-label="Investigation Stages">
             {[
-              { stage: 1, label: "01 Mandate & Seeds", short: "01 Seeds", icon: FileText },
-              { stage: 2, label: "02 Relationship Graph", short: "02 Graph", icon: Network },
-              { stage: 3, label: "03 Specialist Operations", short: "03 Operations", icon: Users },
-              { stage: 4, label: "04 Deliberation Floor", short: "04 Deliberation", icon: Scale },
-              { stage: 5, label: "05 Intelligence Dossier", short: "05 Dossier", icon: ShieldCheck },
+              { stage: 1, label: "01 Seeds", short: "01 Seeds", icon: FileText },
+              { stage: 2, label: "02 Graph", short: "02 Graph", icon: Network },
+              { stage: 3, label: "03 Ops", short: "03 Ops", icon: Users },
+              { stage: 4, label: "04 Debate", short: "04 Debate", icon: Scale },
+              { stage: 5, label: "05 Dossier", short: "05 Dossier", icon: ShieldCheck },
             ].map((item) => {
               const Icon = item.icon;
               const isActive = currentStage === item.stage;
@@ -927,16 +913,16 @@ export default function FlagshipDemoPage() {
                 <button
                   key={item.stage}
                   onClick={() => setCurrentStage(item.stage as any)}
-                  className={`px-2 sm:px-2.5 2xl:px-3 py-1 text-xs font-medium transition-all flex items-center space-x-1.5 cursor-pointer rounded-full ${
+                  className={`px-1.5 sm:px-2 md:px-2.5 py-1 text-[11px] sm:text-xs font-medium transition-all flex items-center space-x-1 cursor-pointer rounded-full whitespace-nowrap shrink-0 ${
                     isActive
                       ? "bg-[#A47B48] text-white shadow-sm font-semibold"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-amber-200" : "text-white/60"}`} />
-                  <span className="hidden 2xl:inline">{item.label}</span>
-                  <span className="hidden sm:inline 2xl:hidden">{item.short}</span>
+                  <Icon className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${isActive ? "text-amber-200" : "text-white/60"}`} />
+                  <span className="hidden xl:inline">{item.label}</span>
+                  <span className="hidden sm:inline xl:hidden">{item.short}</span>
                   <span className="sm:hidden">0{item.stage}</span>
                 </button>
               );
@@ -944,41 +930,42 @@ export default function FlagshipDemoPage() {
           </nav>
 
           {/* Telemetry & Workspace Exit Group */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+          <div className="flex items-center space-x-1 sm:space-x-1.5 md:space-x-2 shrink-0">
             {/* Guided Tour Trigger Button */}
             <button
               onClick={() => setIsTourOpen(prev => !prev)}
-              className={`text-xs px-2.5 sm:px-3 py-1 font-mono flex items-center space-x-1.5 transition-all cursor-pointer rounded-[6px] glass-pill whitespace-nowrap shrink-0 border ${
+              className={`text-[11px] sm:text-xs px-2 sm:px-2.5 md:px-3 py-1 font-mono flex items-center space-x-1 sm:space-x-1.5 transition-all cursor-pointer rounded-[6px] glass-pill whitespace-nowrap shrink-0 border ${
                 isTourOpen 
                   ? "bg-amber-500/25 border-amber-400 text-white font-semibold shadow-[0_0_12px_rgba(245,158,11,0.4)]" 
                   : "text-amber-200 hover:text-white border-amber-400/30"
               }`}
               title="Start Guided 2-Minute Executive Walkthrough Tour"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#E5B842] animate-pulse" />
-              <span className="hidden sm:inline">Guided Tour</span>
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E5B842] animate-pulse shrink-0" />
+              <span className="hidden sm:inline">Tour</span>
             </button>
 
             <button
               onClick={() => setShowEventDrawer(prev => !prev)}
-              className={`text-xs px-2.5 sm:px-3 py-1 font-mono flex items-center space-x-1.5 transition-all cursor-pointer rounded-[6px] glass-pill whitespace-nowrap shrink-0 ${
+              className={`text-[11px] sm:text-xs px-2 sm:px-2.5 py-1 font-mono flex items-center space-x-1 sm:space-x-1.5 transition-all cursor-pointer rounded-[6px] glass-pill whitespace-nowrap shrink-0 ${
                 showEventDrawer 
                   ? "bg-blue-500/25 border-blue-400/40 text-white font-medium shadow-[0_0_12px_rgba(59,130,246,0.3)]" 
                   : "text-white/80 hover:text-white"
               }`}
               title="Toggle Live Event Stream Drawer"
             >
-              <Activity className="w-3.5 h-3.5 text-white/70" />
-              <span className="hidden md:inline">Telemetry</span>
-              {showEventDrawer ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
+              <Activity className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/70 shrink-0" />
+              <span className="hidden lg:inline">Telemetry</span>
+              {showEventDrawer ? <ChevronDown className="w-3 h-3 shrink-0" /> : <ChevronUp className="w-3 h-3 shrink-0" />}
             </button>
 
             <Link
               href="/app?demo=nvda"
-              className="text-xs px-3 sm:px-3.5 py-1 font-semibold transition-all flex items-center space-x-1 bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] rounded-[6px] shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
+              className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 font-semibold transition-all flex items-center space-x-1 bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] rounded-[6px] shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Workspace</span>
-              <ArrowRight className="w-3 h-3 text-[#0A1C16]" />
+              <span className="sm:hidden">App</span>
+              <ArrowRight className="w-3 h-3 text-[#0A1C16] shrink-0" />
             </Link>
           </div>
         </div>
