@@ -240,6 +240,7 @@ class AgentInterviewMessage(Base):
     content = Column(Text, nullable=False)
     supporting_evidence_ids = Column(JSON, default=list)
     referenced_claim_ids = Column(JSON, default=list)
+    tokens_consumed = Column(Integer, default=0)
     timestamp = Column(DateTime, default=datetime.utcnow)
 
     session = relationship("AgentInterviewSession", back_populates="messages")

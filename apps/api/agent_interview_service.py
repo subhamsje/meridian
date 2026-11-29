@@ -13,6 +13,7 @@ import logging
 import uuid
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from database import SessionLocal
@@ -143,12 +144,14 @@ class AgentInterviewService:
                             f"The issue of *'{kw}'* falls under the domain of the **{bounds['recommended_title']}**. "
                             f"I recommend interrogating that specialist to evaluate geopolitical, sovereign, or export risk factors."
                         )
+                        token_estimate = len(user_prompt.split()) + len(demur_content.split())
                         specialist_msg = AgentInterviewMessage(
                             session_id=session.id,
                             sender="specialist",
                             content=demur_content,
                             supporting_evidence_ids=[],
-                            referenced_claim_ids=[]
+                            referenced_claim_ids=[],
+                            tokens_consumed=token_estimate
                         )
                         db.add(specialist_msg)
                         db.commit()
@@ -160,6 +163,7 @@ class AgentInterviewService:
                             "content": demur_content,
                             "supporting_evidence_ids": [],
                             "referenced_claim_ids": [],
+                            "tokens_consumed": token_estimate,
                             "demurred": True,
                             "recommended_specialist": bounds["recommended_specialist"]
                         }
@@ -198,12 +202,14 @@ class AgentInterviewService:
             f"All findings have been logged to the immutable investigation claims registry and subjected to adversarial cross-examination."
         )
 
+        token_estimate = len(user_prompt.split()) + len(specialist_response.split())
         agent_msg = AgentInterviewMessage(
             session_id=session.id,
             sender="specialist",
             content=specialist_response,
             supporting_evidence_ids=supporting_evidence_ids,
-            referenced_claim_ids=referenced_claim_ids
+            referenced_claim_ids=referenced_claim_ids,
+            tokens_consumed=token_estimate
         )
         db.add(agent_msg)
         db.commit()
@@ -216,6 +222,7 @@ class AgentInterviewService:
             "content": specialist_response,
             "supporting_evidence_ids": supporting_evidence_ids,
             "referenced_claim_ids": referenced_claim_ids,
+            "tokens_consumed": token_estimate,
             "demurred": False
         }
 
@@ -233,7 +240,7 @@ class AgentInterviewService:
         """
         investigation = db.query(Investigation).filter(Investigation.id == investigation_id).first()
         if not investigation:
-            raise ValueError(f"Investigation {investigation_id} not found")
+            raise HTTPException(status_code=404, detail=f"Investigation {investigation_id} not found")
 
         company = investigation.company
 
@@ -276,6 +283,7 @@ class AgentInterviewService:
             materiality="high"
         )
         db.add(new_claim)
+        db.flush()
 
         # 4. Record follow-up message in interview history
         session = cls.get_or_create_session(investigation_id, specialist_role, db)

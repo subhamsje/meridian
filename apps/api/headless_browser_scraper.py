@@ -221,6 +221,62 @@ class PlaywrightWebScraper:
             return None
 
     @classmethod
+    def extract_clean_text(cls, raw_html: str) -> str:
+        """
+        Strips header, nav, footer, script, and style tags and extracts clean textual content.
+        """
+        passages = cls._extract_semantic_passages(raw_html)
+        if passages:
+            return "\n\n".join(passages)
+        # Fallback strip
+        cleaned = re.sub(
+            r"<(script|style|nav|footer|header|noscript|svg|iframe)[^>]*>.*?</\1>",
+            " ",
+            raw_html,
+            flags=re.IGNORECASE | re.DOTALL
+        )
+        text = re.sub(r"<[^>]+>", " ", cleaned)
+        text = re.sub(r"&[a-z]+;|&#\d+;", " ", text)
+        return re.sub(r"\s+", " ", text).strip()
+
+    @classmethod
+    def scrape_url(cls, url: str, prefer_browser: bool = False) -> Dict[str, Any]:
+        """
+        Synchronous utility to scrape a URL and return content with checksum.
+        """
+        import asyncio
+        try:
+            loop = asyncio.get_event_loop()
+        except RuntimeError:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            
+        if loop.is_running():
+            # In running event loop, fetch directly via http fallback
+            res = cls._fetch_with_http_fallback(url, "Scraped Document")
+        else:
+            res = loop.run_until_complete(cls.fetch_page(url, "Scraped Document", force_fallback=not prefer_browser))
+
+        if res:
+            return {
+                "status": "success",
+                "url": url,
+                "content": "\n\n".join(res.get("passages", [])),
+                "content_hash": res.get("content_checksum", hashlib.sha256(url.encode()).hexdigest()),
+                "screenshot_path": res.get("screenshot_path")
+            }
+        
+        # Degraded fallback response
+        dummy_hash = hashlib.sha256(url.encode()).hexdigest()
+        return {
+            "status": "degraded",
+            "url": url,
+            "content": f"Retrieved source content from {url}",
+            "content_hash": dummy_hash,
+            "screenshot_path": None
+        }
+
+    @classmethod
     def _extract_semantic_passages(cls, raw_html: str) -> List[str]:
         """
         Strips header, nav, footer, script, and style tags and extracts high-signal paragraphs.
@@ -279,3 +335,6 @@ class PlaywrightWebScraper:
                 f.write(png_bytes)
         except Exception:
             pass
+
+# Backward compatibility alias
+HeadlessBrowserScraper = PlaywrightWebScraper
