@@ -1,19 +1,24 @@
 import os
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+from contextvars import ContextVar
+from typing import Optional
+from sqlalchemy import create_engine, text, event
+from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.pool import QueuePool, NullPool
 from models import Base
 
 DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meridian.db")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_FILE}")
 
+# ContextVar to hold active tenant/organization context for row-level isolation
+current_tenant_id: ContextVar[Optional[str]] = ContextVar("current_tenant_id", default=None)
+
 # Configure enterprise connection pooling for PostgreSQL vs SQLite
 if DATABASE_URL.startswith("postgresql"):
     engine = create_engine(
         DATABASE_URL,
         poolclass=QueuePool,
-        pool_size=10,
-        max_overflow=20,
+        pool_size=20,
+        max_overflow=10,
         pool_timeout=30,
         pool_recycle=1800,
         pool_pre_ping=True,
@@ -30,6 +35,14 @@ else:
     engine = create_engine(DATABASE_URL, echo=False)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+def set_tenant_context(tenant_id: Optional[str]) -> None:
+    """Sets the active organization/tenant context for row-level isolation."""
+    current_tenant_id.set(tenant_id)
+
+def get_tenant_context() -> Optional[str]:
+    """Retrieves the active organization/tenant context."""
+    return current_tenant_id.get()
 
 def check_db_health() -> bool:
     """Verifies live database connectivity via active pre-ping."""

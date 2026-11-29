@@ -2214,6 +2214,39 @@ class SemanticQueryCache:
         norm = re.sub(r"[^a-zA-Z0-9\s]", "", query.lower()).strip()
         cls._cache[norm] = {"timestamp": time.time(), "data": data}
 
+# ----------------- EXECUTION CONTROLS: PAUSE, RESUME, CANCEL, CHECKPOINTS -----------------
+@app.post("/api/v1/investigations/{id}/pause")
+def pause_investigation_execution(id: str):
+    """
+    Pauses active execution at the next safe stage boundary.
+    """
+    from distributed_worker import DurableTaskDispatcher
+    return DurableTaskDispatcher.pause_investigation(id)
+
+@app.post("/api/v1/investigations/{id}/resume")
+def resume_investigation_execution(id: str):
+    """
+    Safely resumes an in-progress, paused, or interrupted investigation from latest checkpoint.
+    """
+    from distributed_worker import DurableTaskDispatcher
+    return DurableTaskDispatcher.resume_investigation(id, background=True)
+
+@app.post("/api/v1/investigations/{id}/cancel")
+def cancel_investigation_execution(id: str):
+    """
+    Immediately marks the task cancelled, terminating worker loops and releasing locks.
+    """
+    from distributed_worker import DurableTaskDispatcher
+    return DurableTaskDispatcher.cancel_investigation(id)
+
+@app.get("/api/v1/investigations/{id}/checkpoints")
+def get_investigation_checkpoints(id: str):
+    """
+    Returns the full timeline of saved checkpoints, stage progress, and state snapshots.
+    """
+    from distributed_worker import DurableTaskDispatcher
+    return DurableTaskDispatcher.get_checkpoints(id)
+
 @app.get("/api/v1/investigations/{id}/checkpoint/resume")
 def resume_investigation_checkpoint(
     id: str,
