@@ -31,3 +31,8 @@ htmlcov/
 .env.local
 .env.*.local
 .DS_Store
+
+# Temporary Local Screen Recordings & Extraction Frames
+*.mp4
+*.glb
+docs/reference_frames/

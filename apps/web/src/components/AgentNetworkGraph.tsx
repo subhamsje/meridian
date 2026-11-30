@@ -72,9 +72,9 @@ export function AgentNetworkGraph({
 
   // Institutional Palette for Roles
   const roleColors: Record<string, string> = {
-    "Principal Systems Architect": "#172B27",
+    "Principal Systems Architect": "#0F172A",
     "Chief Sovereign Risk Officer": "#303633",
-    "Quantitative Financial Strategist": "#526C60",
+    "Quantitative Financial Strategist": "#64748B",
     "Counter-Thesis Strategist (Devil's Advocate)": "#8B2834",
     "Strategic Growth Lead": "#A47B48",
     "Independent Adjudication Moderator": "#94671A"
@@ -141,7 +141,7 @@ export function AgentNetworkGraph({
             x={centerX}
             y={centerY + 4}
             textAnchor="middle"
-            fill="#172B27"
+            fill="#0F172A"
             fontSize="9"
             fontFamily="var(--font-mono, monospace)"
             fontWeight="bold"
@@ -154,7 +154,7 @@ export function AgentNetworkGraph({
             const pos = nodePositions.get(ag.agent_id);
             if (!pos) return null;
             const isSelected = selectedId === ag.agent_id;
-            const nodeColor = roleColors[ag.role] || "#172B27";
+            const nodeColor = roleColors[ag.role] || "#0F172A";
 
             return (
               <g
@@ -179,7 +179,7 @@ export function AgentNetworkGraph({
                 <text
                   textAnchor="middle"
                   y="4"
-                  fill="#172B27"
+                  fill="#0F172A"
                   fontSize="10"
                   fontFamily="var(--font-serif, serif)"
                   fontWeight="bold"
@@ -191,7 +191,7 @@ export function AgentNetworkGraph({
                 <text
                   y={isSelected ? 32 : 28}
                   textAnchor="middle"
-                  fill={isSelected ? "#172B27" : "#79756C"}
+                  fill={isSelected ? "#0F172A" : "#79756C"}
                   fontSize="10"
                   fontFamily="var(--font-mono, monospace)"
                   fontWeight={isSelected ? "bold" : "normal"}
@@ -207,9 +207,9 @@ export function AgentNetworkGraph({
         <div className="absolute bottom-3 left-3 bg-white border border-[#D6D0C3] rounded-[4px] p-2 text-[10px] font-mono shadow-xs space-y-1">
           <div className="text-[#79756C] uppercase tracking-wider font-semibold">Specialist Roster</div>
           <div className="flex items-center space-x-2 text-[#303633]">
-            <span className="w-2 h-2 rounded-full bg-[#172B27]" />
+            <span className="w-2 h-2 rounded-full bg-[#0F172A]" />
             <span>Systems</span>
-            <span className="w-2 h-2 rounded-full bg-[#526C60]" />
+            <span className="w-2 h-2 rounded-full bg-[#64748B]" />
             <span>Financial</span>
             <span className="w-2 h-2 rounded-full bg-[#8B2834]" />
             <span>Adversary</span>
@@ -224,14 +224,14 @@ export function AgentNetworkGraph({
             {/* Header */}
             <div className="p-4 border-b border-[#D6D0C3] bg-[#F4F1E9]">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white text-[#172B27] border border-[#D6D0C3]">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white text-[#0F172A] border border-[#D6D0C3]">
                   {selectedAgent.role}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#264D3B]">
+                <span className="text-xs font-mono font-bold text-[#4F46E5]">
                   {Math.round(selectedAgent.confidence * 100)}% Conf
                 </span>
               </div>
-              <h3 className="text-base font-serif font-bold text-[#172B27]">{selectedAgent.name}</h3>
+              <h3 className="text-base font-serif font-bold text-[#0F172A]">{selectedAgent.name}</h3>
               <p className="text-[11px] text-[#79756C] mt-0.5 font-mono">{selectedAgent.specialization || selectedAgent.role}</p>
             </div>
 
@@ -248,11 +248,11 @@ export function AgentNetworkGraph({
                 <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider mb-1">Debate Engagement</div>
                 <div className="grid grid-cols-2 gap-2 text-center">
                   <div className="p-2.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-sm font-bold font-mono text-[#172B27]">{selectedAgent.interaction_count || 12}</div>
+                    <div className="text-sm font-bold font-mono text-[#0F172A]">{selectedAgent.interaction_count || 12}</div>
                     <div className="text-[9px] text-[#79756C] uppercase tracking-wider">Exchanges</div>
                   </div>
                   <div className="p-2.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-sm font-bold font-mono text-[#264D3B]">Active</div>
+                    <div className="text-sm font-bold font-mono text-[#4F46E5]">Active</div>
                     <div className="text-[9px] text-[#79756C] uppercase tracking-wider">Epistemic State</div>
                   </div>
                 </div>
@@ -263,7 +263,7 @@ export function AgentNetworkGraph({
             <div className="p-3 border-t border-[#D6D0C3] bg-[#F4F1E9]">
               <button
                 onClick={() => onInterviewAgent(selectedAgent)}
-                className="w-full py-2 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                className="w-full py-2 rounded-[4px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Interview {selectedAgent.name.split(" ")[0]} 1-on-1</span>

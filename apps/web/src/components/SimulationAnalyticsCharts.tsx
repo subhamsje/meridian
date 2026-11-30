@@ -31,7 +31,7 @@ export function SimulationAnalyticsCharts({
 
     // Institutional Financial Visualization Palette
     // Deep Forest, Sage, Muted Brass, Graphite, Warm Grey
-    const colors = ["#172B27", "#526C60", "#A47B48", "#303633", "#79756C", "#8F6B3E"];
+    const colors = ["#0F172A", "#64748B", "#A47B48", "#303633", "#79756C", "#8F6B3E"];
 
     const option = {
       backgroundColor: "transparent",
@@ -40,7 +40,7 @@ export function SimulationAnalyticsCharts({
         backgroundColor: "#FFFFFF",
         borderColor: "#D6D0C3",
         borderWidth: 1,
-        textStyle: { color: "#172B27", fontSize: 11, fontFamily: "var(--font-mono, monospace)" },
+        textStyle: { color: "#0F172A", fontSize: 11, fontFamily: "var(--font-mono, monospace)" },
         extraCssText: "box-shadow: 0 2px 8px rgba(48, 54, 51, 0.08);"
       },
       legend: {
@@ -96,12 +96,12 @@ export function SimulationAnalyticsCharts({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
           <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Consensus Index</div>
-          <div className="text-xl font-serif font-bold text-[#172B27] mt-1 tabular-nums">{consensusIndex}%</div>
+          <div className="text-xl font-serif font-bold text-[#0F172A] mt-1 tabular-nums">{consensusIndex}%</div>
           <div className="text-[10px] text-[#79756C] mt-0.5">Calibrated Epistemic Agreement</div>
         </div>
         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
           <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Active Specialists</div>
-          <div className="text-xl font-serif font-bold text-[#526C60] mt-1 tabular-nums">{confidenceSeries.length}</div>
+          <div className="text-xl font-serif font-bold text-[#64748B] mt-1 tabular-nums">{confidenceSeries.length}</div>
           <div className="text-[10px] text-[#79756C] mt-0.5">Multi-perspective debate</div>
         </div>
         <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
@@ -120,14 +120,14 @@ export function SimulationAnalyticsCharts({
       <div className="p-4 rounded bg-white border border-[#D6D0C3] shadow-xs">
         <div className="flex items-center justify-between mb-3 border-b border-[#D6D0C3] pb-2.5">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#172B27] font-mono">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] font-mono">
               Epistemic Confidence Trajectories Across Rounds
             </h3>
             <p className="text-[11px] text-[#79756C] mt-0.5">
               Tracks how specialist confidence drifts through cross-examination, evidence retrieval, and consensus revisions.
             </p>
           </div>
-          <span className="text-[10px] font-mono text-[#172B27] bg-[#E8E3D7] px-2 py-0.5 rounded border border-[#D6D0C3]">
+          <span className="text-[10px] font-mono text-[#0F172A] bg-[#E8E3D7] px-2 py-0.5 rounded border border-[#D6D0C3]">
             6 Debate Rounds
           </span>
         </div>

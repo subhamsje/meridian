@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import AnimatedRelationshipGraph from "@/components/AnimatedRelationshipGraph";
 import MeridianTopology from "@/components/MeridianTopology";
+import Earth3D from "@/components/Earth3D";
 import { SpotlightCard, NumberTicker, AnimatedGradientBadge, InteractiveDotGrid } from "@/components/OpenSourceVisuals";
 
 export default function LandingPage() {
@@ -47,75 +48,64 @@ export default function LandingPage() {
   const [activeEvidenceItem, setActiveEvidenceItem] = useState<number>(0);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F4F1E9] text-[#303633] font-sans selection:bg-[#172B27] selection:text-[#F4F1E9]">
+    <div className="flex flex-col min-h-screen bg-[#FBF9F4] text-[#111815] font-sans selection:bg-[#4F46E5] selection:text-[#FBF9F4]">
       {/* =========================================================================
-          TOP INSTITUTIONAL NAVIGATION (Unified VisionOS Liquid Glass)
+          TOP NAVIGATION (Meridian Pill Header: rounded badge, floating nav pill, high-contrast action)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 meridian-liquid-glass-nav h-16 transition-all">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
-          {/* Masthead Logo & Institutional Indicator */}
-          <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
-            <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group whitespace-nowrap">
-              <div className="w-8 h-8 rounded-[6px] glass-pill flex items-center justify-center font-serif font-bold text-white shadow-inner group-hover:border-[#E5B842] group-hover:shadow-[0_0_12px_rgba(229,184,66,0.3)] transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 transition-all">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+          {/* Brand Mark: Solid dark square badge with serif M + refined wordmark */}
+          <div className="flex items-center space-x-3 shrink-0">
+            <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif font-extrabold text-sm sm:text-base tracking-[0.2em] uppercase text-[#F7F5EF] group-hover:text-white transition-colors">
-                MERIDIAN
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+                Meridian<span className="text-[#4F46E5]">.</span>
               </span>
             </Link>
-            <div className="hidden 2xl:flex items-center space-x-1.5 pl-3 border-l border-white/10 text-[10px] font-mono text-[#8BB8A8] whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
-              <span className="tracking-widest uppercase font-semibold">Institutional Intelligence</span>
-            </div>
           </div>
 
-          {/* Institutional Navigation Links — Adaptive compact & standard modes */}
-          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-4 text-xs font-mono text-[#D6D0C3] shrink-0" aria-label="Main Navigation">
-            <Link href="#process" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Forensic Thesis</span>
-              <span className="2xl:hidden">Thesis</span>
+          {/* Floating Pill Center Navigation: rounded-full capsule with active state pill */}
+          <nav className="hidden lg:flex items-center bg-white/80 p-1.5 rounded-full border border-[#EAE6DE] shadow-xs text-xs font-sans tracking-normal text-[#555E59] shrink-0" aria-label="Main Navigation">
+            <Link href="#process" className="px-4 py-2 rounded-full font-medium bg-[#111815] text-white transition-all shadow-xs">
+              Thesis
             </Link>
-            <Link href="#graph" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Knowledge Graph</span>
-              <span className="2xl:hidden">Graph</span>
+            <Link href="#topology" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
+              Topology
             </Link>
-            <Link href="#society" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Specialist Society</span>
-              <span className="2xl:hidden">Specialists</span>
+            <Link href="#graph" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
+              Graph
             </Link>
-            <Link href="#provenance" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Evidence Standard</span>
-              <span className="2xl:hidden">Evidence</span>
+            <Link href="#society" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
+              Specialists
             </Link>
-            <Link href="#financials" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              <span className="2xl:inline hidden">Valuation Engine</span>
-              <span className="2xl:hidden">Valuation</span>
+            <Link href="#provenance" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
+              Evidence
             </Link>
-            <Link href="#architecture" className="whitespace-nowrap hover:text-white transition-colors py-1 hover:border-b-2 hover:border-[#B58A4F]">
-              Architecture
+            <Link href="#financials" className="px-4 py-2 rounded-full font-medium hover:text-[#111815] transition-colors">
+              Valuation
             </Link>
           </nav>
 
-          {/* Action CTAs & Mobile Hamburger — Unified Glass System */}
-          <div className="flex items-center space-x-2 shrink-0">
+          {/* Action Trigger — High-contrast dark pill */}
+          <div className="flex items-center space-x-3 shrink-0">
             <Link 
               href="/demo"
-              className="hidden sm:inline-flex whitespace-nowrap text-xs px-3.5 py-1.5 rounded-[6px] glass-pill text-[#F7F5EF] font-mono transition-all items-center space-x-1.5 hover:border-[#E5B842] shrink-0"
+              className="hidden sm:inline-flex whitespace-nowrap text-xs px-5 py-2.5 rounded-full border border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815] font-sans font-medium tracking-normal transition-all items-center shadow-xs"
             >
-              <span>Demo</span>
-              <ArrowRight className="w-3 h-3 text-[#B58A4F]" />
+              <span>Explore Demo</span>
             </Link>
             <Link 
               href="/app"
-              className="whitespace-nowrap text-xs px-3.5 sm:px-4 py-1.5 rounded-[6px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] hover:from-[#A47B48] hover:to-[#B88E50] text-[#0A1C16] font-semibold transition-all shadow-md active:scale-[0.98] shrink-0"
+              className="whitespace-nowrap text-xs px-6 py-2.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white font-sans font-medium transition-all shadow-sm active:scale-[0.98] flex items-center"
             >
-              <span className="hidden sm:inline">Launch Workspace</span>
-              <span className="sm:hidden">Workspace</span>
+              <span>Launch Platform</span>
             </Link>
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-1.5 rounded-[6px] text-[#D6D0C3] hover:text-white glass-pill transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-2 rounded-full text-[#6B726F] hover:text-[#111815] hover:bg-black/5 transition-colors cursor-pointer shrink-0"
               aria-label="Toggle mobile navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -127,21 +117,20 @@ export default function LandingPage() {
       {/* Mobile Slide-Down Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden animate-fadeIn">
-          <div className="fixed inset-0 bg-[#0B1E18]/85 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
-          <nav className="fixed top-16 inset-x-0 bg-[#0B1E18] border-b border-[#1C4135] p-6 shadow-2xl flex flex-col space-y-3 text-sm font-medium z-50 text-[#D6D0C3]">
-            <Link href="#process" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Forensic Thesis</Link>
-            <Link href="#graph" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Knowledge Graph</Link>
-            <Link href="#society" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Specialist Society</Link>
-            <Link href="#provenance" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Evidence Standard</Link>
-            <Link href="#financials" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Valuation Engine</Link>
-            <Link href="#architecture" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2 border-b border-[#1C4135]">Architecture</Link>
-            <Link href="#tiers" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors py-2">Tiers</Link>
-            <div className="pt-4 border-t border-[#1C4135] flex flex-col space-y-2.5">
-              <Link href="/demo" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 rounded-[4px] bg-[#14392E] border border-[#B58A4F]/70 text-[#F7F5EF] text-xs font-mono">
-                Explore Live Demo
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
+          <nav className="fixed top-18 inset-x-0 bg-[#FBF9F4] border-b border-[#EAE6DE] p-6 shadow-2xl flex flex-col space-y-3 text-sm font-mono tracking-wider uppercase z-50 text-[#111815]">
+            <Link href="#process" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Forensic Thesis</Link>
+            <Link href="#topology" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Autonomous Topology</Link>
+            <Link href="#graph" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Knowledge Graph</Link>
+            <Link href="#society" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Specialist Society</Link>
+            <Link href="#provenance" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Evidence Standard</Link>
+            <Link href="#financials" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#4F46E5] transition-colors py-2 border-b border-[#EAE6DE]">Valuation Engine</Link>
+            <div className="pt-4 border-t border-[#EAE6DE] flex flex-col space-y-2.5">
+              <Link href="/demo" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 rounded-full bg-white border border-[#D5CFBF] text-[#111815] text-xs font-mono">
+                Explore Live Demo ↗
               </Link>
-              <Link href="/app" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 rounded-[4px] bg-gradient-to-r from-[#B58A4F] to-[#C79C5E] text-[#0A1C16] text-xs font-semibold">
-                Launch Workspace
+              <Link href="/app" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 rounded-full bg-[#4F46E5] text-white text-xs font-semibold">
+                Launch Workspace ↗
               </Link>
             </div>
           </nav>
@@ -149,125 +138,278 @@ export default function LandingPage() {
       )}
 
       {/* =========================================================================
-          HERO SECTION: Institutional Editorial Typography & Warm Ivory Canvas
+          HERO SECTION: High-End Editorial Clarity with Lavender Accent Callouts
          ========================================================================= */}
-      <section className="relative pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Subtle Architectural Grid Background */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[radial-gradient(#172B27_1px,transparent_1px)] [background-size:28px_28px]"></div>
+      <section className="relative pt-36 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
+        {/* Soft radial atmospheric backdrop glow */}
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-[#EEF2FF]/60 via-[#F5F3FF]/30 to-transparent blur-3xl pointer-events-none -z-10" />
 
-        <div className="max-w-5xl mx-auto text-center relative z-10">
+        {/* Hero split layout: Editorial Typography Left, Interactive 3D Earth Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10 mb-8">
+          <div className="lg:col-span-7 text-left space-y-6">
+            {/* Eyebrow header with thin horizontal rule matching video */}
+            <motion.div 
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center space-x-3"
+            >
+              <span className="w-6 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-[#6B726F] font-semibold">
+                OUR THESIS · COMPANY INTELLIGENCE
+              </span>
+            </motion.div>
+            
+            <motion.h1 
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-5xl sm:text-7xl lg:text-[76px] font-serif tracking-tight text-[#111815] leading-[1.04] font-normal"
+            >
+              Understand the company <span className="text-[#4F46E5] italic font-serif">behind the numbers.</span>
+            </motion.h1>
+            
+            <motion.p 
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="text-base sm:text-lg text-[#555E59] leading-relaxed max-w-xl font-normal"
+            >
+              Independent corporate intelligence backed by primary evidence, multi-agent adversarial debate, and deterministic financial modeling across global capital markets.
+            </motion.p>
+
+            {/* Clean Pill Actions: High Contrast Black Pill + White Pill with subtle arrow */}
+            <motion.div 
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 pt-2"
+            >
+              <Link 
+                href="/app"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white font-medium transition-all flex items-center justify-center space-x-2 text-xs tracking-normal font-sans shadow-sm group"
+              >
+                <span>Start an investigation</span>
+                <span className="text-sm leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </Link>
+              <Link 
+                href="/demo"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] font-medium transition-all text-xs tracking-normal font-sans flex items-center justify-center space-x-2 shadow-xs group"
+              >
+                <span>Explore demo (NVIDIA)</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F46E5] group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </motion.div>
+          </div>
+
+          {/* Realistic 3D Earth Globe Model (Right Column) */}
           <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-[4px] border border-[#D6D0C3] bg-white text-[#172B27] text-xs font-mono mb-6 shadow-xs"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="lg:col-span-5 flex flex-col items-center justify-center relative"
           >
-            <span className="w-2 h-2 rounded-full bg-[#526C60]"></span>
-            <span>ENTERPRISE COMPANY INTELLIGENCE & ADVERSARIAL RESEARCH</span>
+            <div className="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
+              {/* Subtle radial aura */}
+              <div className="absolute inset-0 bg-[#EEF2FF]/60 rounded-full blur-3xl -z-10" />
+              <Earth3D texturePath="/earth_texture.jpg" className="w-full h-full" />
+            </div>
           </motion.div>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-serif tracking-tight text-[#172B27] leading-[1.12] mb-5 max-w-4xl mx-auto"
-          >
-            Understand the company behind the numbers.
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-[#5C5850] leading-relaxed mb-8 max-w-3xl mx-auto font-normal"
-          >
-            Independent company intelligence, backed by evidence, specialist analysis, and adversarial debate.
-          </motion.p>
+        </div>
 
-          {/* World-Class Autonomous Intelligence Topology (Centerpiece) */}
+        <div className="max-w-7xl mx-auto relative z-10">
+          {/* Autonomous Intelligence Topology (Centerpiece Graph â€” Strictly Untouched & Preserved) */}
           <motion.div
             id="topology"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.22 }}
-            className="w-full my-6 scroll-mt-20"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full my-8 min-h-[calc(100vh-5rem)] scroll-mt-20 flex flex-col justify-center p-2 sm:p-4 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)]"
           >
             <MeridianTopology />
           </motion.div>
 
-          {/* 30-Second Visual Architecture Flow Cards with Spotlight Card Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
+          {/* Reference Video Style: "Three movements of investigation" Cards with 01/02/03 indices & rounded icons */}
+          <motion.div 
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="text-left mt-20 mb-8"
           >
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#172B27] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                01
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Upload or Search Target</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
-                  Drop any SEC 10-K, 10-Q, pitch deck or search any global company ticker.
-                </p>
-                <div className="text-[10px] font-mono text-[#264D3B] font-semibold pt-0.5">
-                  ✓ SHA-256 Checksum Hashing
-                </div>
-              </div>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#A47B48] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                02
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Multi-Agent Deliberation</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
-                  6 independent specialist agents challenge claims and audit failure modes.
-                </p>
-                <div className="text-[10px] font-mono text-[#A47B48] font-semibold pt-0.5">
-                  ⚡ 3-Round Adversarial Debate
-                </div>
-              </div>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-3.5 shadow-xs flex items-start space-x-3 text-left">
-              <div className="w-7 h-7 rounded bg-[#526C60] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
-                03
-              </div>
-              <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#172B27] text-xs">Adjudicated Intelligence Memo</div>
-                <p className="text-[#5C5850] text-[11px] leading-relaxed">
-                  Deterministic ratios, committee conviction verdict, and 19-section institutional report.
-                </p>
-                <div className="text-[10px] font-mono text-[#172B27] font-semibold pt-0.5">
-                  📄 Institutional PDF Export
-                </div>
-              </div>
-            </SpotlightCard>
+            <div className="inline-flex items-center space-x-2 mb-2">
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans text-[#6B726F] uppercase tracking-[0.22em] font-semibold">
+                EXECUTION FLOW
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight">
+                Three movements of <span className="text-[#4F46E5] italic">investigation.</span>
+              </h2>
+              <p className="text-xs font-sans text-[#6B726F] max-w-sm leading-relaxed">
+                Every target is ingested through raw statutory disclosures, deliberated by specialist agents, and adjudicated into an audited memo.
+              </p>
+            </div>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 mb-4"
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="my-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-left"
           >
-            <Link 
-              href="/app"
-              className="px-6 py-3.5 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium transition-colors flex items-center justify-center space-x-2 text-xs shadow-sm hover:shadow-md"
+            {/* Card 1: Ingestion */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="p-8 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
             >
-              <span>Start an Investigation</span>
-              <ArrowRight className="w-4 h-4 text-[#A47B48]" />
-            </Link>
-            <Link 
-              href="/demo"
-              className="px-6 py-3.5 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium transition-colors text-xs flex items-center justify-center space-x-2 shadow-xs"
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#F4F1E9] flex items-center justify-center text-[#111815]">
+                    <ShieldCheck className="w-5 h-5 text-[#111815]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#7B8580]">01</span>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 01 · INGESTION
+                  </div>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Origin <span className="text-[#4F46E5] italic">truth</span>
+                  </h3>
+                </div>
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
+                  Drop any company ticker or official regulatory filing. Meridian validates document integrity before parsing a single token.
+                </p>
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Cryptographic SHA-256 chunk hashing</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Table-level statutory financial extraction</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Deterministic entity relationship mapping</span>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <span className="text-[10px] font-sans tracking-wide text-[#4F46E5] bg-[#EEF2FF] px-3.5 py-1.5 rounded-full font-medium">
+                  Zero Hallucination Ingestion
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Card 2: Deliberation (Highlighted with Subtle Indigo Border) */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="p-8 rounded-3xl bg-white border-2 border-[#4F46E5] shadow-[0_8px_32px_rgba(79,70,229,0.08)] flex flex-col justify-between space-y-6 relative hover:shadow-[0_12px_40px_rgba(79,70,229,0.12)] hover:-translate-y-1 transition-all"
             >
-              <span>Explore Flagship Demo (NVIDIA Corporation)</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#79756C]" />
-            </Link>
+              {/* Highlight Pill Badge */}
+              <div className="absolute -top-3.5 left-8 px-4 py-1 rounded-full bg-[#4F46E5] text-white font-sans text-[11px] font-medium tracking-wide flex items-center space-x-1.5 shadow-xs">
+                <span>✦</span>
+                <span>Core Engine</span>
+              </div>
+
+              <div className="space-y-5 pt-1">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#EEF2FF] flex items-center justify-center text-[#4F46E5]">
+                    <MessageSquare className="w-5 h-5 text-[#4F46E5]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#4F46E5] font-semibold">02</span>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 02 · DELIBERATION
+                  </div>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Adversarial <span className="text-[#4F46E5] italic">debate</span>
+                  </h3>
+                </div>
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
+                  Independent specialist personas challenge assumptions, probe customer concentration, and cross-examine management commentary.
+                </p>
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Formal debate actions (CHALLENGE / CONCEDE)</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Supply chain single points of failure</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Real-time SSE deliberation streaming</span>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <span className="text-[10px] font-sans tracking-wide text-white bg-[#4F46E5] px-3.5 py-1.5 rounded-full font-medium">
+                  Multi-Agent Rigor
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Card 3: Adjudication */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="p-8 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-6 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all"
+            >
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-2xl bg-[#F4F1E9] flex items-center justify-center text-[#111815]">
+                    <Layers className="w-5 h-5 text-[#111815]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#7B8580]">03</span>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-sans text-[#4F46E5] uppercase tracking-[0.2em] font-semibold">
+                    STAGE 03 · ADJUDICATION
+                  </div>
+                  <h3 className="font-serif text-3xl font-normal text-[#111815]">
+                    Audited <span className="text-[#4F46E5] italic">memo</span>
+                  </h3>
+                </div>
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#F0ECE1]">
+                  A judicial verdict synthesizing consensus and minority dissents with DuckDB OLAP calculations and full PDF / Excel export.
+                </p>
+                <div className="space-y-2.5 pt-2 text-[#3A433E]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Four-scenario valuation stress testing</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Deterministic DuckDB OLAP calculations</span>
+                  </div>
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <span>Full evidence citation audit trail</span>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <span className="text-[10px] font-sans tracking-wide text-[#4F46E5] bg-[#EEF2FF] px-3.5 py-1.5 rounded-full font-medium">
+                  Verifiable Memo Export
+                </span>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
@@ -275,21 +417,22 @@ export default function LandingPage() {
             LIVE PRODUCT WORKSTATION PREVIEW (Paper Sheet Folio)
            ========================================================================= */}
         <motion.div 
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-14 rounded-[4px] border border-[#D6D0C3] bg-white overflow-hidden shadow-sm"
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-14 rounded-2xl border border-[#EAE6DE] bg-white overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
         >
           {/* Top Preview Sub-Header with Operational Controls */}
-          <div className="h-11 bg-[#F4F1E9] border-b border-[#D6D0C3] px-4 flex items-center justify-between text-xs font-mono text-[#79756C]">
+          <div className="h-12 bg-[#FBF9F4] border-b border-[#EAE6DE] px-5 flex items-center justify-between text-xs font-mono text-[#6B726F]">
             <div className="flex items-center space-x-3">
-              <span className="font-semibold text-[#172B27]">MERIDIAN WORKSTATION</span>
-              <span className="text-[#D6D0C3]">|</span>
-              <span className="text-[#79756C] hidden sm:inline">SESSION NVDA-2026-INV</span>
+              <span className="font-semibold text-[#111815] uppercase tracking-wider">MERIDIAN WORKSTATION</span>
+              <span className="text-[#D5CFBF]">|</span>
+              <span className="text-[#6B726F] hidden sm:inline">SESSION NVDA-2026-INV</span>
             </div>
 
             {/* Preview View Mode Switcher */}
-            <div className="flex items-center space-x-1 bg-white p-0.5 rounded-[3px] border border-[#D6D0C3] text-[11px]">
+            <div className="flex items-center space-x-1 bg-white p-1 rounded-full border border-[#EAE6DE] text-[11px]">
               {[
                 { key: "graph", label: "Knowledge Graph", icon: Network },
                 { key: "debate", label: "Adversarial Debate", icon: MessageSquare },
@@ -302,11 +445,11 @@ export default function LandingPage() {
                   <button
                     key={tab.key}
                     onClick={() => setActivePreviewTab(tab.key as any)}
-                    className={`px-2.5 py-1 rounded-[3px] flex items-center space-x-1.5 transition-colors cursor-pointer ${
-                      active ? "bg-[#172B27] text-white font-medium" : "text-[#79756C] hover:text-[#172B27]"
+                    className={`px-3 py-1 rounded-full flex items-center space-x-1.5 transition-all cursor-pointer ${
+                      active ? "bg-[#111815] text-[#FBF9F4] font-medium shadow-xs" : "text-[#6B726F] hover:text-[#111815]"
                     }`}
                   >
-                    <Icon className="w-3 h-3" />
+                    <Icon className="w-3 h-3 text-[#4F46E5]" />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -315,40 +458,40 @@ export default function LandingPage() {
           </div>
 
           {/* Interactive Screen Preview Container */}
-          <div className="p-6 bg-white min-h-[340px]">
+          <div className="p-6 sm:p-8 bg-white min-h-[340px]">
             {activePreviewTab === "graph" && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono border-b border-[#D6D0C3] pb-3">
-                  <div className="flex items-center space-x-2 text-[#303633]">
-                    <span className="w-2 h-2 rounded-full bg-[#172B27]"></span>
+                <div className="flex items-center justify-between text-xs font-mono border-b border-[#EAE6DE] pb-3">
+                  <div className="flex items-center space-x-2 text-[#111815]">
+                    <span className="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
                     <span className="font-bold">SUBJECT: Palantir Technologies Inc. (NYSE: PLTR)</span>
-                    <span className="text-[#79756C]">· 28 Entities · 42 Validated Edges</span>
+                    <span className="text-[#6B726F]">· 28 Entities · 42 Validated Edges</span>
                   </div>
-                  <span className="text-[10px] text-[#264D3B] bg-[#E8E3D7] px-2 py-0.5 rounded border border-[#D6D0C3] font-mono">
+                  <span className="text-[10px] text-[#4F46E5] bg-[#EEF2FF] px-2.5 py-0.5 rounded-full border border-[#C7D2FE] font-mono font-semibold">
                     GRAPH ENGINE: ACTIVE
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3] space-y-1">
-                    <span className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Sovereign Cohort</span>
-                    <div className="font-serif font-bold text-[#172B27]">DoD Project Maven / TITAN</div>
-                    <p className="text-[11px] text-[#5C5850]">US Army Tactical Intelligence Ground Node award (\$178.4M firm-fixed).</p>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
+                    <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Sovereign Cohort</span>
+                    <div className="font-serif font-bold text-[#111815]">DoD Project Maven / TITAN</div>
+                    <p className="text-[11.5px] text-[#555E59]">US Army Tactical Intelligence Ground Node award (\$178.4M firm-fixed).</p>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3] space-y-1">
-                    <span className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Infrastructure Moat</span>
-                    <div className="font-serif font-bold text-[#172B27]">FedRAMP High & IL-6 Cloud</div>
-                    <p className="text-[11px] text-[#5C5850]">Zero-trust air-gapped deployment authority across AWS GovCloud & Azure.</p>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
+                    <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Infrastructure Moat</span>
+                    <div className="font-serif font-bold text-[#111815]">FedRAMP High & IL-6 Cloud</div>
+                    <p className="text-[11.5px] text-[#555E59]">Zero-trust air-gapped deployment authority across AWS GovCloud & Azure.</p>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3] space-y-1">
-                    <span className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Commercial Expansion</span>
-                    <div className="font-serif font-bold text-[#172B27]">AIP Enterprise Bootcamps</div>
-                    <p className="text-[11px] text-[#5C5850]">Commercial customer count grew 83% YoY to 295 US commercial accounts.</p>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
+                    <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Commercial Expansion</span>
+                    <div className="font-serif font-bold text-[#111815]">AIP Enterprise Bootcamps</div>
+                    <p className="text-[11.5px] text-[#555E59]">Commercial customer count grew 83% YoY to 295 US commercial accounts.</p>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3] space-y-1">
-                    <span className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Governance Risk</span>
-                    <div className="font-serif font-bold text-[#172B27]">Class F Multi-Voting Stock</div>
-                    <p className="text-[11px] text-[#5C5850]">Founder voting trust maintains 49.999% irrevocable governance control.</p>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
+                    <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Governance Risk</span>
+                    <div className="font-serif font-bold text-[#111815]">Class F Multi-Voting Stock</div>
+                    <p className="text-[11.5px] text-[#555E59]">Founder voting trust maintains 49.999% irrevocable governance control.</p>
                   </div>
                 </div>
               </div>
@@ -356,21 +499,21 @@ export default function LandingPage() {
 
             {activePreviewTab === "debate" && (
               <div className="space-y-3 text-xs">
-                <div className="p-4 rounded-[4px] bg-[#F4F1E9] border-l-4 border-l-[#94671A] border border-[#D6D0C3] space-y-1.5">
+                <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#D97706] border border-[#EAE6DE] space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-[#94671A] font-bold">CHALLENGE · Round #2</span>
-                    <span className="text-[#79756C]">Forensic Accountant → Growth Specialist</span>
+                    <span className="text-[#D97706] font-bold">CHALLENGE · Round #2</span>
+                    <span className="text-[#6B726F]">Forensic Accountant â†’ Growth Specialist</span>
                   </div>
-                  <p className="text-[#303633] font-serif leading-relaxed">
+                  <p className="text-[#111815] font-serif leading-relaxed">
                     "Growth Lead cites 83% US commercial expansion. However, Rule of 40 accounting reveals customer concentration: Top 20 accounts represent 54% of revenue. If government procurement cycles extend, cash flow contraction risks are underpriced."
                   </p>
                 </div>
-                <div className="p-4 rounded-[4px] bg-[#F4F1E9] border-l-4 border-l-[#172B27] border border-[#D6D0C3] space-y-1.5">
+                <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#4F46E5] border border-[#EAE6DE] space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-[#172B27] font-bold">REBUTTAL & TOOL INVOCATION · Round #3</span>
-                    <span className="text-[#79756C]">Tech Architect → Forensic Accountant</span>
+                    <span className="text-[#4F46E5] font-bold">REBUTTAL & TOOL INVOCATION · Round #3</span>
+                    <span className="text-[#6B726F]">Tech Architect â†’ Forensic Accountant</span>
                   </div>
-                  <p className="text-[#303633] font-serif leading-relaxed">
+                  <p className="text-[#111815] font-serif leading-relaxed">
                     "Invoking duckdb_math on SEC 10-K Cash Runway: Cash reserves stand at \$3.67B with zero funded debt and \$580M trailing OCF. Even under a 40% government spending freeze, operational runway exceeds 74 months."
                   </p>
                 </div>
@@ -380,33 +523,33 @@ export default function LandingPage() {
             {activePreviewTab === "financials" && (
               <div className="space-y-3 text-xs">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] text-[#79756C] uppercase">FY2023 Revenue</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] text-[#6B726F] uppercase">FY2023 Revenue</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-0.5 tabular-nums">
                       <NumberTicker value={2225} prefix="$" suffix="M" />
                     </div>
-                    <div className="text-[10px] text-[#264D3B]">+17.5% YoY</div>
+                    <div className="text-[10px] text-[#4F46E5] font-semibold">+17.5% YoY</div>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] text-[#79756C] uppercase">Gross Margin</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] text-[#6B726F] uppercase">Gross Margin</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-0.5 tabular-nums">
                       <NumberTicker value={79.5} decimalPlaces={1} suffix="%" />
                     </div>
-                    <div className="text-[10px] text-[#264D3B]">Benchmark Top Quartile</div>
+                    <div className="text-[10px] text-[#4F46E5] font-semibold">Benchmark Top Quartile</div>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] text-[#79756C] uppercase">Cash Reserves</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] text-[#6B726F] uppercase">Cash Reserves</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-0.5 tabular-nums">
                       <NumberTicker value={3670} prefix="$" suffix="M" />
                     </div>
-                    <div className="text-[10px] text-[#526C60]">Zero Debt Balance</div>
+                    <div className="text-[10px] text-[#4F46E5] font-semibold">Zero Debt Balance</div>
                   </div>
-                  <div className="p-3.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] text-[#79756C] uppercase">Operating Cash Flow</div>
-                    <div className="text-base font-serif font-bold text-[#172B27] mt-0.5 tabular-nums">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] text-[#6B726F] uppercase">Operating Cash Flow</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-0.5 tabular-nums">
                       <NumberTicker value={580} prefix="$" suffix="M" />
                     </div>
-                    <div className="text-[10px] text-[#264D3B]">26.1% Margin</div>
+                    <div className="text-[10px] text-[#4F46E5] font-semibold">26.1% Margin</div>
                   </div>
                 </div>
               </div>
@@ -414,49 +557,49 @@ export default function LandingPage() {
 
             {activePreviewTab === "provenance" && (
               <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between text-[11px] font-mono border-b border-[#D6D0C3] pb-2">
+                <div className="flex items-center justify-between text-[11px] font-mono border-b border-[#EAE6DE] pb-2">
                   <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span className="font-bold text-[#172B27]">CRYPTOGRAPHIC PROVENANCE LEDGER</span>
-                    <span className="text-[#79756C] hidden sm:inline">· Primary Regulatory Ground Truth</span>
+                    <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
+                    <span className="font-bold text-[#111815]">CRYPTOGRAPHIC PROVENANCE LEDGER</span>
+                    <span className="text-[#6B726F] hidden sm:inline">· Primary Regulatory Ground Truth</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-[10px]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-bold text-[10px]">
                     100% VERIFIED DISCLOSURES
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono">
-                  <div className="p-3.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-2">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="px-1.5 py-0.5 rounded bg-[#172B27] text-white font-bold">SEC 10-K · ITEM 1</span>
-                      <span className="text-emerald-700 font-bold">AUDITED DISCLOSURE</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#111815] text-white font-bold">SEC 10-K · ITEM 1</span>
+                      <span className="text-[#4F46E5] font-bold">AUDITED DISCLOSURE</span>
                     </div>
-                    <div className="font-serif text-[#172B27] font-semibold text-xs">
+                    <div className="font-serif text-[#111815] font-semibold text-xs">
                       Single-Foundry TSMC Wafer & Packaging Allocation
                     </div>
-                    <p className="font-serif text-[11px] text-[#5C5850] leading-relaxed italic bg-white/70 p-2 rounded border border-[#D6D0C3]/60">
+                    <p className="font-serif text-[11px] text-[#555E59] leading-relaxed italic bg-white p-3 rounded-lg border border-[#EAE6DE]">
                       "We rely on third-party foundry TSMC to manufacture our silicon wafers and utilize advanced packaging (CoWoS-L)... packaging capacity dictates delivery lead times."
                     </p>
-                    <div className="flex items-center justify-between text-[10px] text-[#79756C] pt-1 border-t border-[#D6D0C3]">
+                    <div className="flex items-center justify-between text-[10px] text-[#6B726F] pt-1 border-t border-[#EAE6DE]">
                       <span>Auditor: Supply Chain Lead</span>
-                      <span className="font-mono text-[#A47B48]">SHA-256: 9f8e7d...3120</span>
+                      <span className="font-mono text-[#4F46E5]">SHA-256: 9f8e7d...3120</span>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded bg-[#F4F1E9] border border-[#D6D0C3] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-2">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="px-1.5 py-0.5 rounded bg-[#A47B48] text-white font-bold">SEC 10-Q · NOTE 14</span>
-                      <span className="text-emerald-700 font-bold">AUDITED DISCLOSURE</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#4F46E5] text-white font-bold">SEC 10-Q · NOTE 14</span>
+                      <span className="text-[#4F46E5] font-bold">AUDITED DISCLOSURE</span>
                     </div>
-                    <div className="font-serif text-[#172B27] font-semibold text-xs">
+                    <div className="font-serif text-[#111815] font-semibold text-xs">
                       Hyperscaler Customer Concentration & Capex
                     </div>
-                    <p className="font-serif text-[11px] text-[#5C5850] leading-relaxed italic bg-white/70 p-2 rounded border border-[#D6D0C3]/60">
+                    <p className="font-serif text-[11px] text-[#555E59] leading-relaxed italic bg-white p-3 rounded-lg border border-[#EAE6DE]">
                       "Customer A and Customer B represented 14% and 11% of total revenue. Cloud service provider customers accounted for ~41% of compute segment net sales."
                     </p>
-                    <div className="flex items-center justify-between text-[10px] text-[#79756C] pt-1 border-t border-[#D6D0C3]">
+                    <div className="flex items-center justify-between text-[10px] text-[#6B726F] pt-1 border-t border-[#EAE6DE]">
                       <span>Auditor: Forensic Accountant</span>
-                      <span className="font-mono text-[#A47B48]">SHA-256: 4a3b2c...1234</span>
+                      <span className="font-mono text-[#4F46E5]">SHA-256: 4a3b2c...1234</span>
                     </div>
                   </div>
                 </div>
@@ -467,64 +610,85 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 1: THE FORENSIC THESIS — LLMs vs Verifiable Ground Truth
+          SECTION 1: THE FORENSIC THESIS â€” LLMs vs Verifiable Ground Truth
          ========================================================================= */}
-      <section id="process" className="py-20 border-t border-[#D6D0C3] bg-white">
+      <section id="process" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">The Forensic Thesis</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              LLMs generate plausible text. Institutional research requires defensible truth.
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mb-14"
+          >
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">The Forensic Thesis</span>
+            </div>
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
+              LLMs generate plausible text. Institutional research requires <span className="text-[#4F46E5] italic">defensible truth.</span>
             </h2>
-            <p className="text-sm text-[#5C5850] leading-relaxed">
-              When millions in capital allocation or strategic acquisitions are at stake, synthetic hallucinations, confident fabrications, and unverified summaries are catastrophic failure modes.
+            <p className="text-base text-[#555E59] leading-relaxed font-normal">
+              When millions in capital allocation or strategic acquisitions are at stake, synthetic hallucinations, agreeable prompt-following, and unverified summaries are catastrophic failure modes.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs">
             {/* Left: Consumer Chatbots */}
-            <div className="p-6 rounded-[4px] border border-[#8B2834]/40 bg-[#F4F1E9] space-y-4">
-              <div className="flex items-center space-x-2 text-[#8B2834]">
-                <ShieldAlert className="w-4 h-4" />
-                <h3 className="font-mono uppercase font-bold tracking-wider">Generic AI Chatbots & Summarizers</h3>
+            <motion.div 
+              initial={{ opacity: 0, x: -25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="p-8 rounded-3xl border border-[#F0ECE1] bg-[#FBF9F4] space-y-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)]"
+            >
+              <div className="flex items-center space-x-2 text-[#991B1B]">
+                <ShieldAlert className="w-5 h-5 text-[#DC2626]" />
+                <h3 className="font-sans uppercase font-semibold tracking-wider text-xs text-[#DC2626]">Generic AI Chatbots &amp; Summarizers</h3>
               </div>
-              <ul className="space-y-2.5 text-[#5C5850]">
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#8B2834] font-bold">✕</span>
+              <ul className="space-y-3.5 text-[#555E59] text-sm">
+                <li className="flex items-start space-x-3">
+                  <span className="text-[#DC2626] font-bold text-base leading-none">âœ•</span>
                   <span><strong>Hallucinated Financials:</strong> Fabricates quarterly metrics and valuation multiples when exact disclosures are absent.</span>
                 </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#8B2834] font-bold">✕</span>
+                <li className="flex items-start space-x-3">
+                  <span className="text-[#DC2626] font-bold text-base leading-none">âœ•</span>
                   <span><strong>Superficial Consensus:</strong> Agreeable prompt-following that fails to challenge corporate PR spin or hidden balance sheet risks.</span>
                 </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#8B2834] font-bold">✕</span>
+                <li className="flex items-start space-x-3">
+                  <span className="text-[#DC2626] font-bold text-base leading-none">âœ•</span>
                   <span><strong>Zero Provenance:</strong> Unverifiable assertions with missing citations, fabricated URLs, and non-reproducible answers.</span>
                 </li>
               </ul>
-            </div>
+            </motion.div>
 
             {/* Right: MERIDIAN Architecture */}
-            <div className="p-6 rounded-[4px] border border-[#264D3B]/40 bg-[#F4F1E9] space-y-4">
-              <div className="flex items-center space-x-2 text-[#264D3B]">
-                <ShieldCheck className="w-4 h-4" />
-                <h3 className="font-mono uppercase font-bold tracking-wider">MERIDIAN Research Architecture</h3>
+            <motion.div 
+              initial={{ opacity: 0, x: 25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="p-8 rounded-3xl border border-[#C7D2FE] bg-[#F5F7FF] space-y-5 shadow-[0_4px_24px_rgba(79,70,229,0.04)]"
+            >
+              <div className="flex items-center space-x-2 text-[#4F46E5]">
+                <ShieldCheck className="w-5 h-5 text-[#4F46E5]" />
+                <h3 className="font-sans uppercase font-semibold tracking-wider text-xs text-[#4F46E5]">MERIDIAN Research Architecture</h3>
               </div>
-              <ul className="space-y-2.5 text-[#303633]">
-                <li className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#264D3B] shrink-0 mt-0.5" />
-                  <span><strong>Deterministic DuckDB OLAP:</strong> Financial ratios and sensitivity analysis calculated directly from verified disclosures.</span>
+              <ul className="space-y-3.5 text-[#111815] text-sm">
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <span><strong>Deterministic DuckDB OLAP:</strong> Financial ratios and sensitivity analysis calculated directly from verified disclosures in &lt;2ms.</span>
                 </li>
-                <li className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#264D3B] shrink-0 mt-0.5" />
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
                   <span><strong>Adversarial Specialist Society:</strong> Red-team forensic accountants actively interrogate growth theses and force concessions.</span>
                 </li>
-                <li className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#264D3B] shrink-0 mt-0.5" />
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
                   <span><strong>SHA-256 Cryptographic Provenance:</strong> Every claim bound to an exact immutable paragraph from SEC filings or official records.</span>
                 </li>
               </ul>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -532,55 +696,88 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 2: DYNAMIC KNOWLEDGE GRAPH SHOWCASE
          ========================================================================= */}
-      <section id="graph" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
+      <section id="graph" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col md:flex-row md:items-end justify-between mb-12"
+          >
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Graph Intelligence</span>
-              <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1">
-                Visualizing corporate lineage, dependencies, and risk exposure.
+              <div className="inline-flex items-center space-x-2 mb-2">
+                <span className="w-5 h-[1px] bg-[#111815]"></span>
+                <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Graph Intelligence</span>
+              </div>
+              <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight">
+                Visualizing corporate lineage, <span className="text-[#4F46E5] italic">dependencies,</span> and risk.
               </h2>
             </div>
-            <p className="text-xs text-[#79756C] font-mono mt-3 md:mt-0">
-              DUAL-ENGINE: HTML5 CANVAS (60 FPS) + REACT FLOW v13
+            <p className="text-xs text-[#6B726F] font-mono mt-3 md:mt-0 tracking-wider">
+              DUAL-ENGINE: CANVAS (60 FPS) + REACT FLOW v13
             </p>
-          </div>
+          </motion.div>
 
-          {/* Interactive Corporate Knowledge Graph Showcase */}
-          <div className="mb-10 shadow-sm rounded-lg overflow-hidden border border-[#D6D0C3]">
+          {/* Interactive Corporate Knowledge Graph Showcase (Preserved & Framed) */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)] rounded-2xl overflow-hidden border border-[#EAE6DE] bg-white p-2"
+          >
             <AnimatedRelationshipGraph />
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2.5 shadow-xs">
-              <div className="w-8 h-8 rounded-[3px] bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-center text-[#172B27]">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs hover:-translate-y-1 transition-all"
+            >
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Network className="w-4 h-4" />
               </div>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Multi-Layout Topologies</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="text-base font-serif font-normal text-[#111815]">Multi-Layout Topologies</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Toggle seamlessly between Force-Relaxed spatial layout, Radial Hierarchical concentric orbits, and Domain Clustering by customer cohort.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2.5 shadow-xs">
-              <div className="w-8 h-8 rounded-[3px] bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-center text-[#526C60]">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs hover:-translate-y-1 transition-all"
+            >
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Layers className="w-4 h-4" />
               </div>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Entity & Provenance Directory</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="text-base font-serif font-normal text-[#111815]">Entity &amp; Provenance Directory</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Collapsible side drawer with instant search across all extracted entities, degree centrality rankings, and 1-hop neighborhood highlighting.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2.5 shadow-xs">
-              <div className="w-8 h-8 rounded-[3px] bg-[#F4F1E9] border border-[#D6D0C3] flex items-center justify-center text-[#A47B48]">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs hover:-translate-y-1 transition-all"
+            >
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Activity className="w-4 h-4" />
               </div>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Real-Time Shock Propagation</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="text-base font-serif font-normal text-[#111815]">Real-Time Shock Propagation</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Inject exogenous regulatory shocks or counterparty defaults; observe network illumination and immediate confidence recalibration across all nodes.
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -588,19 +785,28 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 3: MULTI-AGENT ADVERSARIAL SOCIETY & 6-ROUND DELIBERATION
          ========================================================================= */}
-      <section id="society" className="py-20 border-t border-[#D6D0C3] bg-white">
+      <section id="society" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Adversarial Deliberation</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              13+ Specialist Personas. Structured Cross-Examination. Zero Scripted Outcomes.
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mb-12"
+          >
+            <div className="inline-flex items-center space-x-2 mb-2">
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Adversarial Deliberation</span>
+            </div>
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-3">
+              13+ Specialist Personas. Structured Cross-Examination. <span className="text-[#4F46E5] italic">Zero Scripted Outcomes.</span>
             </h2>
-            <p className="text-sm text-[#5C5850] leading-relaxed">
+            <p className="text-base text-[#555E59] leading-relaxed font-normal">
               Every specialist operates under an independent mandate with private memories, permitted tools, and formal debate actions (`CHALLENGE`, `REBUT`, `CONCEDE`).
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
             {[
               { role: "Principal Systems Architect", name: "Dr. Elena Vance", mandate: "Evaluate architectural integrity, technical bottlenecks, and failure modes.", style: "First-Principles Rigorous Engineering" },
               { role: "Chief Sovereign Risk Officer", name: "Marcus Aurelius Vance", mandate: "Identify regulatory landmines, jurisdictional liability, and governance risks.", style: "Adversarial Forensic Scrutiny" },
@@ -609,17 +815,24 @@ export default function LandingPage() {
               { role: "Strategic Growth Lead", name: "Alexander Sterling", mandate: "Identify strategic moats, rapid adoption curves, and enterprise lock-in.", style: "Empirical Expansion Optimism" },
               { role: "Independent Adjudicator", name: "Hon. Evelyn Cross", mandate: "Ensure debate integrity, weight evidence, and synthesize ground truth.", style: "Objective Evidentiary Arbitration" }
             ].map((sp, idx) => (
-              <SpotlightCard key={idx} className="p-4 bg-[#F4F1E9] space-y-2 shadow-xs">
-                <div className="flex items-center justify-between text-[10px] font-mono">
-                  <span className="text-[#172B27] font-semibold">{sp.role}</span>
-                  <span className="text-[#79756C]">#{idx + 1}</span>
+              <motion.div 
+                key={idx} 
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="p-7 rounded-3xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-4 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
+              >
+                <div className="flex items-center justify-between text-[11px] font-sans">
+                  <span className="text-[#4F46E5] font-semibold tracking-wider uppercase">{sp.role}</span>
+                  <span className="text-[#7B8580] font-mono">0{idx + 1}</span>
                 </div>
-                <div className="font-serif font-bold text-[#172B27] text-sm">{sp.name}</div>
-                <p className="text-[#5C5850] leading-relaxed text-[11.5px]">{sp.mandate}</p>
-                <div className="text-[10px] font-mono text-[#79756C] pt-1 border-t border-[#D6D0C3]">
+                <div className="font-serif text-2xl text-[#111815] font-normal">{sp.name}</div>
+                <p className="text-[#555E59] leading-relaxed text-xs">{sp.mandate}</p>
+                <div className="text-[10px] font-sans text-[#7B8580] pt-2 border-t border-[#EAE6DE]">
                   Style: {sp.style}
                 </div>
-              </SpotlightCard>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -628,83 +841,119 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 4: EVIDENCE STANDARD & CRYPTOGRAPHIC PROVENANCE (id="provenance")
          ========================================================================= */}
-      <section id="provenance" className="py-20 border-t border-[#D6D0C3] bg-white scroll-mt-14">
+      <section id="provenance" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white scroll-mt-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded-[3px] bg-[#264D3B]/10 text-[#264D3B] border border-[#264D3B]/30 font-mono text-[10px] uppercase font-bold mb-2">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Cryptographic Ground Truth Standard</span>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mb-14"
+          >
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1px] bg-[#111815]"></span>
+              <span className="text-[11px] font-sans uppercase text-[#6B726F] tracking-[0.22em] font-semibold">Cryptographic Ground Truth</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              Every strategic thesis anchored to primary proof. Zero synthetic citations.
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
+              Every strategic thesis anchored to primary proof. <span className="text-[#4F46E5] italic">Zero synthetic citations.</span>
             </h2>
-            <p className="text-sm text-[#5C5850] leading-relaxed">
+            <p className="text-base text-[#555E59] leading-relaxed font-normal">
               MERIDIAN enforces an institutional 4-tier evidentiary verification hierarchy. Every claim, graph edge, and debate argument is mathematically bound to raw regulatory disclosures with immutable SHA-256 integrity checksums.
             </p>
-          </div>
+          </motion.div>
 
           {/* 4-Tier Evidentiary Verification Hierarchy Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12 text-xs">
-            <div className="p-4 rounded-[4px] border border-[#264D3B]/40 bg-[#F4F1E9] space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14 text-xs">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="p-6 rounded-2xl border border-[#C7D2FE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
+            >
               <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="px-1.5 py-0.5 rounded bg-[#264D3B] text-white font-bold">TIER 01</span>
-                <span className="text-[#264D3B] font-bold">100% AUDITED</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#4F46E5] text-white font-semibold">TIER 01</span>
+                <span className="text-[#4F46E5] font-bold">100% AUDITED</span>
               </div>
-              <div className="font-serif font-bold text-sm text-[#172B27]">SEC Regulatory Filings</div>
-              <p className="text-[#5C5850] text-[11px] leading-relaxed">
+              <div className="font-serif text-lg text-[#111815] font-normal">SEC Filings</div>
+              <p className="text-[#555E59] text-xs leading-relaxed">
                 Direct statutory disclosures from SEC EDGAR (Form 10-K, 10-Q, 8-K) with exact item, page, and table line references.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 rounded-[4px] border border-[#A47B48]/40 bg-[#F4F1E9] space-y-2">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
+            >
               <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="px-1.5 py-0.5 rounded bg-[#A47B48] text-white font-bold">TIER 02</span>
-                <span className="text-[#A47B48] font-bold">REPORTED</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#111815] text-white font-semibold">TIER 02</span>
+                <span className="text-[#6B726F] font-bold">REPORTED</span>
               </div>
-              <div className="font-serif font-bold text-sm text-[#172B27]">Corporate Transcripts & Press</div>
-              <p className="text-[#5C5850] text-[11px] leading-relaxed">
-                Official quarterly earnings call transcripts, management Q&A disclosures, and formal investor day presentations.
+              <div className="font-serif text-lg text-[#111815] font-normal">Transcripts &amp; Q&amp;A</div>
+              <p className="text-[#555E59] text-xs leading-relaxed">
+                Official quarterly earnings call transcripts, management disclosures, and formal investor presentations.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 rounded-[4px] border border-[#172B27]/40 bg-[#F4F1E9] space-y-2">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
+            >
               <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="px-1.5 py-0.5 rounded bg-[#172B27] text-white font-bold">TIER 03</span>
-                <span className="text-[#172B27] font-bold">DETERMINISTIC</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#4F46E5] text-white font-semibold">TIER 03</span>
+                <span className="text-[#4F46E5] font-bold">DETERMINISTIC</span>
               </div>
-              <div className="font-serif font-bold text-sm text-[#172B27]">OLAP Computed Formulas</div>
-              <p className="text-[#5C5850] text-[11px] leading-relaxed">
-                Calculated strictly in Python & DuckDB SQL arithmetic. Ratios, cash runways, and margins are never guessed by an LLM.
+              <div className="font-serif text-lg text-[#111815] font-normal">DuckDB OLAP</div>
+              <p className="text-[#555E59] text-xs leading-relaxed">
+                Calculated strictly in Python &amp; DuckDB SQL arithmetic. Ratios, cash runways, and margins are never guessed by an LLM.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 rounded-[4px] border border-[#94671A]/40 bg-[#F4F1E9] space-y-2">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="p-6 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] hover:-translate-y-1 transition-all"
+            >
               <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="px-1.5 py-0.5 rounded bg-[#94671A] text-white font-bold">TIER 04</span>
-                <span className="text-[#94671A] font-bold">DISPUTED / PENDING</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#D97706] text-white font-semibold">TIER 04</span>
+                <span className="text-[#D97706] font-bold">DISPUTED</span>
               </div>
-              <div className="font-serif font-bold text-sm text-[#172B27]">Adversarial Hypotheses</div>
-              <p className="text-[#5C5850] text-[11px] leading-relaxed">
+              <div className="font-serif text-lg text-[#111815] font-normal">Adversarial Hypotheses</div>
+              <p className="text-[#555E59] text-xs leading-relaxed">
                 Contested claims under active multi-agent cross-examination awaiting formal evidentiary rebuttal or judicial concession.
               </p>
-            </div>
+            </motion.div>
           </div>
 
           {/* Interactive Live Evidence Inspector Widget */}
-          <div className="p-6 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] shadow-xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#D6D0C3] pb-3 text-xs font-mono">
-              <div className="flex items-center space-x-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span className="font-bold text-[#172B27]">LIVE EVIDENCE PROVENANCE INSPECTOR</span>
-                <span className="text-[#79756C]">· Click Disclosure Below</span>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="p-7 sm:p-8 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] shadow-xs space-y-5"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#EAE6DE] pb-4 text-xs font-mono">
+              <div className="flex items-center space-x-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4F46E5] animate-pulse"></span>
+                <span className="font-bold text-[#111815] uppercase tracking-wider">LIVE EVIDENCE PROVENANCE INSPECTOR</span>
+                <span className="text-[#6B726F]">· Click Disclosure Below</span>
               </div>
-              <span className="text-[10px] text-[#264D3B] bg-white px-2 py-0.5 rounded border border-[#D6D0C3]">
+              <span className="text-[10px] text-[#4F46E5] bg-[#EEF2FF] px-3 py-1 rounded-full border border-[#C7D2FE] font-semibold">
                 SHA-256 LEDGER: ACTIVE
               </span>
             </div>
 
             {/* Selector Buttons for 3 Real Filings */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 { title: "TSMC Packaging Lead Times", filing: "SEC 10-K · Item 1", tag: "SUPPLY CHAIN" },
                 { title: "Hyperscaler Capex Concentration", filing: "SEC 10-Q · Note 14", tag: "FORENSIC ACC" },
@@ -714,17 +963,17 @@ export default function LandingPage() {
                   type="button"
                   key={idx}
                   onClick={() => setActiveEvidenceItem(idx)}
-                  className={`p-3 rounded text-left transition-all cursor-pointer border ${
+                  className={`p-4 rounded-xl text-left transition-all cursor-pointer border ${
                     activeEvidenceItem === idx
-                      ? "bg-[#172B27] text-white border-[#172B27] shadow-xs"
-                      : "bg-white text-[#303633] border-[#D6D0C3] hover:border-[#A47B48]"
+                      ? "bg-[#111815] text-[#FBF9F4] border-[#111815] shadow-xs"
+                      : "bg-white text-[#111815] border-[#EAE6DE] hover:border-[#4F46E5]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono mb-1">
-                    <span className={activeEvidenceItem === idx ? "text-[#A47B48]" : "text-[#79756C]"}>
+                  <div className="flex items-center justify-between text-[10px] font-mono mb-1.5">
+                    <span className={activeEvidenceItem === idx ? "text-[#4F46E5]" : "text-[#6B726F]"}>
                       {item.filing}
                     </span>
-                    <span className={`px-1 py-0.2 rounded text-[9px] ${activeEvidenceItem === idx ? "bg-white/20 text-white" : "bg-[#F4F1E9] text-[#172B27]"}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[9px] font-semibold ${activeEvidenceItem === idx ? "bg-white/20 text-white" : "bg-[#EEF2FF] text-[#4F46E5]"}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -734,76 +983,85 @@ export default function LandingPage() {
             </div>
 
             {/* Display Active Disclosure Card */}
-            <div className="p-5 rounded bg-white border border-[#D6D0C3] space-y-3">
+            <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-4">
               {activeEvidenceItem === 0 && (
                 <>
-                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#D6D0C3] pb-2">
-                    <span className="font-bold text-[#172B27]">SEC FORM 10-K (CIK: 0001045810) • Item 1. Business</span>
-                    <span className="text-[#264D3B] font-bold">STATUS: AUDITED STATUTORY DISCLOSURE</span>
+                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#EAE6DE] pb-2.5">
+                    <span className="font-bold text-[#111815]">SEC FORM 10-K (CIK: 0001045810)  Item 1. Business</span>
+                    <span className="text-[#4F46E5] font-bold">STATUS: AUDITED STATUTORY DISCLOSURE</span>
                   </div>
-                  <p className="font-serif text-xs text-[#303633] leading-relaxed italic bg-[#F4F1E9] p-3 rounded border border-[#D6D0C3]">
+                  <p className="font-serif text-sm text-[#111815] leading-relaxed italic bg-[#FBF9F4] p-4 rounded-xl border border-[#EAE6DE]">
                     "We rely on third-party foundry TSMC to manufacture our silicon wafers and utilize advanced packaging (CoWoS-L)... packaging capacity dictates delivery lead times. Any capacity constraints or geographic disruptions would materially impact revenue recognition."
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#79756C]">
-                    <div>Auditing Persona: <span className="text-[#172B27] font-semibold">Supply Chain Forensic Auditor</span></div>
-                    <div>Integrity Hash: <span className="text-[#A47B48]">SHA-256: 9f8e7d6c5b4a3120ef891234abcd5678</span></div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#6B726F]">
+                    <div>Auditing Persona: <span className="text-[#111815] font-semibold">Supply Chain Forensic Auditor</span></div>
+                    <div>Integrity Hash: <span className="text-[#4F46E5]">SHA-256: 9f8e7d6c5b4a3120ef891234abcd5678</span></div>
                   </div>
                 </>
               )}
 
               {activeEvidenceItem === 1 && (
                 <>
-                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#D6D0C3] pb-2">
-                    <span className="font-bold text-[#172B27]">SEC FORM 10-Q • Note 14. Customer Segment Concentration</span>
-                    <span className="text-[#264D3B] font-bold">STATUS: AUDITED STATUTORY DISCLOSURE</span>
+                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#EAE6DE] pb-2.5">
+                    <span className="font-bold text-[#111815]">SEC FORM 10-Q  Note 14. Customer Segment Concentration</span>
+                    <span className="text-[#4F46E5] font-bold">STATUS: AUDITED STATUTORY DISCLOSURE</span>
                   </div>
-                  <p className="font-serif text-xs text-[#303633] leading-relaxed italic bg-[#F4F1E9] p-3 rounded border border-[#D6D0C3]">
+                  <p className="font-serif text-sm text-[#111815] leading-relaxed italic bg-[#FBF9F4] p-4 rounded-xl border border-[#EAE6DE]">
                     "Customer A and Customer B represented 14% and 11% of total revenue. Top 4 cloud service provider customers accounted for ~41% of compute segment net sales, creating structural revenue sensitivity to hyperscaler capital expenditure cycles."
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#79756C]">
-                    <div>Auditing Persona: <span className="text-[#172B27] font-semibold">Forensic Accounting Specialist</span></div>
-                    <div>Integrity Hash: <span className="text-[#A47B48]">SHA-256: 4a3b2c1d9e8f70615243abcd1234ef56</span></div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#6B726F]">
+                    <div>Auditing Persona: <span className="text-[#111815] font-semibold">Forensic Accounting Specialist</span></div>
+                    <div>Integrity Hash: <span className="text-[#4F46E5]">SHA-256: 4a3b2c1d9e8f70615243abcd1234ef56</span></div>
                   </div>
                 </>
               )}
 
               {activeEvidenceItem === 2 && (
                 <>
-                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#D6D0C3] pb-2">
-                    <span className="font-bold text-[#172B27]">FEDERAL REGISTER • DoC Bureau of Industry & Security (15 CFR 744)</span>
-                    <span className="text-[#264D3B] font-bold">STATUS: BINDING REGULATORY STATUTE</span>
+                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#EAE6DE] pb-2.5">
+                    <span className="font-bold text-[#111815]">FEDERAL REGISTER  DoC Bureau of Industry &amp; Security (15 CFR 744)</span>
+                    <span className="text-[#4F46E5] font-bold">STATUS: BINDING REGULATORY STATUTE</span>
                   </div>
-                  <p className="font-serif text-xs text-[#303633] leading-relaxed italic bg-[#F4F1E9] p-3 rounded border border-[#D6D0C3]">
+                  <p className="font-serif text-sm text-[#111815] leading-relaxed italic bg-[#FBF9F4] p-4 rounded-xl border border-[#EAE6DE]">
                     "Total processing performance thresholds of 4800 and interconnect bandwidth density rules restrict export of advanced accelerator systems without individual validated end-user license. Compliance revisions prohibit unmodified high-bandwidth packaging to restricted regional jurisdictions."
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#79756C]">
-                    <div>Auditing Persona: <span className="text-[#172B27] font-semibold">Geopolitical & Export Controls Analyst</span></div>
-                    <div>Integrity Hash: <span className="text-[#A47B48]">SHA-256: c8d7e6f5a4b321098765fedc4321ba98</span></div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-1 text-[#6B726F]">
+                    <div>Auditing Persona: <span className="text-[#111815] font-semibold">Geopolitical &amp; Export Controls Analyst</span></div>
+                    <div>Integrity Hash: <span className="text-[#4F46E5]">SHA-256: c8d7e6f5a4b321098765fedc4321ba98</span></div>
                   </div>
                 </>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* =========================================================================
           SECTION 5: FINANCIAL INTELLIGENCE & SCENARIO ANALYSIS
          ========================================================================= */}
-      <section id="financials" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
+      <section id="financials" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-8">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Deterministic Valuation & Stress Testing</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              In-process DuckDB OLAP calculations. Never LLM-hallucinated numbers.
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mb-10"
+          >
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1.5px] bg-[#4F46E5]"></span>
+              <span className="text-xs font-mono uppercase text-[#4F46E5] tracking-[0.22em] font-semibold">Deterministic Valuation &amp; Stress Testing</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4 leading-tight">
+              In-process DuckDB calculations. <span className="text-[#4F46E5] italic">Never LLM-hallucinated numbers.</span>
             </h2>
-            <p className="text-sm text-[#5C5850] leading-relaxed">
+            <p className="text-base text-[#555E59] leading-relaxed font-normal">
               Every financial model is calculated deterministically with pure SQL formulas over verified SEC disclosures, stress-testing valuation under four macro scenarios with institutional INR presentation.
             </p>
-          </div>
+          </motion.div>
 
-          {/* Scenario Selector Buttons */}
-          <div className="flex flex-wrap items-center gap-3 mb-6 text-xs font-mono" role="tablist" aria-label="Valuation Stress Test Scenarios">
+          {/* Scenario Selector Buttons â€” Oxio Pill Style */}
+          <div className="flex flex-wrap items-center gap-3 mb-8 text-xs font-mono" role="tablist" aria-label="Valuation Stress Test Scenarios">
             {[
               { key: "base", label: "Base Case", sub: "Consensus" },
               { key: "bull", label: "Bull Expansion", sub: "+38.9%" },
@@ -818,15 +1076,15 @@ export default function LandingPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveScenario(sc.key as any)}
-                  className={`px-4 py-2.5 rounded-[4px] transition-all duration-150 cursor-pointer flex items-center space-x-2.5 border select-none active:scale-[0.98] focus:outline-none ${
+                  className={`px-5 py-2.5 rounded-full transition-all duration-150 cursor-pointer flex items-center space-x-2.5 border select-none active:scale-[0.98] focus:outline-none ${
                     isSelected
-                      ? "bg-[#102A22] text-white border-[#102A22] shadow-md ring-2 ring-[#B58A4F]"
-                      : "bg-white text-[#172B27] border-[#C9C3B5] hover:border-[#102A22] hover:bg-[#F7F5EE] shadow-xs"
+                      ? "bg-[#111815] text-[#FBF9F4] border-[#111815] shadow-xs"
+                      : "bg-white text-[#111815] border-[#EAE6DE] hover:border-[#4F46E5] hover:bg-[#FBF9F4]"
                   }`}
                 >
-                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${isSelected ? "bg-[#E5B842] shadow-[0_0_8px_rgba(229,184,66,0.9)] animate-pulse" : "bg-[#A8A295]"}`}></span>
-                  <span className={`font-mono font-bold tracking-tight ${isSelected ? "text-white" : "text-[#172B27]"}`}>{sc.label}</span>
-                  <span className={`text-[10px] font-mono font-semibold ${isSelected ? "text-[#E0DACB]" : "text-[#5C5850]"}`}>({sc.sub})</span>
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? "bg-[#4F46E5] animate-pulse" : "bg-[#A8A295]"}`}></span>
+                  <span className={`font-mono font-semibold tracking-wider uppercase text-xs ${isSelected ? "text-white" : "text-[#111815]"}`}>{sc.label}</span>
+                  <span className={`text-[10px] font-mono ${isSelected ? "text-[#D5CFBF]" : "text-[#7B8580]"}`}>({sc.sub})</span>
                 </button>
               );
             })}
@@ -846,7 +1104,7 @@ export default function LandingPage() {
               desc: string;
             }> = {
               base: {
-                title: "Base Case • Standard Equilibrium Trajectory",
+                title: "Base Case  Standard Equilibrium Trajectory",
                 valInr: "₹3,80,358 Cr",
                 valUsd: "$45.2B",
                 horizon: "74 Months",
@@ -857,7 +1115,7 @@ export default function LandingPage() {
                 desc: "Assumes continuous 18.2% enterprise customer cohort expansion, stable TSMC wafer yield allocation, and 75%+ gross margin durability."
               },
               bull: {
-                title: "Bull Expansion • Hyperscaler Compute Supercycle",
+                title: "Bull Expansion  Hyperscaler Compute Supercycle",
                 valInr: "₹5,28,462 Cr",
                 valUsd: "$62.8B",
                 horizon: "Infinite (FCF+)",
@@ -868,7 +1126,7 @@ export default function LandingPage() {
                 desc: "Models accelerated CoWoS-L packaging ramp to 45k wpm, sovereign AI datacenter procurement, and Blackwell ASP expansion."
               },
               bear: {
-                title: "Bear Contraction • Regulatory Density Caps & ASIC Substitution",
+                title: "Bear Contraction  Regulatory Density Caps & ASIC Substitution",
                 valInr: "₹2,64,231 Cr",
                 valUsd: "$31.4B",
                 horizon: "48 Months",
@@ -879,7 +1137,7 @@ export default function LandingPage() {
                 desc: "Tests strict US BIS export cap enforcement across Greater China SKUs and internal custom silicon displacement (TPU / Trainium / MTIA)."
               },
               stress: {
-                title: "Severe Stress Shock • Sole-Source Foundry Interruption",
+                title: "Severe Stress Shock  Sole-Source Foundry Interruption",
                 valInr: "₹1,66,617 Cr",
                 valUsd: "$19.8B",
                 horizon: "32 Months",
@@ -892,45 +1150,45 @@ export default function LandingPage() {
             };
             const current = profiles[activeScenario] || profiles.base;
             return (
-              <div key={activeScenario} className="mb-6 p-5 rounded-lg bg-white border border-[#D6D0C3] shadow-xs space-y-4 animate-fadeIn">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D6D0C3] pb-3">
-                  <div className="space-y-0.5">
-                    <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold tracking-wider">
+              <div key={activeScenario} className="mb-8 p-8 rounded-2xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] space-y-6 animate-fadeIn">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE6DE] pb-4">
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-mono uppercase text-[#4F46E5] font-semibold tracking-widest">
                       Active Stress Test Model
                     </div>
-                    <div className="text-base font-serif font-bold text-[#172B27]">
+                    <div className="text-xl sm:text-2xl font-serif text-[#111815] font-normal">
                       {current.title}
                     </div>
                   </div>
-                  <div className="px-3 py-1 rounded bg-[#172B27]/10 border border-[#172B27]/20 text-[#172B27] text-xs font-mono font-semibold">
+                  <div className="px-4 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#4F46E5] text-xs font-mono font-semibold">
                     {current.verdict}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
-                  <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] font-mono text-[#79756C] uppercase">Implied Valuation (INR)</div>
-                    <div className="text-lg font-serif font-bold text-[#172B27] mt-0.5">{current.valInr}</div>
-                    <div className="text-[10px] font-mono text-[#79756C] mt-0.5">{current.valUsd} USD equiv.</div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] font-mono text-[#6B726F] uppercase">Implied Valuation (INR)</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-1">{current.valInr}</div>
+                    <div className="text-[10px] font-mono text-[#6B726F] mt-0.5">{current.valUsd} USD equiv.</div>
                   </div>
-                  <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] font-mono text-[#79756C] uppercase">Cash Runway Horizon</div>
-                    <div className="text-lg font-serif font-bold text-[#172B27] mt-0.5">{current.horizon}</div>
-                    <div className="text-[10px] font-mono text-[#264D3B] mt-0.5">SEC 10-K Cash Assets</div>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] font-mono text-[#6B726F] uppercase">Cash Runway Horizon</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-1">{current.horizon}</div>
+                    <div className="text-[10px] font-mono text-[#4F46E5] mt-0.5 font-semibold">SEC 10-K Cash Assets</div>
                   </div>
-                  <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] font-mono text-[#79756C] uppercase">Gross Margin Profile</div>
-                    <div className="text-lg font-serif font-bold text-[#172B27] mt-0.5">{current.gm}</div>
-                    <div className="text-[10px] font-mono text-[#79756C] mt-0.5">Cost of Rev Audited</div>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] font-mono text-[#6B726F] uppercase">Gross Margin Profile</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-1">{current.gm}</div>
+                    <div className="text-[10px] font-mono text-[#6B726F] mt-0.5">Cost of Rev Audited</div>
                   </div>
-                  <div className="p-3 rounded bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-[10px] font-mono text-[#79756C] uppercase">Discount Rate (WACC)</div>
-                    <div className="text-lg font-serif font-bold text-[#172B27] mt-0.5">{current.wacc}</div>
-                    <div className="text-[10px] font-mono text-[#79756C] mt-0.5">{current.fcf} FCF Conv.</div>
+                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
+                    <div className="text-[10px] font-mono text-[#6B726F] uppercase">Discount Rate (WACC)</div>
+                    <div className="text-xl font-serif font-bold text-[#111815] mt-1">{current.wacc}</div>
+                    <div className="text-[10px] font-mono text-[#6B726F] mt-0.5">{current.fcf} FCF Conv.</div>
                   </div>
                 </div>
 
-                <p className="text-xs text-[#5C5850] leading-relaxed pt-2 border-t border-[#D6D0C3]/60 italic font-serif">
+                <p className="text-sm text-[#555E59] leading-relaxed pt-2 border-t border-[#EAE6DE] italic font-serif">
                   "{current.desc}"
                 </p>
               </div>
@@ -938,118 +1196,121 @@ export default function LandingPage() {
           })()}
 
           {/* Full Scenario Comparative Datagrid */}
-          <div className="p-4 sm:p-6 rounded-[4px] border border-[#D6D0C3] bg-white overflow-x-auto text-xs font-mono shadow-xs">
+          <div className="p-6 sm:p-8 rounded-2xl border border-[#EAE6DE] bg-white overflow-x-auto text-xs font-mono shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
             <table className="w-full text-left min-w-[580px]">
               <thead>
-                <tr className="border-b border-[#D6D0C3] text-[#79756C] text-[10px] uppercase">
-                  <th className="pb-2.5 px-3">Valuation & Solvency Metric</th>
-                  <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "base" ? "bg-[#172B27]/10 text-[#172B27] font-bold" : ""}`}>
-                    Base Case {activeScenario === "base" ? "• Active" : ""}
+                <tr className="border-b border-[#EAE6DE] text-[#6B726F] text-[10px] uppercase tracking-wider">
+                  <th className="pb-3 px-3">Valuation &amp; Solvency Metric</th>
+                  <th className={`pb-3 px-3 rounded-t-lg ${activeScenario === "base" ? "bg-[#EEF2FF] text-[#4F46E5] font-bold" : ""}`}>
+                    Base Case {activeScenario === "base" ? " Active" : ""}
                   </th>
-                  <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bull" ? "bg-[#172B27]/10 text-[#172B27] font-bold" : ""}`}>
-                    Bull Case {activeScenario === "bull" ? "• Active" : ""}
+                  <th className={`pb-3 px-3 rounded-t-lg ${activeScenario === "bull" ? "bg-[#EEF2FF] text-[#4F46E5] font-bold" : ""}`}>
+                    Bull Case {activeScenario === "bull" ? " Active" : ""}
                   </th>
-                  <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "bear" ? "bg-[#172B27]/10 text-[#172B27] font-bold" : ""}`}>
-                    Bear Case {activeScenario === "bear" ? "• Active" : ""}
+                  <th className={`pb-3 px-3 rounded-t-lg ${activeScenario === "bear" ? "bg-[#EEF2FF] text-[#4F46E5] font-bold" : ""}`}>
+                    Bear Case {activeScenario === "bear" ? " Active" : ""}
                   </th>
-                  <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "stress" ? "bg-[#172B27]/10 text-[#172B27] font-bold" : ""}`}>
-                    Stress Shock {activeScenario === "stress" ? "• Active" : ""}
+                  <th className={`pb-3 px-3 rounded-t-lg ${activeScenario === "stress" ? "bg-[#EEF2FF] text-[#4F46E5] font-bold" : ""}`}>
+                    Stress Shock {activeScenario === "stress" ? " Active" : ""}
                   </th>
-                  <th className="pb-2.5 px-3">Verification Source</th>
+                  <th className="pb-3 px-3">Verification Source</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D6D0C3]/60 text-[#303633]">
+              <tbody className="divide-y divide-[#EAE6DE] text-[#111815]">
                 <tr>
-                  <td className="py-3 px-3 font-bold font-serif text-[#172B27]">Implied Enterprise Valuation (INR)</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : "font-medium"}`}>
-                    ₹3,80,358 Cr <span className="text-[10px] text-[#79756C]">($45.2B)</span>
+                  <td className="py-3.5 px-3 font-serif font-bold text-sm text-[#111815]">Implied Enterprise Valuation (INR)</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#EEF2FF] font-bold text-[#111815]" : "font-medium"}`}>
+                    ₹3,80,358 Cr <span className="text-[10px] text-[#6B726F]">($45.2B)</span>
                   </td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#264D3B]" : "text-[#264D3B]"}`}>
-                    ₹5,28,462 Cr <span className="text-[10px] text-[#79756C]">($62.8B)</span>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#EEF2FF] font-bold text-[#4F46E5]" : "text-[#4F46E5]"}`}>
+                    ₹5,28,462 Cr <span className="text-[10px] text-[#6B726F]">($62.8B)</span>
                   </td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#94671A]" : "text-[#94671A]"}`}>
-                    ₹2,64,231 Cr <span className="text-[10px] text-[#79756C]">($31.4B)</span>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#EEF2FF] font-bold text-[#D97706]" : "text-[#D97706]"}`}>
+                    ₹2,64,231 Cr <span className="text-[10px] text-[#6B726F]">($31.4B)</span>
                   </td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#8B2834]" : "text-[#8B2834]"}`}>
-                    ₹1,66,617 Cr <span className="text-[10px] text-[#79756C]">($19.8B)</span>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#EEF2FF] font-bold text-[#DC2626]" : "text-[#DC2626]"}`}>
+                    ₹1,66,617 Cr <span className="text-[10px] text-[#6B726F]">($19.8B)</span>
                   </td>
-                  <td className="py-3 px-3 text-[#79756C]">DuckDB DCF (RBI Benchmark 84.15)</td>
+                  <td className="py-3.5 px-3 text-[#6B726F]">DuckDB DCF (RBI Benchmark 84.15)</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-bold font-serif text-[#172B27]">Cash Runway Horizon</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>74 Months</td>
-                  <td className={`py-3 px-3 ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#264D3B]" : "text-[#264D3B]"}`}>Infinite (FCF+)</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>48 Months</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#8B2834]" : ""}`}>32 Months</td>
-                  <td className="py-3 px-3 text-[#79756C]">SEC 10-K Cash + ST Inv</td>
+                  <td className="py-3.5 px-3 font-serif font-bold text-sm text-[#111815]">Cash Runway Horizon</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>74 Months</td>
+                  <td className={`py-3.5 px-3 ${activeScenario === "bull" ? "bg-[#EEF2FF] font-bold text-[#4F46E5]" : "text-[#4F46E5]"}`}>Infinite (FCF+)</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>48 Months</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#EEF2FF] font-bold text-[#DC2626]" : ""}`}>32 Months</td>
+                  <td className="py-3.5 px-3 text-[#6B726F]">SEC 10-K Cash + ST Inv</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-bold font-serif text-[#172B27]">Top-20 Client Concentration</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>54.0%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>42.0%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>62.0%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>71.0%</td>
-                  <td className="py-3 px-3 text-[#79756C]">Segment Revenue Reporting</td>
+                  <td className="py-3.5 px-3 font-serif font-bold text-sm text-[#111815]">Top-20 Client Concentration</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>54.0%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>42.0%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>62.0%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>71.0%</td>
+                  <td className="py-3.5 px-3 text-[#6B726F]">Segment Revenue Reporting</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-bold font-serif text-[#172B27]">Gross Margin Stability</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>79.5%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>82.0%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>74.0%</td>
-                  <td className={`py-3 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#172B27]/10 font-bold text-[#172B27]" : ""}`}>68.0%</td>
-                  <td className="py-3 px-3 text-[#79756C]">Audited Cost of Revenue</td>
+                  <td className="py-3.5 px-3 font-serif font-bold text-sm text-[#111815]">Gross Margin Stability</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "base" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>79.5%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bull" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>82.0%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "bear" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>74.0%</td>
+                  <td className={`py-3.5 px-3 tabular-nums ${activeScenario === "stress" ? "bg-[#EEF2FF] font-bold text-[#111815]" : ""}`}>68.0%</td>
+                  <td className="py-3.5 px-3 text-[#6B726F]">Audited Cost of Revenue</td>
                 </tr>
               </tbody>
             </table>
-            <div className="mt-4 pt-3 border-t border-[#D6D0C3]/60 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#79756C]">
+            <div className="mt-5 pt-3 border-t border-[#EAE6DE] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#6B726F]">
               <span>* All valuations presented in INR under Indian Numbering System standards (₹ Lakh, ₹ Crore, ₹ Lakh Crore) at 1 USD = ₹84.15 benchmark exchange rate.</span>
-              <span className="font-semibold text-[#172B27]">Deterministic DuckDB OLAP Engine</span>
+              <span className="font-semibold text-[#4F46E5]">Deterministic DuckDB OLAP Engine</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 5: ENTERPRISE USE CASES
+          SECTION 6: ENTERPRISE USE CASES
          ========================================================================= */}
-      <section className="py-20 border-t border-[#D6D0C3] bg-white">
+      <section className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Operational Domains</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              Engineered for capital allocators, forensic teams, and sovereign strategists.
+          <div className="max-w-3xl mb-14">
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1.5px] bg-[#4F46E5]"></span>
+              <span className="text-xs font-mono uppercase text-[#4F46E5] tracking-[0.22em] font-semibold">Operational Mandates</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4">
+              Engineered for capital allocators, forensic teams, and <span className="text-[#4F46E5] italic">sovereign strategists.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] space-y-2 shadow-xs">
-              <span className="text-[10px] font-mono text-[#172B27] uppercase font-semibold">Institutional Capital</span>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Long/Short Equity Due Diligence</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] transition-all">
+              <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Institutional Capital</span>
+              <h3 className="text-lg font-serif text-[#111815] font-normal">Long/Short Equity</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Test long theses against adversarial forensic red-teams before establishing multi-hundred-million-dollar positions.
               </p>
             </div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] space-y-2 shadow-xs">
-              <span className="text-[10px] font-mono text-[#526C60] uppercase font-semibold">Corporate Strategy</span>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">M&A Cross-Examination</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] transition-all">
+              <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Corporate Strategy</span>
+              <h3 className="text-lg font-serif text-[#111815] font-normal">M&amp;A Cross-Exam</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Audit integration friction, regulatory antitrust exposure, and true customer concentration prior to binding acquisition bids.
               </p>
             </div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] space-y-2 shadow-xs">
-              <span className="text-[10px] font-mono text-[#94671A] uppercase font-semibold">Forensic Accounting</span>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Short-Seller Investigation</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] transition-all">
+              <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Forensic Accounting</span>
+              <h3 className="text-lg font-serif text-[#111815] font-normal">Short-Seller Audit</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Probe circular transactions, off-balance-sheet commitments, and aggressive revenue recognition patterns across subsidiaries.
               </p>
             </div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] space-y-2 shadow-xs">
-              <span className="text-[10px] font-mono text-[#A47B48] uppercase font-semibold">Sovereign & Defense</span>
-              <h3 className="text-sm font-serif font-bold text-[#172B27]">Supply Chain Integrity</h3>
-              <p className="text-[#5C5850] leading-relaxed">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-[#4F46E5] transition-all">
+              <span className="text-[10px] font-mono text-[#4F46E5] uppercase tracking-wider font-semibold">Sovereign &amp; Defense</span>
+              <h3 className="text-lg font-serif text-[#111815] font-normal">Supply Chain Moat</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Verify defense contractor software supply chains, foreign beneficial ownership, and export control adherence.
               </p>
             </div>
@@ -1058,44 +1319,47 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 6: ARCHITECTURE & SECURITY
+          SECTION 7: ARCHITECTURE & SECURITY
          ========================================================================= */}
-      <section id="architecture" className="py-20 border-t border-[#D6D0C3] bg-[#F4F1E9]">
+      <section id="architecture" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-[#FBF9F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Production Architecture</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              Composable, air-gappable, and observable down to the microsecond.
+          <div className="max-w-3xl mb-14">
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1.5px] bg-[#4F46E5]"></span>
+              <span className="text-xs font-mono uppercase text-[#4F46E5] tracking-[0.22em] font-semibold">Production Architecture</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4">
+              Composable, air-gappable, and observable down to the <span className="text-[#4F46E5] italic">microsecond.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2 shadow-xs">
-              <div className="flex items-center space-x-2 text-[#172B27]">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs">
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Server className="w-4 h-4" />
-                <h3 className="font-mono font-bold uppercase text-[11px]">In-Process OLAP & Storage</h3>
               </div>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="font-serif text-lg text-[#111815] font-normal">In-Process DuckDB OLAP</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 DuckDB embedded analytics engine executing deterministic multi-scenario matrix evaluations in &lt;2ms with zero external daemon dependencies.
               </p>
             </div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2 shadow-xs">
-              <div className="flex items-center space-x-2 text-[#526C60]">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs">
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Cpu className="w-4 h-4" />
-                <h3 className="font-mono font-bold uppercase text-[11px]">Multi-Agent Orchestrator</h3>
               </div>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="font-serif text-lg text-[#111815] font-normal">Multi-Agent State Machine</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Asynchronous state machine with event streaming over SSE, sequence numbers, Last-Event-ID reconnection, and persistent SQLite/PostgreSQL storage.
               </p>
             </div>
 
-            <div className="p-5 rounded-[4px] border border-[#D6D0C3] bg-white space-y-2 shadow-xs">
-              <div className="flex items-center space-x-2 text-[#A47B48]">
+            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-white space-y-3 shadow-xs">
+              <div className="w-9 h-9 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5]">
                 <Lock className="w-4 h-4" />
-                <h3 className="font-mono font-bold uppercase text-[11px]">Tenant Isolation & Security</h3>
               </div>
-              <p className="text-[#5C5850] leading-relaxed">
+              <h3 className="font-serif text-lg text-[#111815] font-normal">Tenant Isolation &amp; Security</h3>
+              <p className="text-[#555E59] leading-relaxed text-xs">
                 Organization-scoped authorization, RBAC seat allocation, PBKDF2 cryptographic password hashing, and zero training retention data pipelines.
               </p>
             </div>
@@ -1104,121 +1368,125 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 7: INSTITUTIONAL TIERS
+          SECTION 8: INSTITUTIONAL TIERS
          ========================================================================= */}
-      <section id="tiers" className="py-20 border-t border-[#D6D0C3] bg-white">
+      <section id="tiers" className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[10px] font-mono uppercase text-[#A47B48] tracking-wider font-semibold">Deployment Models</span>
-            <h2 className="text-3xl font-serif font-bold text-[#172B27] mt-1 mb-3">
-              Institutional seats and sovereign enterprise infrastructure.
+          <div className="max-w-3xl mb-14">
+            <div className="inline-flex items-center space-x-2 mb-3">
+              <span className="w-5 h-[1.5px] bg-[#4F46E5]"></span>
+              <span className="text-xs font-mono uppercase text-[#4F46E5] tracking-[0.22em] font-semibold">Deployment Models</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-serif text-[#111815] font-normal tracking-tight mb-4">
+              Institutional seats and sovereign enterprise <span className="text-[#4F46E5] italic">infrastructure.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
             {/* Tier 1 */}
-            <div className="p-6 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] flex flex-col justify-between space-y-6 shadow-xs">
-              <div className="space-y-4">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-[3px] bg-white text-[#172B27] border border-[#D6D0C3]">
+            <div className="p-8 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] flex flex-col justify-between space-y-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:border-[#4F46E5] transition-all">
+              <div className="space-y-5">
+                <span className="text-[10px] font-mono uppercase px-3 py-1 rounded-full bg-white text-[#4F46E5] border border-[#EAE6DE] font-semibold">
                   PROFESSIONAL SEAT
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#172B27]">Principal Analyst</h3>
-                <p className="text-[#5C5850] leading-relaxed">
+                <h3 className="text-2xl font-serif font-normal text-[#111815]">Principal Analyst</h3>
+                <p className="text-[#555E59] leading-relaxed text-xs">
                   Single-investigator workstation for equity research analysts and independent forensic specialists.
                 </p>
-                <div className="space-y-2 text-[#303633] pt-2 border-t border-[#D6D0C3]">
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                <div className="space-y-3 text-[#111815] pt-3 border-t border-[#EAE6DE]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>6 Active Autonomous Specialists</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>Living Knowledge Graph (Dual-Engine)</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>DuckDB Financial Modeling</span>
                   </div>
                 </div>
               </div>
               <Link 
                 href="/app"
-                className="w-full py-2.5 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium text-center transition-colors shadow-xs"
+                className="w-full py-3 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FBF9F4] text-[#111815] font-mono uppercase tracking-wider text-center transition-all text-xs font-semibold shadow-xs"
               >
-                Provision Analyst Seat
+                Provision Analyst Seat ↗
               </Link>
             </div>
 
-            {/* Tier 2: Recommended */}
-            <div className="p-6 rounded-[4px] border-2 border-[#172B27] bg-[#F4F1E9] flex flex-col justify-between space-y-6 relative shadow-md">
-              <div className="absolute -top-3 left-6 px-2.5 py-0.5 rounded-[3px] bg-[#172B27] text-white font-mono text-[9px] uppercase tracking-wider">
-                Primary Institutional Tier
+            {/* Tier 2: Recommended (Oxio Signature Card Style) */}
+            <div className="p-8 rounded-2xl border-2 border-[#4F46E5] bg-white flex flex-col justify-between space-y-8 relative shadow-[0_8px_32px_rgba(45,106,79,0.08)]">
+              <div className="absolute -top-3.5 left-8 px-3.5 py-1 rounded-full bg-[#4F46E5] text-white font-mono text-[10px] uppercase tracking-widest font-semibold flex items-center space-x-1.5 shadow-xs">
+                <span>ðŸ‘‘</span>
+                <span>SIGNATURE INSTITUTIONAL</span>
               </div>
-              <div className="space-y-4 pt-1">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-[3px] bg-[#172B27] text-white">
+              <div className="space-y-5 pt-2">
+                <span className="text-[10px] font-mono uppercase px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold">
                   INSTITUTIONAL GROUP
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#172B27]">Investment Committee</h3>
-                <p className="text-[#5C5850] leading-relaxed">
-                  Multi-seat collaborative deployment for fund investment committees, strategy groups, and M&A deal teams.
+                <h3 className="text-2xl font-serif font-normal text-[#111815]">Investment Committee</h3>
+                <p className="text-[#555E59] leading-relaxed text-xs">
+                  Multi-seat collaborative deployment for fund investment committees, strategy groups, and M&amp;A deal teams.
                 </p>
-                <div className="space-y-2 text-[#303633] pt-2 border-t border-[#D6D0C3]">
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                <div className="space-y-3 text-[#111815] pt-3 border-t border-[#EAE6DE]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>14+ Specialist Society with Plenary Surveys</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>God-View Mid-Stream Interventions</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>Real-Time SSE Event Broadcasting</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>Official Adjudication Dossier Export</span>
                   </div>
                 </div>
               </div>
               <Link 
                 href="/app"
-                className="w-full py-2.5 rounded-[4px] bg-[#172B27] hover:bg-[#233F3A] text-white font-medium text-center transition-colors shadow-xs"
+                className="w-full py-3 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white font-mono uppercase tracking-wider text-center transition-all text-xs font-semibold shadow-xs"
               >
-                Launch Institutional Trial
+                Launch Institutional Trial ↗
               </Link>
             </div>
 
             {/* Tier 3 */}
-            <div className="p-6 rounded-[4px] border border-[#D6D0C3] bg-[#F4F1E9] flex flex-col justify-between space-y-6 shadow-xs">
-              <div className="space-y-4">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-[3px] bg-white text-[#172B27] border border-[#D6D0C3]">
+            <div className="p-8 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] flex flex-col justify-between space-y-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:border-[#4F46E5] transition-all">
+              <div className="space-y-5">
+                <span className="text-[10px] font-mono uppercase px-3 py-1 rounded-full bg-white text-[#4F46E5] border border-[#EAE6DE] font-semibold">
                   SOVEREIGN / DEFENSE
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#172B27]">Air-Gapped Enterprise</h3>
-                <p className="text-[#5C5850] leading-relaxed">
+                <h3 className="text-2xl font-serif font-normal text-[#111815]">Air-Gapped Enterprise</h3>
+                <p className="text-[#555E59] leading-relaxed text-xs">
                   Self-hosted on-premise sovereign cloud deployment for defense intelligence and regulated financial infrastructure.
                 </p>
-                <div className="space-y-2 text-[#303633] pt-2 border-t border-[#D6D0C3]">
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                <div className="space-y-3 text-[#111815] pt-3 border-t border-[#EAE6DE]">
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>100% Air-Gapped / IL-6 Architecture</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>Custom On-Premises LLM Integration</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#264D3B]" />
+                  <div className="flex items-center space-x-2.5">
+                    <Check className="w-4 h-4 text-[#4F46E5]" />
                     <span>Dedicated Technical Advisory SLA</span>
                   </div>
                 </div>
               </div>
               <Link 
                 href="/app"
-                className="w-full py-2.5 rounded-[4px] border border-[#D6D0C3] bg-white hover:bg-[#E8E3D7] text-[#172B27] font-medium text-center transition-colors shadow-xs"
+                className="w-full py-3 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FBF9F4] text-[#111815] font-mono uppercase tracking-wider text-center transition-all text-xs font-semibold shadow-xs"
               >
-                Inquire Sovereign Deployment
+                Inquire Sovereign Deployment ↗
               </Link>
             </div>
           </div>
@@ -1226,61 +1494,77 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          FINAL CALL TO ACTION & EDITORIAL FOOTER
+          FINAL CALL TO ACTION & BRAND FOOTER (Matching Studio Video Contrast)
          ========================================================================= */}
-      <section className="py-24 border-t border-[#D6D0C3] bg-[#172B27] text-[#F4F1E9] relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
-          <span className="text-[10px] font-mono uppercase px-3 py-1 rounded-[3px] border border-[#A47B48]/50 bg-[#233F3A] text-[#A47B48]">
-            READY FOR DEPLOYMENT
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-serif font-bold text-white">
-            Experience company intelligence as it should be.
+      <section className="py-28 border-t border-[#EAE6DE] bg-[#FBF9F4] text-[#111815] relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7 relative z-10">
+          <div className="inline-flex items-center space-x-2">
+            <span className="w-5 h-[1px] bg-[#111815]"></span>
+            <span className="text-[11px] font-sans uppercase px-3.5 py-1.5 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-semibold tracking-widest">
+              DEPLOYMENT READINESS
+            </span>
+          </div>
+          <h2 className="text-5xl sm:text-7xl font-serif text-[#111815] font-normal tracking-tight leading-tight">
+            Experience corporate intelligence <span className="text-[#4F46E5] italic">as it should be.</span>
           </h2>
-          <p className="text-sm text-[#D6D0C3] max-w-xl mx-auto leading-relaxed">
+          <p className="text-base text-[#555E59] max-w-xl mx-auto leading-relaxed">
             Run your first autonomous investigation in under two minutes. Access live corporate knowledge graphs, specialist debates, and deterministic financial valuations.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link 
               href="/app"
-              className="px-6 py-3 rounded-[4px] bg-[#A47B48] hover:bg-[#8F6B3E] text-white text-xs font-medium transition-colors shadow-xs flex items-center space-x-2"
+              className="px-8 py-3.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white text-xs font-sans tracking-normal font-medium transition-all shadow-sm flex items-center space-x-2 group"
             >
-              <span>Launch Custom Workspace</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Launch workspace</span>
+              <span className="text-sm leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </Link>
             <Link 
               href="/demo"
-              className="px-6 py-3 rounded-[4px] border border-[#D6D0C3]/40 hover:bg-[#233F3A] text-[#F4F1E9] text-xs font-medium transition-colors"
+              className="px-8 py-3.5 rounded-full border border-[#D5CFBF] bg-white hover:bg-[#FAF8F5] text-[#111815] text-xs font-sans tracking-normal font-medium transition-all shadow-sm flex items-center space-x-2 group"
             >
-              Explore Flagship Demo
+              <span>Explore flagship demo</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#4F46E5] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Professional Editorial Footer */}
-      <footer className="border-t border-[#233F3A] bg-[#101F1C] py-12 px-4 sm:px-6 lg:px-8 text-xs text-[#B8B0A0]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center space-x-3">
-            <div className="w-5 h-5 rounded-[3px] bg-[#233F3A] border border-[#A47B48]/40 flex items-center justify-center font-serif font-bold text-white text-[10px]">
-              M
+      {/* Dark Footer Contrast â€” inspired by bottom section of the reference video */}
+      <footer className="border-t border-[#1E293B] bg-[#0F172A] py-16 px-4 sm:px-6 lg:px-8 text-xs text-[#94A3B8] relative overflow-hidden">
+        {/* Giant Watermark Typography in dark section */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 font-serif text-[110px] sm:text-[180px] font-bold text-white/[0.03] select-none pointer-events-none leading-none whitespace-nowrap tracking-wider">
+          Meridian.
+        </div>
+
+        <div className="max-w-7xl mx-auto relative z-10 space-y-12">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#1E293B]">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 rounded-xl bg-white text-[#0F172A] flex items-center justify-center font-serif font-bold text-base">
+                M
+              </div>
+              <span className="font-serif text-xl font-bold tracking-tight text-white">
+                Meridian<span className="text-[#818CF8]">.</span>
+              </span>
             </div>
-            <span className="font-serif font-semibold text-xs tracking-wider uppercase text-white">
-              Meridian Intelligence Inc.
-            </span>
-            <span className="text-[10px] font-mono text-[#79756C]">
-              © 2026. All rights reserved.
-            </span>
+
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-sans tracking-normal text-[#94A3B8]">
+              <Link href="#process" className="hover:text-white transition-colors">Thesis</Link>
+              <Link href="#topology" className="hover:text-white transition-colors">Topology</Link>
+              <Link href="#graph" className="hover:text-white transition-colors">Graph</Link>
+              <Link href="#society" className="hover:text-white transition-colors">Specialists</Link>
+              <Link href="#provenance" className="hover:text-white transition-colors">Evidence</Link>
+              <Link href="#financials" className="hover:text-white transition-colors">Valuation</Link>
+              <Link href="/demo" className="hover:text-[#818CF8] transition-colors">Demo ↗</Link>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-[11px]">
-            <Link href="/demo" className="hover:text-white transition-colors">Flagship Demo</Link>
-            <Link href="/app" className="hover:text-white transition-colors">Custom Workspace</Link>
-            <span className="hover:text-white cursor-pointer">SEC 10-K Compliance</span>
-            <span className="hover:text-white cursor-pointer">Security Whitepaper</span>
-            <span className="flex items-center space-x-1.5 text-[#526C60]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#526C60]"></span>
-              <span>All Systems Operational</span>
-            </span>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-sans text-[#64748B]">
+            <p>
+              Meridian is an enterprise autonomous equity research and corporate intelligence platform.
+            </p>
+            <p>
+              Â© 2026 Meridian Intelligence Inc. · All rights reserved.
+            </p>
           </div>
         </div>
       </footer>

@@ -77,7 +77,7 @@ export const INSTITUTIONAL_CATEGORIES: Record<string, {
 }> = {
   target_entity: {
     label: "Subject Entity",
-    fill: "#172B27",
+    fill: "#0F172A",
     border: "#A47B48",
     text: "#FFFFFF",
     accent: "#A47B48",
@@ -86,33 +86,33 @@ export const INSTITUTIONAL_CATEGORIES: Record<string, {
   government_customer: {
     label: "Sovereign / Defense Customer",
     fill: "#303633",
-    border: "#172B27",
+    border: "#0F172A",
     text: "#F4F1E9",
-    accent: "#172B27",
+    accent: "#0F172A",
     description: "National security, intelligence, and defense procurement authorities"
   },
   defense_contract: {
     label: "Defense Program / Contract",
     fill: "#3D4642",
-    border: "#526C60",
+    border: "#64748B",
     text: "#F4F1E9",
-    accent: "#526C60",
+    accent: "#64748B",
     description: "Government military and modernization programs (TITAN, Maven, Army Vantage)"
   },
   cloud_infrastructure: {
     label: "Cloud & Sovereign Infra",
     fill: "#2D443B",
-    border: "#526C60",
+    border: "#64748B",
     text: "#F4F1E9",
-    accent: "#526C60",
+    accent: "#64748B",
     description: "Hyperscale cloud partners hosting classified sovereign compute"
   },
   commercial_customer: {
     label: "Commercial Enterprise Client",
-    fill: "#526C60",
-    border: "#172B27",
+    fill: "#64748B",
+    border: "#0F172A",
     text: "#FFFFFF",
-    accent: "#172B27",
+    accent: "#0F172A",
     description: "Fortune 500 enterprise customers deploying Foundry/AIP platforms"
   },
   core_platform: {
@@ -676,10 +676,10 @@ export default function LivingKnowledgeGraph({
           ctx.strokeStyle = "#A47B48";
           ctx.lineWidth = 2.4;
         } else if (isEdgeHovered) {
-          ctx.strokeStyle = "#526C60";
+          ctx.strokeStyle = "#64748B";
           ctx.lineWidth = 2.0;
         } else if (isIncident) {
-          ctx.strokeStyle = "#526C60";
+          ctx.strokeStyle = "#64748B";
           ctx.lineWidth = 1.6;
         } else {
           ctx.strokeStyle = "#D6D0C3";
@@ -711,7 +711,7 @@ export default function LivingKnowledgeGraph({
             ay - arrowLen * Math.sin(angle + Math.PI / 6)
           );
           ctx.closePath();
-          ctx.fillStyle = isEdgeSelected ? "#A47B48" : (isIncident ? "#526C60" : "#79756C");
+          ctx.fillStyle = isEdgeSelected ? "#A47B48" : (isIncident ? "#64748B" : "#79756C");
           ctx.fill();
         }
 
@@ -800,7 +800,7 @@ export default function LivingKnowledgeGraph({
         } else if (isHovered) {
           ctx.beginPath();
           ctx.arc(nx, ny, radius + 3, 0, Math.PI * 2);
-          ctx.strokeStyle = "#526C60";
+          ctx.strokeStyle = "#64748B";
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
@@ -875,9 +875,9 @@ export default function LivingKnowledgeGraph({
           );
 
           if (isSelected) {
-            ctx.fillStyle = "#172B27";
+            ctx.fillStyle = "#0F172A";
           } else if (isNeighbor) {
-            ctx.fillStyle = "#172B27";
+            ctx.fillStyle = "#0F172A";
           } else {
             ctx.fillStyle = "#303633";
           }
@@ -1136,8 +1136,8 @@ export default function LivingKnowledgeGraph({
       {/* Top-Left: Mode & Stats Indicator */}
       <div className="absolute top-3 left-3 md:left-[244px] z-20 flex items-center space-x-2 bg-white border border-[#D6D0C3] shadow-xs px-3 py-1.5 rounded-[4px] text-xs">
         <div className="flex items-center space-x-1.5 text-[#303633]">
-          <Network className="w-3.5 h-3.5 text-[#172B27]" />
-          <span className="font-serif font-bold text-[#172B27] hidden sm:inline">Living Knowledge Graph</span>
+          <Network className="w-3.5 h-3.5 text-[#0F172A]" />
+          <span className="font-serif font-bold text-[#0F172A] hidden sm:inline">Living Knowledge Graph</span>
         </div>
 
         <div className="h-3 w-px bg-[#D6D0C3]"></div>
@@ -1148,8 +1148,8 @@ export default function LivingKnowledgeGraph({
             onClick={() => setLayoutMode("force")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "force"
-                ? "bg-[#172B27] text-white font-medium"
-                : "text-[#79756C] hover:text-[#172B27]"
+                ? "bg-[#0F172A] text-white font-medium"
+                : "text-[#79756C] hover:text-[#0F172A]"
             }`}
           >
             Force
@@ -1158,8 +1158,8 @@ export default function LivingKnowledgeGraph({
             onClick={() => setLayoutMode("radial")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "radial"
-                ? "bg-[#172B27] text-white font-medium"
-                : "text-[#79756C] hover:text-[#172B27]"
+                ? "bg-[#0F172A] text-white font-medium"
+                : "text-[#79756C] hover:text-[#0F172A]"
             }`}
           >
             Radial
@@ -1168,8 +1168,8 @@ export default function LivingKnowledgeGraph({
             onClick={() => setLayoutMode("clustered")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "clustered"
-                ? "bg-[#172B27] text-white font-medium"
-                : "text-[#79756C] hover:text-[#172B27]"
+                ? "bg-[#0F172A] text-white font-medium"
+                : "text-[#79756C] hover:text-[#0F172A]"
             }`}
           >
             Clusters
@@ -1179,8 +1179,8 @@ export default function LivingKnowledgeGraph({
         <div className="h-3 w-px bg-[#D6D0C3] hidden md:block"></div>
 
         <div className="text-[10px] font-mono text-[#79756C] hidden md:flex items-center space-x-2">
-          <span>NODES: <strong className="text-[#172B27] font-sans">{rawNodes.length}</strong></span>
-          <span>LINKS: <strong className="text-[#172B27] font-sans">{rawEdges.length}</strong></span>
+          <span>NODES: <strong className="text-[#0F172A] font-sans">{rawNodes.length}</strong></span>
+          <span>LINKS: <strong className="text-[#0F172A] font-sans">{rawEdges.length}</strong></span>
           <span>ZOOM: <strong className="text-[#A47B48] font-sans">{(camera.zoom * 100).toFixed(0)}%</strong></span>
         </div>
       </div>
@@ -1189,15 +1189,15 @@ export default function LivingKnowledgeGraph({
       <div className="absolute top-3 right-3 z-20 flex items-center space-x-1 bg-white border border-[#D6D0C3] shadow-xs p-1 rounded-[4px]">
         <button
           onClick={() => fitToView()}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#172B27] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
           title="Fit Graph to View"
         >
-          <Maximize2 className="w-3.5 h-3.5 text-[#172B27]" />
+          <Maximize2 className="w-3.5 h-3.5 text-[#0F172A]" />
         </button>
 
         <button
           onClick={() => setCamera(prev => ({ ...prev, zoom: Math.min(2.4, prev.zoom * 1.15) }))}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#172B27] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
           title="Zoom In"
         >
           <ZoomIn className="w-3.5 h-3.5" />
@@ -1205,7 +1205,7 @@ export default function LivingKnowledgeGraph({
 
         <button
           onClick={() => setCamera(prev => ({ ...prev, zoom: Math.max(0.35, prev.zoom * 0.85) }))}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#172B27] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
           title="Zoom Out"
         >
           <ZoomOut className="w-3.5 h-3.5" />
@@ -1213,7 +1213,7 @@ export default function LivingKnowledgeGraph({
 
         <button
           onClick={resetView}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#172B27] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
           title="Center Camera View"
         >
           <Crosshair className="w-3.5 h-3.5" />
@@ -1224,7 +1224,7 @@ export default function LivingKnowledgeGraph({
         <button
           onClick={() => setIsSimulating(prev => !prev)}
           className={`p-1.5 rounded transition-colors cursor-pointer ${
-            isSimulating ? "text-[#526C60] hover:bg-[#F4F1E9]" : "text-[#79756C] hover:bg-[#F4F1E9]"
+            isSimulating ? "text-[#64748B] hover:bg-[#F4F1E9]" : "text-[#79756C] hover:bg-[#F4F1E9]"
           }`}
           title={isSimulating ? "Pause Physics Simulation" : "Resume Physics Simulation"}
         >
@@ -1264,13 +1264,13 @@ export default function LivingKnowledgeGraph({
           <div className="absolute top-12 left-3 z-20 flex items-center space-x-2 bg-white border border-[#D6D0C3] shadow-xs px-2.5 py-1 rounded-[4px] text-[11px] pointer-events-none">
             <span className="w-2 h-2 rounded-full bg-[#A47B48]"></span>
             <span className="text-[#79756C]">Focused:</span>
-            <span className="text-[#172B27] font-medium font-serif">{selectedNode.label}</span>
+            <span className="text-[#0F172A] font-medium font-serif">{selectedNode.label}</span>
           </div>
         )}
 
         {/* Bottom-Left: Refined Entity Types Legend */}
         <div className="absolute bottom-3 left-3 z-20 bg-white border border-[#D6D0C3] shadow-sm rounded-[4px] p-2.5 max-w-xs hidden md:block select-none">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-[#172B27] font-semibold mb-1.5 flex items-center justify-between border-b border-[#D6D0C3] pb-1">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#0F172A] font-semibold mb-1.5 flex items-center justify-between border-b border-[#D6D0C3] pb-1">
             <span>Entity Ontology</span>
             <span className="text-[#79756C] text-[9px] font-mono">{rawNodes.length} Nodes</span>
           </div>
@@ -1308,7 +1308,7 @@ export default function LivingKnowledgeGraph({
                 <div
                   key={n.id}
                   className={`absolute rounded-full pointer-events-none ${
-                    isSel ? "w-2 h-2 bg-[#A47B48] -ml-1 -mt-1 ring-1 ring-[#172B27]" : "w-1 h-1 bg-[#526C60] -ml-0.5 -mt-0.5"
+                    isSel ? "w-2 h-2 bg-[#A47B48] -ml-1 -mt-1 ring-1 ring-[#0F172A]" : "w-1 h-1 bg-[#64748B] -ml-0.5 -mt-0.5"
                   }`}
                   style={{ left: `${mx}px`, top: `${my}px` }}
                 />

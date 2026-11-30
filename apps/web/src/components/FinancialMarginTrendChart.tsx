@@ -34,7 +34,7 @@ export default function FinancialMarginTrendChart({
         backgroundColor: "#FFFFFF",
         borderColor: "#D6D0C3",
         borderWidth: 1,
-        textStyle: { color: "#172B27", fontSize: 11, fontFamily: "var(--font-mono, monospace)" },
+        textStyle: { color: "#0F172A", fontSize: 11, fontFamily: "var(--font-mono, monospace)" },
         extraCssText: "box-shadow: 0 4px 12px rgba(23, 43, 39, 0.08);"
       },
       legend: {
@@ -96,7 +96,7 @@ export default function FinancialMarginTrendChart({
           data: revenuesBillion,
           itemStyle: {
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: "#172B27" },
+              { offset: 0, color: "#0F172A" },
               { offset: 1, color: "#2E554C" }
             ]),
             borderRadius: [4, 4, 0, 0]
@@ -119,8 +119,8 @@ export default function FinancialMarginTrendChart({
           data: fcfMarginsPct,
           smooth: true,
           symbolSize: 7,
-          lineStyle: { width: 2.5, color: "#264D3B", type: "dashed" },
-          itemStyle: { color: "#264D3B" }
+          lineStyle: { width: 2.5, color: "#4F46E5", type: "dashed" },
+          itemStyle: { color: "#4F46E5" }
         }
       ]
     };
@@ -142,11 +142,11 @@ export default function FinancialMarginTrendChart({
           <span className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
             Deterministic Financial Time-Series
           </span>
-          <h3 className="text-sm font-serif font-bold text-[#172B27] mt-0.5">
+          <h3 className="text-sm font-serif font-bold text-[#0F172A] mt-0.5">
             Multi-Year Revenue Velocity & Structural Margin Expansion
           </h3>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#264D3B] border border-[#D6D0C3] font-semibold">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] font-semibold">
           GAAP DUAL-AXIS TREND
         </span>
       </div>

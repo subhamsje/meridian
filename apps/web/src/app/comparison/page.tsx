@@ -125,7 +125,7 @@ export default function ComparisonStudioPage() {
           <h1 className="text-sm font-semibold text-white tracking-tight">Multi-Company Comparison Studio</h1>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-emerald-400 bg-emerald-950/70 border border-emerald-800/60 px-2.5 py-0.5 rounded-full font-medium">
+          <span className="text-xs text-[#818CF8] bg-[#0F172A]/70 border border-[#818CF8]/30 px-2.5 py-0.5 rounded-full font-medium">
             Active Multi-Entity Grid
           </span>
         </div>
@@ -161,7 +161,7 @@ export default function ComparisonStudioPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl">
               <span className="text-xs text-zinc-400 block mb-1">Gross Margin Leader</span>
-              <span className="text-sm font-semibold text-emerald-400">{comparisonData.benchmarks.margin_leader}</span>
+              <span className="text-sm font-semibold text-[#818CF8]">{comparisonData.benchmarks.margin_leader}</span>
             </div>
             <div className="bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl">
               <span className="text-xs text-zinc-400 block mb-1">Highest Conviction Thesis</span>
@@ -236,7 +236,7 @@ export default function ComparisonStudioPage() {
                     <span>Investment Thesis</span>
                     <span className={`text-[10px] px-2 py-0.2 rounded font-medium uppercase ${
                       comp.investment_thesis.conviction === "high_conviction"
-                        ? "bg-emerald-950 text-emerald-400 border border-emerald-800/50"
+                        ? "bg-[#0F172A] text-[#818CF8] border border-[#818CF8]/30"
                         : "bg-amber-950 text-amber-400 border border-amber-800/50"
                     }`}>
                       {comp.investment_thesis.conviction}

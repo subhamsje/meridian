@@ -40,7 +40,7 @@ const GRAPH_NODES: NodeData[] = [
     category: "subject",
     icon: Building2,
     color: "#F4F1E9",
-    bg: "#172B27",
+    bg: "#0F172A",
     border: "#A47B48",
     details: "Target Enterprise · Audited SEC 10-K & Q3 Disclosures · FY2026 Capex Cycle",
     inrValuation: "₹2,68,43,950 Cr ($3.19T)",
@@ -53,9 +53,9 @@ const GRAPH_NODES: NodeData[] = [
     label: "Financial Disclosures",
     category: "input",
     icon: DollarSign,
-    color: "#172B27",
+    color: "#0F172A",
     bg: "#FFFFFF",
-    border: "#526C60",
+    border: "#64748B",
     details: "Audited Gross Margins (74.6%), Cash Runway (Infinite), FY25 Net Income ₹2,50,767 Cr",
     cx: 140,
     cy: 80
@@ -89,9 +89,9 @@ const GRAPH_NODES: NodeData[] = [
     label: "CUDA & Blackwell HW",
     category: "input",
     icon: Cpu,
-    color: "#264D3B",
+    color: "#4F46E5",
     bg: "#FFFFFF",
-    border: "#264D3B",
+    border: "#4F46E5",
     details: "GB200 NVL72 Liquid-Cooled Rack Architecture & Proprietary CUDA Developer Ecosystem",
     cx: 400,
     cy: 70
@@ -101,9 +101,9 @@ const GRAPH_NODES: NodeData[] = [
     label: "Regulatory Filings",
     category: "input",
     icon: FileText,
-    color: "#172B27",
+    color: "#0F172A",
     bg: "#FFFFFF",
-    border: "#526C60",
+    border: "#64748B",
     details: "100% Primary Regulatory Ground Truth (SEC 10-K, 10-Q Notes, Form 8-K Exhibits)",
     cx: 400,
     cy: 370
@@ -115,7 +115,7 @@ const GRAPH_NODES: NodeData[] = [
     category: "phase",
     icon: Layers,
     color: "#FFFFFF",
-    bg: "#233F3A",
+    bg: "#1E293B",
     border: "#A47B48",
     details: "Financial, Forensic, Tech, Moat, Bull, and Bear Specialists Form Independent Hypotheses",
     cx: 640,
@@ -127,7 +127,7 @@ const GRAPH_NODES: NodeData[] = [
     category: "phase",
     icon: Scale,
     color: "#FFFFFF",
-    bg: "#172B27",
+    bg: "#0F172A",
     border: "#D6D0C3",
     details: "3-Round Falsification Protocol: Challenging Claims, Auditing Assumptions & Forcing Revisions",
     cx: 680,
@@ -170,12 +170,12 @@ export default function AnimatedRelationshipGraph() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#D6D0C3] gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-[#264D3B] animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
             <span className="text-[11px] font-mono uppercase text-[#A47B48] font-semibold tracking-wider">
               Autonomous Intelligence Topology
             </span>
           </div>
-          <h3 className="font-serif font-bold text-[#172B27] text-lg">
+          <h3 className="font-serif font-bold text-[#0F172A] text-lg">
             How MERIDIAN Transforms Raw Disclosures into Adjudicated Conviction
           </h3>
         </div>
@@ -185,7 +185,7 @@ export default function AnimatedRelationshipGraph() {
       </div>
 
       {/* Main SVG Animated Graph */}
-      <div className="relative w-full aspect-[16/9] max-h-[460px] bg-white/60 rounded-[3px] border border-[#D6D0C3]/60 mt-4 overflow-hidden">
+      <div className="relative w-full min-h-[480px] sm:min-h-[520px] bg-white/60 rounded-[3px] border border-[#D6D0C3]/60 mt-4 overflow-hidden flex flex-col justify-between">
         {/* Subtle Background Coordinate Grid */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20">
           <defs>
@@ -196,7 +196,8 @@ export default function AnimatedRelationshipGraph() {
           <rect width="100%" height="100%" fill="url(#graphGrid)" />
         </svg>
 
-        <svg viewBox="0 0 820 450" className="w-full h-full select-none">
+        <div className="w-full flex-1 min-h-[380px] relative">
+          <svg viewBox="0 0 820 420" preserveAspectRatio="xMidYMid meet" className="w-full h-full select-none">
           {/* Animated Edge Lines */}
           <g>
             {GRAPH_EDGES.map((edge, i) => {
@@ -218,7 +219,7 @@ export default function AnimatedRelationshipGraph() {
                     className="transition-colors duration-300"
                   />
                   {/* Animated Particle Moving along the edge */}
-                  <circle r="2.5" fill={isHighlighted ? "#A47B48" : "#526C60"}>
+                  <circle r="2.5" fill={isHighlighted ? "#A47B48" : "#64748B"}>
                     <animateMotion
                       path={`M ${src.cx} ${src.cy} L ${dst.cx} ${dst.cy}`}
                       dur={`${3 + (i % 3)}s`}
@@ -288,7 +289,7 @@ export default function AnimatedRelationshipGraph() {
                   y={isSubject ? 50 : 36}
                   textAnchor="middle"
                   className={`text-[10px] font-mono font-medium ${
-                    isSelected ? "font-bold fill-[#172B27]" : "fill-[#5C5850]"
+                    isSelected ? "font-bold fill-[#0F172A]" : "fill-[#5C5850]"
                   }`}
                 >
                   {node.label}
@@ -297,9 +298,10 @@ export default function AnimatedRelationshipGraph() {
             );
           })}
         </svg>
+        </div>
 
         {/* Selected Entity Context Pill (Progressive Inspection) */}
-        <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-xs border border-[#D6D0C3] rounded p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="mx-3 mb-3 bg-white/95 backdrop-blur-xs border border-[#D6D0C3] rounded p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs relative z-10">
           <div className="flex items-start sm:items-center space-x-3">
             <div 
               className="w-7 h-7 rounded flex items-center justify-center shrink-0 border"
@@ -309,9 +311,9 @@ export default function AnimatedRelationshipGraph() {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="font-serif font-bold text-[#172B27]">{selectedNode.label}</span>
+                <span className="font-serif font-bold text-[#0F172A]">{selectedNode.label}</span>
                 {selectedNode.inrValuation && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#172B27] text-[#F4F1E9]">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0F172A] text-[#F4F1E9]">
                     Valuation: {selectedNode.inrValuation}
                   </span>
                 )}
@@ -330,11 +332,11 @@ export default function AnimatedRelationshipGraph() {
       {/* 5-Step Pipeline Legend Bar */}
       <div className="mt-4 pt-3 border-t border-[#D6D0C3] grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono text-[#5C5850]">
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#172B27]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A]"></span>
           <span>1. Ingest Filings</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#526C60]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]"></span>
           <span>2. Specialist Research</span>
         </div>
         <div className="flex items-center space-x-1.5">
@@ -346,7 +348,7 @@ export default function AnimatedRelationshipGraph() {
           <span>4. Adversarial Debate</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#264D3B]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
           <span>5. Final Dossier</span>
         </div>
       </div>

@@ -167,13 +167,13 @@ export default function AgentInterviewDrawer({
       {/* Header */}
       <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-lg bg-[#172B27] flex items-center justify-center text-white font-serif font-bold text-lg shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-[#0F172A] flex items-center justify-center text-white font-serif font-bold text-lg shadow-sm">
             {agent.name.charAt(0)}
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-base font-serif font-bold text-[#172B27]">{agent.name}</h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#EAF2ED] text-[#264D3B]">
+              <h2 className="text-base font-serif font-bold text-[#0F172A]">{agent.name}</h2>
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#EEF2FF] text-[#4F46E5]">
                 {Math.round(agent.confidence * 100)}% CONFIDENCE
               </span>
             </div>
@@ -182,36 +182,46 @@ export default function AgentInterviewDrawer({
         </div>
         <button
           onClick={onClose}
-          className="p-2 rounded-lg text-[#79756C] hover:text-[#172B27] hover:bg-black/5 cursor-pointer transition-colors"
+          aria-label="Close interview drawer"
+          className="p-2 rounded-lg text-[#79756C] hover:text-[#0F172A] hover:bg-black/5 cursor-pointer transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#D6D0C3] bg-white text-xs font-mono">
+      <div className="flex border-b border-[#D6D0C3] bg-white text-xs font-mono" role="tablist" aria-label="Interview Drawer Tabs">
         <button
+          role="tab"
+          aria-selected={activeTab === "chat"}
+          aria-label="Interrogate one-on-one tab"
           onClick={() => setActiveTab("chat")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
-            activeTab === "chat" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
+            activeTab === "chat" ? "border-[#0F172A] text-[#0F172A] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#0F172A]"
           }`}
         >
           <MessageSquare className="w-4 h-4" />
           <span>Interrogate (1-on-1)</span>
         </button>
         <button
+          role="tab"
+          aria-selected={activeTab === "vault"}
+          aria-label={`Evidence Vault tab with ${filteredEvidence.length} items`}
           onClick={() => setActiveTab("vault")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
-            activeTab === "vault" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
+            activeTab === "vault" ? "border-[#0F172A] text-[#0F172A] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#0F172A]"
           }`}
         >
           <Database className="w-4 h-4" />
           <span>Evidence Vault ({filteredEvidence.length})</span>
         </button>
         <button
+          role="tab"
+          aria-selected={activeTab === "claims"}
+          aria-label={`Claims and Debates tab with ${agentClaims.length} items`}
           onClick={() => setActiveTab("claims")}
           className={`flex-1 py-3 px-4 flex items-center justify-center space-x-2 border-b-2 font-medium cursor-pointer transition-colors ${
-            activeTab === "claims" ? "border-[#172B27] text-[#172B27] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#172B27]"
+            activeTab === "claims" ? "border-[#0F172A] text-[#0F172A] bg-[#F4F1E9]/50" : "border-transparent text-[#79756C] hover:text-[#0F172A]"
           }`}
         >
           <Scale className="w-4 h-4" />
@@ -227,18 +237,18 @@ export default function AgentInterviewDrawer({
             {messages.length === 0 ? (
               <div className="p-8 text-center text-xs text-[#79756C] space-y-2">
                 <Sparkles className="w-6 h-6 mx-auto text-[#A47B48]" />
-                <p className="font-semibold text-[#172B27]">Direct Interactive Interrogation</p>
+                <p className="font-semibold text-[#0F172A]">Direct Interactive Interrogation</p>
                 <p>Interrogate {agent.name} on its methodology, accounting assumptions, or empirical findings.</p>
                 <div className="pt-3 flex flex-wrap justify-center gap-2">
                   <button
                     onClick={() => setInputPrompt("What evidence supports your primary risk hypothesis?")}
-                    className="px-2.5 py-1 rounded-full bg-white border border-[#D6D0C3] hover:border-[#172B27] text-[11px] text-[#303633] cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-white border border-[#D6D0C3] hover:border-[#0F172A] text-[11px] text-[#303633] cursor-pointer"
                   >
                     "What evidence supports your primary hypothesis?"
                   </button>
                   <button
                     onClick={() => setInputPrompt("Why did you challenge the customer concentration estimate?")}
-                    className="px-2.5 py-1 rounded-full bg-white border border-[#D6D0C3] hover:border-[#172B27] text-[11px] text-[#303633] cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-white border border-[#D6D0C3] hover:border-[#0F172A] text-[11px] text-[#303633] cursor-pointer"
                   >
                     "Why challenge customer concentration?"
                   </button>
@@ -256,8 +266,8 @@ export default function AgentInterviewDrawer({
                   <div
                     className={`max-w-[85%] p-3.5 rounded-xl text-xs leading-relaxed ${
                       m.sender === "user"
-                        ? "bg-[#172B27] text-white font-sans shadow-sm"
-                        : "bg-white border border-[#D6D0C3] text-[#172B27] font-serif shadow-xs"
+                        ? "bg-[#0F172A] text-white font-sans shadow-sm"
+                        : "bg-white border border-[#D6D0C3] text-[#0F172A] font-serif shadow-xs"
                     }`}
                   >
                     <div className="whitespace-pre-wrap">{m.content}</div>
@@ -267,7 +277,7 @@ export default function AgentInterviewDrawer({
                       <div className="mt-2.5 pt-2 border-t border-[#D6D0C3]/60 flex flex-wrap gap-1.5 font-mono text-[9px]">
                         <span className="text-[#A47B48] font-bold">CITATIONS:</span>
                         {m.supporting_evidence_ids.map(evId => (
-                          <span key={evId} className="px-1.5 py-0.5 rounded bg-[#EAF2ED] text-[#264D3B] font-semibold">
+                          <span key={evId} className="px-1.5 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-semibold">
                             SEC_EV_{evId.slice(0, 8)}
                           </span>
                         ))}
@@ -279,7 +289,7 @@ export default function AgentInterviewDrawer({
             )}
             {loading && (
               <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] p-2">
-                <span className="w-2 h-2 rounded-full bg-[#172B27] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#0F172A] animate-ping" />
                 <span>{agent.name} is evaluating contextual disclosures...</span>
               </div>
             )}
@@ -293,9 +303,9 @@ export default function AgentInterviewDrawer({
                   type="checkbox"
                   checked={directiveMode}
                   onChange={(e) => setDirectiveMode(e.target.checked)}
-                  className="rounded text-[#172B27] focus:ring-0"
+                  className="rounded text-[#0F172A] focus:ring-0"
                 />
-                <span className={directiveMode ? "text-[#172B27] font-bold" : ""}>
+                <span className={directiveMode ? "text-[#0F172A] font-bold" : ""}>
                   Targeted Research Directive Mode
                 </span>
               </label>
@@ -310,12 +320,13 @@ export default function AgentInterviewDrawer({
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
                 placeholder={directiveMode ? "Issue actionable research task (e.g. 'Audit inventory write-downs in Q2')..." : `Interrogate ${agent.name}...`}
-                className="flex-1 px-3 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#D6D0C3] text-xs text-[#172B27] focus:outline-none focus:border-[#172B27]"
+                className="flex-1 px-3 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#D6D0C3] text-xs text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
               />
               <button
                 type="submit"
                 disabled={loading || !inputPrompt.trim()}
-                className="px-4 py-2.5 rounded-lg bg-[#172B27] hover:bg-[#233F3A] text-white text-xs font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1 shadow-sm"
+                aria-label="Send interrogation message to specialist"
+                className="px-4 py-2.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium cursor-pointer disabled:opacity-50 flex items-center space-x-1 shadow-sm"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Send</span>
@@ -335,9 +346,9 @@ export default function AgentInterviewDrawer({
             <div key={ev.id || idx} className="p-3.5 rounded-lg bg-white border border-[#D6D0C3] space-y-2 shadow-xs">
               <div className="flex items-center justify-between text-[10px] font-mono">
                 <span className="font-bold text-[#A47B48]">{ev.location_reference || `Document Chunk #${idx + 1}`}</span>
-                <span className="px-2 py-0.5 rounded bg-[#EAF2ED] text-[#264D3B] font-semibold">VERIFIED SOURCE</span>
+                <span className="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-semibold">VERIFIED SOURCE</span>
               </div>
-              <p className="text-xs font-serif text-[#172B27] leading-relaxed p-2.5 rounded bg-[#F4F1E9]/60 border border-[#D6D0C3]/40">
+              <p className="text-xs font-serif text-[#0F172A] leading-relaxed p-2.5 rounded bg-[#F4F1E9]/60 border border-[#D6D0C3]/40">
                 "{ev.extracted_passage}"
               </p>
             </div>
@@ -354,12 +365,12 @@ export default function AgentInterviewDrawer({
           {agentClaims.map(c => (
             <div key={c.id} className="p-3.5 rounded-lg bg-white border border-[#D6D0C3] space-y-2 shadow-xs">
               <div className="flex items-center justify-between text-[10px] font-mono">
-                <span className="font-bold text-[#172B27]">CLAIM_{c.id.slice(0, 8)}</span>
-                <span className="px-2 py-0.5 rounded bg-[#F4F1E9] text-[#172B27] font-semibold uppercase">
+                <span className="font-bold text-[#0F172A]">CLAIM_{c.id.slice(0, 8)}</span>
+                <span className="px-2 py-0.5 rounded bg-[#F4F1E9] text-[#0F172A] font-semibold uppercase">
                   {c.adversarial_status || "PROPOSED"}
                 </span>
               </div>
-              <p className="text-xs font-sans text-[#172B27] font-medium leading-relaxed">
+              <p className="text-xs font-sans text-[#0F172A] font-medium leading-relaxed">
                 {c.statement}
               </p>
               <div className="text-[10px] font-mono text-[#79756C] flex items-center justify-between pt-1 border-t border-[#D6D0C3]/40">
