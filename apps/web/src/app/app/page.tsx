@@ -1361,15 +1361,23 @@ export default function WorkspaceApp() {
       <main className="flex-1 flex flex-col overflow-hidden bg-[#FBF9F4]">
         {invDetail ? (
           <>
-            {/* Header: Title, Live Counters & Playback Controls with Unified Glassmorphism */}
-            <header className="meridian-liquid-glass-light h-16 px-4 sm:px-8 flex items-center justify-between shrink-0 sticky top-0 z-40">
+            {/* Unified Topbar */}
+            <header className="bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 px-4 sm:px-8 flex items-center justify-between shrink-0 sticky top-0 z-40">
               <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
-                <button aria-label="Action button"
+                <button
                   onClick={() => setMobileSidebarOpen(true)}
-                  className="lg:hidden p-1.5 rounded-lg text-neutral hover:text-graphite glass-pill-light transition-colors cursor-pointer shrink-0"
+                  className="lg:hidden p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
                   aria-label="Toggle Navigation Drawer"
                 >
-                  <Menu className="w-5 h-5" />
+                  <Menu className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setSidebarCollapsed(prev => !prev)}
+                  className="hidden lg:inline-flex p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
+                  title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+                  aria-label="Toggle Desktop Sidebar"
+                >
+                  <Columns className="w-4 h-4" />
                 </button>
                 <div className="overflow-hidden">
                   <div className="flex items-center space-x-2">
