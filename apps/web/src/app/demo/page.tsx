@@ -977,7 +977,7 @@ export default function FlagshipDemoPage() {
             </div>
 
             {/* Editable Investigation Mandate Ledger */}
-            <div className="p-5 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] mb-8 shadow-xs">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#EAE6DE] shadow-[0_4px_24px_rgba(0,0,0,0.03)] mb-8 shadow-xs">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-sans uppercase text-neutral tracking-wider flex items-center space-x-2 font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5 text-forest" />

@@ -2397,7 +2397,7 @@ export default function WorkspaceApp() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {hypothesesData.map((h, i) => (
                           <div key={i} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
                             <div className="flex items-center justify-between text-xs font-sans">
@@ -2563,7 +2563,7 @@ export default function WorkspaceApp() {
                         </h3>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {anomaliesData.map((an, i) => (
                           <div key={i} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
                             <div className="flex items-center justify-between text-xs font-sans">
@@ -2910,7 +2910,7 @@ export default function WorkspaceApp() {
                       </div>
 
                       {/* Capital Structure & Solvency Indicators */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
                           <h3 className="text-xs font-sans uppercase text-forest font-semibold">
                             Balance Sheet Solvency & Leverage
