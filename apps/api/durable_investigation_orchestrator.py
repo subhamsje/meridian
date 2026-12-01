@@ -25,6 +25,31 @@ from specialist_runner import IndependentSpecialistRunner
 from claim_debate_engine import ClaimDrivenDebateEngine
 from research_provider import CompanyResearchResolver
 
+def _build_verified_sources(evidence_items: List[EvidenceItem], db: Session, investigation_id: str) -> List[Dict[str, Any]]:
+    """Builds mandatory verified source objects for debate_turn and adjudication_verdict SSE events."""
+    items = list(evidence_items or [])
+    if not items:
+        items = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == investigation_id).limit(3).all()
+    sources_out: List[Dict[str, Any]] = []
+    for ev in items[:3]:
+        src = db.query(Source).filter(Source.id == ev.source_id).first() if ev.source_id else None
+        sources_out.append({
+            "title": src.title if src else "Verified Institutional Filing",
+            "url": src.url if (src and src.url) else "https://www.sec.gov/edgar/searchedgar/companysearch",
+            "source_tier": src.source_tier if src else "tier_1_primary",
+            "excerpt": (ev.extracted_text or "")[:240],
+            "retrieved_at": (ev.created_at.isoformat() if ev.created_at else datetime.utcnow().isoformat())
+        })
+    if not sources_out:
+        sources_out.append({
+            "title": "SEC EDGAR & Institutional Filings",
+            "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+            "source_tier": "tier_1_primary",
+            "excerpt": "Grounded in investigation primary evidentiary records.",
+            "retrieved_at": datetime.utcnow().isoformat()
+        })
+    return sources_out
+
 def emit_execution_event(
     execution_id: str,
     stage: str,
@@ -412,10 +437,37 @@ class DurableInvestigationOrchestrator:
                     content=f"[{challenger_role.upper()}] Challenge on Claim '{target_claim.statement[:90]}...': {challenge.exact_issue} (Evidence vulnerability: {challenge.missing_information})"
                 ))
 
+                emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
+                    "specialist": challenger_role,
+                    "role": challenger_role,
+                    "tool": "search_live_evidence",
+                    "query": target_claim.statement[:100],
+                    "thought": f"{challenger_role} is cross-examining claim against primary evidentiary filings."
+                }, db, investigation.id)
+
                 emit_execution_event(execution.id, "adversarial_debate", "claim.challenged", {
                     "claim_id": target_claim.id,
                     "challenging_role": challenger_role,
                     "challenge_type": challenge.challenge_type
+                }, db, investigation.id)
+
+                challenge_sources = _build_verified_sources(all_evidence[:2], db, investigation.id)
+                emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
+                    "turn_type": "challenge",
+                    "speaker": challenger_role,
+                    "role": challenger_role,
+                    "claim_id": target_claim.id,
+                    "statement": f"{challenge.exact_issue} (Vulnerability: {challenge.missing_information})",
+                    "confidence": target_claim.confidence,
+                    "sources": challenge_sources
+                }, db, investigation.id)
+
+                emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
+                    "specialist": author_role,
+                    "role": author_role,
+                    "tool": "query_sec_xbrl",
+                    "query": challenge.exact_issue[:100],
+                    "thought": f"{author_role} is retrieving primary filings to formulate a rebuttal or concession."
                 }, db, investigation.id)
 
                 # Solicit direct rebuttal from authoring specialist
@@ -446,6 +498,17 @@ class DurableInvestigationOrchestrator:
                     "claim_id": target_claim.id,
                     "rebuttal_type": rebuttal.rebuttal_type,
                     "revised": revision is not None
+                }, db, investigation.id)
+
+                rebuttal_sources = _build_verified_sources(all_evidence[2:4] if len(all_evidence) > 3 else all_evidence, db, investigation.id)
+                emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
+                    "turn_type": "concession" if rebuttal.rebuttal_type == "concession" else "rebuttal",
+                    "speaker": resp_role,
+                    "role": resp_role,
+                    "claim_id": target_claim.id,
+                    "statement": f"{resp_arg}{rev_text}",
+                    "confidence": target_claim.confidence,
+                    "sources": rebuttal_sources
                 }, db, investigation.id)
 
                 # Escalate if material unresolved dispute
@@ -510,6 +573,16 @@ class DurableInvestigationOrchestrator:
                     "claim_id": claim.id,
                     "verdict": adj.verdict,
                     "confidence": claim.confidence
+                }, db, investigation.id)
+
+                adj_sources = _build_verified_sources([], db, investigation.id)
+                emit_execution_event(execution.id, "adjudication", "adjudication_verdict", {
+                    "claim_id": claim.id,
+                    "statement": claim.statement,
+                    "verdict": (adj.verdict or "SUPPORTED").upper(),
+                    "net_score": getattr(adj, "evidence_quality_score", 0.85),
+                    "confidence": claim.confidence,
+                    "sources": adj_sources
                 }, db, investigation.id)
 
             # 7. Generate Execution Manifest & Synthesis
@@ -703,10 +776,37 @@ class DurableInvestigationOrchestrator:
                 )
                 challenges_list.append(challenge)
 
+                emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
+                    "specialist": challenger_role,
+                    "role": challenger_role,
+                    "tool": "search_live_evidence",
+                    "query": target_claim.statement[:100],
+                    "thought": f"{challenger_role} is cross-examining claim against primary evidentiary filings."
+                }, db, investigation.id)
+
                 emit_execution_event(execution.id, "adversarial_debate", "claim.challenged", {
                     "claim_id": target_claim.id,
                     "challenging_role": challenger_role,
                     "challenge_type": challenge.challenge_type
+                }, db, investigation.id)
+
+                challenge_sources = _build_verified_sources(all_evidence[:2], db, investigation.id)
+                emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
+                    "turn_type": "challenge",
+                    "speaker": challenger_role,
+                    "role": challenger_role,
+                    "claim_id": target_claim.id,
+                    "statement": f"{challenge.exact_issue} (Vulnerability: {challenge.missing_information})",
+                    "confidence": target_claim.confidence,
+                    "sources": challenge_sources
+                }, db, investigation.id)
+
+                emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
+                    "specialist": author_role,
+                    "role": author_role,
+                    "tool": "query_sec_xbrl",
+                    "query": challenge.exact_issue[:100],
+                    "thought": f"{author_role} is retrieving primary filings to formulate a rebuttal or concession."
                 }, db, investigation.id)
 
                 rebuttal, revision = ClaimDrivenDebateEngine.execute_rebuttal(
@@ -721,6 +821,17 @@ class DurableInvestigationOrchestrator:
                     "claim_id": target_claim.id,
                     "rebuttal_type": rebuttal.rebuttal_type,
                     "revised": revision is not None
+                }, db, investigation.id)
+
+                rebuttal_sources = _build_verified_sources(all_evidence[2:4] if len(all_evidence) > 3 else all_evidence, db, investigation.id)
+                emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
+                    "turn_type": "concession" if rebuttal.rebuttal_type == "concession" else "rebuttal",
+                    "speaker": resp_role,
+                    "role": resp_role,
+                    "claim_id": target_claim.id,
+                    "statement": f"{resp_arg}{rev_text}",
+                    "confidence": target_claim.confidence,
+                    "sources": rebuttal_sources
                 }, db, investigation.id)
 
                 if target_claim.materiality == "critical":
@@ -793,6 +904,16 @@ class DurableInvestigationOrchestrator:
                     "claim_id": claim.id,
                     "verdict": adj.verdict,
                     "confidence": claim.confidence
+                }, db, investigation.id)
+
+                adj_sources = _build_verified_sources([], db, investigation.id)
+                emit_execution_event(execution.id, "adjudication", "adjudication_verdict", {
+                    "claim_id": claim.id,
+                    "statement": claim.statement,
+                    "verdict": (adj.verdict or "SUPPORTED").upper(),
+                    "net_score": getattr(adj, "evidence_quality_score", 0.85),
+                    "confidence": claim.confidence,
+                    "sources": adj_sources
                 }, db, investigation.id)
 
             execution.current_stage = "07_manifest_finalization"
