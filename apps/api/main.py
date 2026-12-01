@@ -946,6 +946,18 @@ def sanitize_claim_statement(stmt: str) -> str:
         stmt = stmt[:idx + len(qual)].strip()
     return stmt
 
+def enforce_debate_completed_gate(inv: Investigation, db: Session) -> None:
+    """Hard Debate-to-Report Execution Gate: blocks dossier generation until debate & adjudication finish."""
+    demo_org = db.query(Organization).filter(Organization.slug == "meridian-flagship-demo").first()
+    is_demo = bool(demo_org and inv.organization_id == demo_org.id)
+    if is_demo:
+        return
+    if (inv.status or "").lower() not in ("completed", "adjudicated"):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Debate and judicial adjudication have not completed yet (current status: {inv.status}). Report generation is locked until all debate rounds finish."
+        )
+
 @app.get("/api/v1/investigations/{id}/dossier")
 def get_investigation_dossier(
     id: str,
@@ -953,7 +965,14 @@ def get_investigation_dossier(
     db: Session = Depends(get_db)
 ):
     inv = get_authorized_investigation(id, org, db)
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
     interactions = db.query(AgentInteraction).filter(AgentInteraction.investigation_id == id).all()
     evidence_items = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
     if not evidence_items and inv.company_id:
@@ -1033,7 +1052,14 @@ def download_investigation_dossier_pdf(
         except Exception:
             raise HTTPException(status_code=401, detail="Could not validate credentials")
 
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
     interactions = db.query(AgentInteraction).filter(AgentInteraction.investigation_id == id).all()
     evidence_items = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
     if not evidence_items and inv.company_id:
@@ -2003,7 +2029,14 @@ def get_investigation_events(id: str, db: Session = Depends(get_db)):
     if not events:
         # Fallback synthetic seed events from existing interactions for telemetry audit drawer
         interactions = db.query(Interaction).filter(Interaction.investigation_id == id).all()
-        claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+        enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
         out = []
         seq = 1
         for c in claims[:3]:
@@ -2111,7 +2144,14 @@ def export_investigation_json(
         raise HTTPException(status_code=404, detail="Investigation not found")
 
     company = inv.company
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
     evidence = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
     manifest = db.query(ExecutionManifest).join(
         InvestigationExecution, ExecutionManifest.execution_id == InvestigationExecution.id
@@ -2176,7 +2216,14 @@ def export_investigation_csv(
     if not inv:
         raise HTTPException(status_code=404, detail="Investigation not found")
 
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
 
     output = io.StringIO()
     writer = csv.writer(output)
@@ -2226,7 +2273,14 @@ def export_investigation_markdown(
 
     company_name = inv.company.name if inv.company else "Target Enterprise"
     ticker = inv.company.ticker if inv.company and inv.company.ticker else "PRIVATE"
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
     reports = db.query(Report).filter(Report.investigation_id == id).all()
     primary_report = reports[0] if reports else None
 
@@ -2527,7 +2581,14 @@ def evaluate_investigation_research_gaps(
 
     company_name = inv.company.name if inv.company else "Subject Entity"
     evs = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
 
     evidence_passages = [e.extracted_passage for e in evs if e.extracted_passage]
     claim_statements = [c.statement for c in claims if c.statement]
@@ -2787,7 +2848,14 @@ def export_investigation_excel_model(
 
     company = inv.company
     thesis = db.query(InvestmentThesis).filter(InvestmentThesis.investigation_id == id).first()
-    claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    enforce_debate_completed_gate(inv, db)
+    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
+    surviving_claims = [
+        c for c in all_claims
+        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
+        or (c.status or "").lower() in ("supported", "partially_supported")
+    ]
+    claims = surviving_claims if surviving_claims else all_claims
 
     inv_data = {
         "company_name": company.name if company else "Enterprise Subject",
