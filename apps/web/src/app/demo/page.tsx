@@ -823,64 +823,59 @@ export default function FlagshipDemoPage() {
   return (
     <div className="app-shell bg-ivory text-graphite font-sans selection:bg-forest selection:text-ivory">
       {/* GLOBAL TOP NAVIGATION â€” Refined Floating Pill System with Studio Contrast */}
-      <header className="fixed top-2 inset-x-0 z-40 px-2 sm:px-4 md:px-6 select-none pointer-events-none">
-        <div className="h-14 sm:h-15 px-3 sm:px-4 md:px-5 flex items-center justify-between mx-auto w-full max-w-[1780px] bg-forest/90 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl pointer-events-auto gap-3">
+      {/* GLOBAL TOP NAVIGATION — Landing Page Editorial Pill Header */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 select-none">
+        <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
           {/* Brand & Corporate Identity Group */}
-          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
-            <Link href="/" className="flex items-center space-x-2 group shrink-0">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white text-forest flex items-center justify-center font-serif font-semibold text-xs sm:text-sm group-hover:scale-105 transition-all shadow-sm">
+          <div className="flex items-center space-x-3 shrink-0">
+            <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-sm font-semibold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif font-semibold text-sm tracking-tight text-white group-hover:text-sage-light transition-colors hidden xs:inline">
-                Meridian<span className="text-sage-light">.</span>
+              <span className="font-serif text-2xl font-semibold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors hidden sm:inline">
+                Meridian<span className="text-[#4F46E5]">.</span>
               </span>
             </Link>
 
             {/* Three-Archetype Company Switcher Dropdown */}
             <div className="relative shrink-0">
-              <button aria-label="Action button"
+              <button
+                aria-label="Switch Corporate Archetype"
                 onClick={() => setIsArchetypeMenuOpen(prev => !prev)}
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-white transition-all cursor-pointer text-xs font-sans font-medium shadow-xs max-w-[120px] xs:max-w-[160px] sm:max-w-[210px] md:max-w-[260px]"
+                className="flex items-center space-x-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#EAE6DE] text-[#111815] transition-all cursor-pointer text-xs font-sans font-medium shadow-xs max-w-[140px] sm:max-w-[220px]"
                 title="Switch Corporate Archetype"
               >
-                <Building2 className="w-3.5 h-3.5 text-sage-light shrink-0" />
+                <Building2 className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
                 <span className="truncate">
                   {demoData?.company?.name || "NVIDIA Corporation"}
                 </span>
-                <span className="text-xs font-sans px-1.5 py-0.5 rounded-full bg-white/10 text-white/80 hidden md:inline shrink-0">
-                  {ARCHETYPES[selectedArchetype]?.archetypeBadge?.split(" ")[0]}
-                </span>
-                <ChevronDown className="w-3 h-3 text-white/70 shrink-0" />
+                <ChevronDown className="w-3 h-3 text-[#6B726F] shrink-0" />
               </button>
 
               {isArchetypeMenuOpen && (
-                <div className="absolute left-0 mt-2 w-72 sm:w-80 rounded-2xl bg-forest/95 border border-white/15 backdrop-blur-2xl shadow-2xl p-2 z-50 text-xs font-sans animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-3 py-1.5 text-xs font-sans uppercase text-sage-light font-semibold border-b border-white/10 mb-1 tracking-wider">
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white border border-[#EAE6DE] shadow-xl p-2 z-50 text-xs font-sans animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-3 py-1.5 text-xs font-sans uppercase text-[#4F46E5] font-semibold border-b border-[#EAE6DE] mb-1 tracking-wider">
                     Select Target Archetype
                   </div>
                   {Object.values(ARCHETYPES).map((arch) => {
                     const isSelected = selectedArchetype === arch.id;
                     return (
-                      <button aria-label="Action button"
+                      <button
                         key={arch.id}
                         onClick={() => handleSelectArchetype(arch.id)}
                         className={`w-full text-left p-2.5 rounded-xl transition-all cursor-pointer flex flex-col space-y-1 ${
                           isSelected
-                            ? "bg-white/15 border border-sage-light/50 text-white shadow-xs"
-                            : "hover:bg-white/5 text-white/80 hover:text-white"
+                            ? "bg-[#EEF2FF] border border-[#C7D2FE] text-[#111815] shadow-xs"
+                            : "hover:bg-[#FBF9F4] text-[#555E59] hover:text-[#111815]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-serif font-medium text-white text-sm">{arch.name}</span>
-                          <span className={`text-xs font-sans px-2 py-0.5 rounded-full ${
-                            arch.id === "nvda" ? "bg-indigo-500/20 text-sage-light" :
-                            arch.id === "saas" ? "bg-indigo-500/20 text-indigo-300" :
-                            "bg-amber-500/20 text-amber-300"
-                          }`}>
+                          <span className="font-serif font-semibold text-[#111815] text-sm">{arch.name}</span>
+                          <span className="text-xs font-sans px-2 py-0.5 rounded-full bg-white border border-[#EAE6DE] text-[#4F46E5]">
                             {arch.archetypeBadge}
                           </span>
                         </div>
-                        <p className="text-xs text-white/60 leading-tight font-sans">
+                        <p className="text-xs text-[#6B726F] leading-tight font-sans">
                           {arch.archetypeDescription}
                         </p>
                       </button>
@@ -889,86 +884,68 @@ export default function FlagshipDemoPage() {
                 </div>
               )}
             </div>
-
-            {/* Badges shown on wide desktops */}
-            <div className="hidden 3xl:flex items-center space-x-1.5">
-              <span className="text-xs font-sans px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/90">
-                CIK: {demoData?.company?.cik || "0001045810"}
-              </span>
-              <span className="text-xs font-sans px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-sage-light/30 text-sage-light flex items-center space-x-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
-                <span>{ARCHETYPES[selectedArchetype]?.reliabilityBadge || "SEC 10-K VERIFIED"}</span>
-              </span>
-            </div>
           </div>
 
-          {/* 5-Stage Stepper Navigation Group */}
-          <nav className="flex items-center space-x-1 p-1 rounded-full bg-black/40 border border-white/10 shrink-0 overflow-x-auto scrollbar-none" aria-label="Investigation Stages">
+          {/* Floating Pill Center Navigation (Matches Landing Page) */}
+          <nav className="flex items-center bg-white/80 p-1.5 rounded-full border border-[#EAE6DE] shadow-xs text-xs font-sans tracking-normal text-[#555E59] shrink-0 overflow-x-auto scrollbar-none" aria-label="Investigation Stages">
             {[
-              { stage: 1, label: "01 Seeds", short: "01 Seeds", icon: FileText },
-              { stage: 2, label: "02 Graph", short: "02 Graph", icon: Network },
-              { stage: 3, label: "03 Ops", short: "03 Ops", icon: Users },
-              { stage: 4, label: "04 Debate", short: "04 Debate", icon: Scale },
-              { stage: 5, label: "05 Dossier", short: "05 Dossier", icon: ShieldCheck },
+              { stage: 1, label: "Seeds" },
+              { stage: 2, label: "Graph" },
+              { stage: 3, label: "Ops" },
+              { stage: 4, label: "Debate" },
+              { stage: 5, label: "Dossier" },
             ].map((item) => {
-              const Icon = item.icon;
               const isActive = currentStage === item.stage;
               return (
-                <button aria-label="Action button"
+                <button
                   key={item.stage}
                   onClick={() => setCurrentStage(item.stage as any)}
-                  className={`px-2.5 sm:px-3 py-1.5 text-xs font-sans transition-all flex items-center space-x-1.5 cursor-pointer rounded-full whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2 rounded-full font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? "bg-white text-forest font-semibold shadow-sm"
-                      : "text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#111815] text-white shadow-xs"
+                      : "text-[#555E59] hover:text-[#111815]"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-success" : "text-white/60"}`} />
-                  <span className="hidden xl:inline">{item.label}</span>
-                  <span className="hidden sm:inline xl:hidden">{item.short}</span>
-                  <span className="sm:hidden">0{item.stage}</span>
+                  <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Telemetry & Workspace Exit Group */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-            {/* Guided Tour Trigger Button */}
-            <button aria-label="Action button"
+          {/* Action Triggers (Matches Landing Page Pill Buttons) */}
+          <div className="flex items-center space-x-2.5 shrink-0">
+            <button
               onClick={() => setIsTourOpen(prev => !prev)}
-              className={`text-xs px-3 py-1.5 font-sans flex items-center space-x-1.5 transition-all cursor-pointer rounded-full whitespace-nowrap shrink-0 border ${
-                isTourOpen 
-                  ? "bg-success border-sage-light text-white font-semibold shadow-[0_0_12px_rgba(79,70,229,0.4)]" 
-                  : "text-indigo-200 hover:text-white border-indigo-400/30 bg-white/5"
+              className={`hidden sm:inline-flex text-xs px-4 py-2.5 rounded-full border font-sans font-medium transition-all cursor-pointer items-center space-x-1.5 shadow-xs ${
+                isTourOpen
+                  ? "bg-[#EEF2FF] border-[#4F46E5] text-[#4F46E5]"
+                  : "border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815]"
               }`}
               title="Start Guided 2-Minute Executive Walkthrough Tour"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sage-light animate-pulse shrink-0" />
-              <span className="hidden sm:inline">Tour</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
+              <span>Tour</span>
             </button>
 
-            <button aria-label="Action button"
+            <button
               onClick={() => setShowEventDrawer(prev => !prev)}
-              className={`text-xs px-3 py-1.5 font-sans flex items-center space-x-1.5 transition-all cursor-pointer rounded-full whitespace-nowrap shrink-0 border border-white/10 bg-white/5 ${
-                showEventDrawer 
-                  ? "bg-white/20 text-white font-medium" 
-                  : "text-white/80 hover:text-white"
+              className={`hidden md:inline-flex text-xs px-4 py-2.5 rounded-full border font-sans font-medium transition-all cursor-pointer items-center space-x-1.5 shadow-xs ${
+                showEventDrawer
+                  ? "bg-[#EEF2FF] border-[#4F46E5] text-[#4F46E5]"
+                  : "border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815]"
               }`}
               title="Toggle Live Event Stream Drawer"
             >
-              <Activity className="w-3.5 h-3.5 text-white/70 shrink-0" />
-              <span className="hidden lg:inline">Telemetry</span>
-              {showEventDrawer ? <ChevronDown className="w-3 h-3 shrink-0" /> : <ChevronUp className="w-3 h-3 shrink-0" />}
+              <Activity className="w-3.5 h-3.5 text-[#555E59] shrink-0" />
+              <span>Telemetry</span>
             </button>
 
             <Link
               href="/app?demo=nvda"
-              className="text-xs px-4 py-1.5 font-sans font-medium transition-all flex items-center bg-success hover:bg-[#4338CA] text-white rounded-full shadow-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
+              className="whitespace-nowrap text-xs px-6 py-2.5 rounded-full bg-[#111815] hover:bg-[#4F46E5] text-white font-sans font-medium transition-all shadow-sm active:scale-[0.98] flex items-center"
             >
-              <span className="hidden sm:inline">Workspace</span>
-              <span className="sm:hidden">App</span>
+              <span>Workspace</span>
             </Link>
           </div>
         </div>
