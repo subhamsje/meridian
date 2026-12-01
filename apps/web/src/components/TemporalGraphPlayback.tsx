@@ -142,21 +142,21 @@ export default function TemporalGraphPlayback({
   );
 
   return (
-    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-6 text-zinc-100 shadow-2xl space-y-6">
+    <div className="bg-[#FAF8F5] border border-[#E2DFD7] rounded-xl p-6 text-[#1C1B18] shadow-2xl space-y-6">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E2DFD7]/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-indigo-400" />
+            <Clock className="w-5 h-5 text-indigo-700" />
             <h3 className="text-lg font-semibold tracking-tight text-white">Temporal Knowledge Graph & Timeline Playback</h3>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            Historical relationship dynamics, contract entrances, and terminations for <span className="text-zinc-200 font-medium">{companyName}</span>.
+          <p className="text-xs text-[#68645B] mt-1">
+            Historical relationship dynamics, contract entrances, and terminations for <span className="text-[#1C1B18] font-medium">{companyName}</span>.
           </p>
         </div>
 
         {/* Playback Button Group */}
-        <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-700/60 p-1.5 rounded-lg">
+        <div className="flex items-center gap-2 bg-[#F4F1EA] border border-[#D6D2C9] p-1.5 rounded-lg">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium transition"
@@ -169,7 +169,7 @@ export default function TemporalGraphPlayback({
               setIsPlaying(false);
               setSelectedYear(availableYears[0]);
             }}
-            className="p-1.5 text-zinc-400 hover:text-zinc-200 rounded text-xs transition"
+            className="p-1.5 text-[#68645B] hover:text-[#1C1B18] rounded text-xs transition"
             title="Reset to Earliest Year"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -178,10 +178,10 @@ export default function TemporalGraphPlayback({
       </div>
 
       {/* Year Scrubber */}
-      <div className="space-y-3 bg-zinc-900/50 border border-zinc-800/60 p-4 rounded-xl">
+      <div className="space-y-3 bg-[#FAF8F5] border border-[#E2DFD7] p-4 rounded-xl">
         <div className="flex items-center justify-between text-xs font-semibold">
-          <span className="text-zinc-400 uppercase tracking-wider">Historical Snapshot Year</span>
-          <span className="text-indigo-400 font-mono text-base px-2.5 py-0.5 bg-indigo-950/70 border border-indigo-700/50 rounded-md">
+          <span className="text-[#68645B] uppercase tracking-wider">Historical Snapshot Year</span>
+          <span className="text-indigo-700 font-mono text-base px-2.5 py-0.5 bg-indigo-50 border border-indigo-200 rounded-md">
             FY {selectedYear}
           </span>
         </div>
@@ -196,7 +196,7 @@ export default function TemporalGraphPlayback({
               className={`flex-1 py-1.5 rounded-md text-xs font-medium transition border ${
                 selectedYear === yr
                   ? "bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-900/30"
-                  : "bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 border-transparent hover:text-zinc-200"
+                  : "bg-white hover:bg-[#EAE5DB] text-[#68645B] border-transparent hover:text-[#1C1B18]"
               }`}
             >
               {yr}
@@ -207,53 +207,53 @@ export default function TemporalGraphPlayback({
 
       {/* Filter Tabs & Active Counter */}
       <div className="flex items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-1.5 bg-zinc-900 p-1 rounded-lg border border-zinc-800">
+        <div className="flex items-center gap-1.5 bg-[#F4F1EA] p-1 rounded-lg border border-[#E2DFD7]">
           {["all", "supplier", "customer", "partner"].map((cat) => (
             <button
               key={cat}
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1 rounded text-xs capitalize transition ${
-                categoryFilter === cat ? "bg-zinc-800 text-zinc-100 font-medium" : "text-zinc-400 hover:text-zinc-200"
+                categoryFilter === cat ? "bg-[#EAE5DB] text-[#1C1B18] font-medium" : "text-[#68645B] hover:text-[#1C1B18]"
               }`}
             >
               {cat}
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1.5 text-zinc-400">
-          <Layers className="w-3.5 h-3.5 text-zinc-500" />
+        <div className="flex items-center gap-1.5 text-[#68645B]">
+          <Layers className="w-3.5 h-3.5 text-[#79756C]" />
           <span>Active Connections in {selectedYear}:</span>
-          <span className="font-semibold text-zinc-100">{filteredRelationships.length}</span>
+          <span className="font-semibold text-[#1C1B18]">{filteredRelationships.length}</span>
         </div>
       </div>
 
       {/* Relationships Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {loading ? (
-          <div className="col-span-2 py-8 text-center text-xs text-zinc-500 animate-pulse">
+          <div className="col-span-2 py-8 text-center text-xs text-[#79756C] animate-pulse">
             Retrieving temporal relationships for {selectedYear}...
           </div>
         ) : filteredRelationships.length === 0 ? (
-          <div className="col-span-2 py-8 text-center text-xs text-zinc-500">
+          <div className="col-span-2 py-8 text-center text-xs text-[#79756C]">
             No active corporate relationships recorded for category '{categoryFilter}' in {selectedYear}.
           </div>
         ) : (
           filteredRelationships.map((rel) => (
             <div
               key={rel.id}
-              className="bg-zinc-900/70 border border-zinc-800 hover:border-zinc-700/80 rounded-lg p-3.5 space-y-2 transition shadow-sm"
+              className="bg-[#F4F1EA]/70 border border-[#E2DFD7] hover:border-zinc-700/80 rounded-lg p-3.5 space-y-2 transition shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="font-medium text-sm text-zinc-100 flex items-center gap-1.5">
+                  <div className="font-medium text-sm text-[#1C1B18] flex items-center gap-1.5">
                     {rel.target_entity_name}
                     {rel.target_entity_ticker && (
-                      <span className="text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">
+                      <span className="text-[10px] bg-[#EAE5DB] text-[#68645B] px-1.5 py-0.5 rounded font-mono">
                         {rel.target_entity_ticker}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-indigo-400 capitalize flex items-center gap-1 mt-0.5">
+                  <div className="text-[11px] text-indigo-700 capitalize flex items-center gap-1 mt-0.5">
                     <span>{rel.target_entity_category}</span>
                     <span className="text-zinc-600">•</span>
                     <span>{rel.relationship_type.replace(/_/g, " ")}</span>
@@ -270,20 +270,20 @@ export default function TemporalGraphPlayback({
                 </span>
               </div>
 
-              <p className="text-xs text-zinc-300 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-[#423F38] line-clamp-2 leading-relaxed">
                 {rel.description}
               </p>
 
-              <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1 border-t border-zinc-800/60">
+              <div className="flex items-center justify-between text-[11px] text-[#79756C] pt-1 border-t border-[#E2DFD7]">
                 <div className="flex items-center gap-1">
                   <span>Tenure:</span>
-                  <span className="text-zinc-400">
+                  <span className="text-[#68645B]">
                     {rel.valid_from || "Undisclosed"} → {rel.valid_until || "Present"}
                   </span>
                 </div>
                 <span
                   className={`px-1.5 py-0.2 rounded text-[10px] ${
-                    rel.historical_status === "active" ? "text-[#818CF8]" : "text-zinc-500 line-through"
+                    rel.historical_status === "active" ? "text-[#818CF8]" : "text-[#79756C] line-through"
                   }`}
                 >
                   {rel.historical_status}

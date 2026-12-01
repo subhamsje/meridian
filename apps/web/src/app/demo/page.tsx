@@ -1822,7 +1822,7 @@ export default function FlagshipDemoPage() {
                     <div className="flex items-center justify-between text-[10px] font-mono uppercase">
                       <div className="flex items-center space-x-1.5">
                         <span className="font-semibold text-[#0F172A]">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
-                        <span className="text-[#79756C]">â†’</span>
+                        <span className="text-[#79756C]">→</span>
                         <span className="text-[#64748B]">{String(msg.recipient_agent_id || "all").replace(/_/g, " ")}</span>
                       </div>
                       <span className={`px-1.5 py-0.5 rounded font-mono text-[9px] ${
@@ -2105,7 +2105,7 @@ export default function FlagshipDemoPage() {
                               <div className="text-[9px] text-[#79756C] uppercase">Gross Margin</div>
                               <div className="text-sm font-bold text-[#0F172A] mt-0.5 flex items-center space-x-1">
                                 <span className="line-through text-[#79756C] text-xs">74.6%</span>
-                                <span className="text-red-700 font-bold">â†’ {shockedMetrics.grossMargin}</span>
+                                <span className="text-red-700 font-bold">→ {shockedMetrics.grossMargin}</span>
                               </div>
                             </div>
 
@@ -2188,7 +2188,7 @@ export default function FlagshipDemoPage() {
                       onClick={() => setSimTab("simulation")}
                       className="mt-3 px-3 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-mono cursor-pointer transition-colors shadow-xs"
                     >
-                      Open Simulation Engine â†’
+                      Open Simulation Engine →
                     </button>
                   </div>
                 )

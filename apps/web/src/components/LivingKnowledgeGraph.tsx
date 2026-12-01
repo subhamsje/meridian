@@ -1269,7 +1269,7 @@ export default function LivingKnowledgeGraph({
         )}
 
         {/* Bottom-Left: Refined Entity Types Legend */}
-        <div className="absolute bottom-3 left-3 z-20 bg-white border border-[#D6D0C3] shadow-sm rounded-[4px] p-2.5 max-w-xs hidden md:block select-none">
+        <div className="absolute bottom-3 left-3 z-20 bg-white/95 backdrop-blur-sm border border-[#D6D0C3] shadow-sm rounded-[4px] p-2 max-w-[195px] hidden xl:block select-none">
           <div className="text-[10px] font-mono uppercase tracking-wider text-[#0F172A] font-semibold mb-1.5 flex items-center justify-between border-b border-[#D6D0C3] pb-1">
             <span>Entity Ontology</span>
             <span className="text-[#79756C] text-[9px] font-mono">{rawNodes.length} Nodes</span>
@@ -1291,12 +1291,12 @@ export default function LivingKnowledgeGraph({
         </div>
 
         {/* Bottom-Right: Tactical Radar Minimap */}
-        <div className="absolute bottom-3 right-3 z-20 bg-white border border-[#D6D0C3] shadow-sm rounded-[4px] p-2 hidden sm:block select-none">
+        <div className="absolute bottom-3 right-3 z-20 bg-white/95 backdrop-blur-sm border border-[#D6D0C3] shadow-sm rounded-[4px] p-2 hidden sm:block select-none">
           <div className="flex items-center justify-between text-[9px] font-mono uppercase text-[#79756C] mb-1">
             <span>Spatial Radar</span>
             <span>{(camera.zoom * 100).toFixed(0)}%</span>
           </div>
-          <div className="w-28 h-20 bg-[#F4F1E9] border border-[#D6D0C3] rounded-[3px] relative overflow-hidden">
+          <div className="w-24 h-16 bg-[#F4F1E9] border border-[#D6D0C3] rounded-[3px] relative overflow-hidden">
             {/* Draw miniature nodes in minimap */}
             {simNodesRef.current.map(n => {
               const mmScale = 0.08;

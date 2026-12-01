@@ -502,7 +502,7 @@ export default function LandingPage() {
                 <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#D97706] border border-[#EAE6DE] space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="text-[#D97706] font-bold">CHALLENGE · Round #2</span>
-                    <span className="text-[#6B726F]">Forensic Accountant â†’ Growth Specialist</span>
+                    <span className="text-[#6B726F]">Forensic Accountant → Growth Specialist</span>
                   </div>
                   <p className="text-[#111815] font-serif leading-relaxed">
                     "Growth Lead cites 83% US commercial expansion. However, Rule of 40 accounting reveals customer concentration: Top 20 accounts represent 54% of revenue. If government procurement cycles extend, cash flow contraction risks are underpriced."
@@ -511,7 +511,7 @@ export default function LandingPage() {
                 <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#4F46E5] border border-[#EAE6DE] space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="text-[#4F46E5] font-bold">REBUTTAL & TOOL INVOCATION · Round #3</span>
-                    <span className="text-[#6B726F]">Tech Architect â†’ Forensic Accountant</span>
+                    <span className="text-[#6B726F]">Tech Architect → Forensic Accountant</span>
                   </div>
                   <p className="text-[#111815] font-serif leading-relaxed">
                     "Invoking duckdb_math on SEC 10-K Cash Runway: Cash reserves stand at \$3.67B with zero funded debt and \$580M trailing OCF. Even under a 40% government spending freeze, operational runway exceeds 74 months."

@@ -94,6 +94,20 @@ export default function WorkspaceApp() {
   const [societyAgents, setSocietyAgents] = useState<any[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<any>(null);
   const [interactions, setInteractions] = useState<any[]>([]);
+  const [visibleTurnsCount, setVisibleTurnsCount] = useState<number>(1);
+
+  useEffect(() => {
+    if (interactions.length === 0) {
+      setVisibleTurnsCount(0);
+      return;
+    }
+    setVisibleTurnsCount((prev) => (prev === 0 ? 1 : prev));
+    if (visibleTurnsCount >= interactions.length) return;
+    const timer = setTimeout(() => {
+      setVisibleTurnsCount((prev) => Math.min(prev + 1, interactions.length));
+    }, 850);
+    return () => clearTimeout(timer);
+  }, [interactions.length, visibleTurnsCount]);
   const [claims, setClaims] = useState<any[]>([]);
   const [reports, setReports] = useState<any[]>([]);
   const [graphData, setGraphData] = useState<{ nodes: any[]; edges: any[] }>({ nodes: [], edges: [] });
@@ -1483,7 +1497,7 @@ export default function WorkspaceApp() {
                   title="Open Comparative Intelligence Studio (Peer Benchmarking)"
                 >
                   <BarChart3 className="w-3.5 h-3.5 text-[#A47B48]" />
-                  <span className="hidden lg:inline">Compare Peers</span>
+                  <span className="hidden xl:inline">Compare Peers</span>
                 </button>
 
                 {/* Excel Financial Model Export Action */}
@@ -1494,7 +1508,7 @@ export default function WorkspaceApp() {
                   title="Download Institutional 6-Tab Financial Model (.xlsx)"
                 >
                   <Download className={`w-3.5 h-3.5 ${downloadingExcel ? "animate-bounce" : ""}`} />
-                  <span className="hidden lg:inline">{downloadingExcel ? "Exporting..." : ".XLSX Model"}</span>
+                  <span className="hidden xl:inline">{downloadingExcel ? "Exporting..." : ".XLSX Model"}</span>
                 </button>
               </div>
             </header>
@@ -1741,7 +1755,7 @@ export default function WorkspaceApp() {
                           </span>
                         </div>
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                          {interactions.map((msg, idx) => {
+                          {interactions.slice(0, visibleTurnsCount).map((msg, idx) => {
                             const isChallenge = msg.interaction_type === "CHALLENGE";
                             const isRebuttal = msg.interaction_type === "REBUT";
                             const isConcession = msg.interaction_type === "CONCEDE";
@@ -1761,7 +1775,7 @@ export default function WorkspaceApp() {
                                 <div className="flex items-center justify-between text-[10px] font-mono">
                                   <div className="flex items-center space-x-2">
                                     <span className="font-bold text-[#0F172A]">{msg.sender_agent_id}</span>
-                                    <span className="text-[#79756C]">â†’</span>
+                                    <span className="text-[#79756C]">→</span>
                                     <span className="text-[#79756C]">{msg.recipient_agent_id}</span>
                                   </div>
                                   <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#F4F1E9] text-[#94a3b8]">
@@ -2732,7 +2746,7 @@ export default function WorkspaceApp() {
                                     <span className="font-bold text-[#0F172A]">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
                                     {msg.recipient_agent_id !== "ALL" && (
                                       <>
-                                        <span className="text-[#79756C]">â†’</span>
+                                        <span className="text-[#79756C]">→</span>
                                         <span className="text-[#79756C]">{String(msg.recipient_agent_id || "all").replace(/_/g, " ")}</span>
                                       </>
                                     )}
@@ -4046,7 +4060,7 @@ export default function WorkspaceApp() {
                     )}
                   </button>
                   <div className="text-[10px] font-mono text-center text-[#79756C]">
-                    Pipeline: SEC 10-K Ingestion â†’ 16-Specialist Society â†’ Claim-Driven Adversarial Debate â†’ 9-Section Investment Dossier
+                    Pipeline: SEC 10-K Ingestion → 16-Specialist Society → Claim-Driven Adversarial Debate → 9-Section Investment Dossier
                   </div>
                 </div>
               </form>
