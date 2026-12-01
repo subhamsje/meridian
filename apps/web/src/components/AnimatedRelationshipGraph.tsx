@@ -185,7 +185,7 @@ export default function AnimatedRelationshipGraph() {
       </div>
 
       {/* Main SVG Animated Graph */}
-      <div className="relative w-full min-h-[480px] sm:min-h-[520px] bg-white/60 rounded-[3px] border border-stone/60 mt-4 overflow-hidden flex flex-col justify-between">
+      <div className="relative w-full max-w-4xl mx-auto min-h-[360px] sm:min-h-[300px] bg-white/60 rounded-[3px] border border-stone/60 mt-4 overflow-hidden flex flex-col justify-between">
         {/* Subtle Background Coordinate Grid */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20">
           <defs>
@@ -196,7 +196,7 @@ export default function AnimatedRelationshipGraph() {
           <rect width="100%" height="100%" fill="url(#graphGrid)" />
         </svg>
 
-        <div className="w-full flex-1 min-h-[380px] relative">
+        <div className="w-full flex-1 min-h-[300px] relative">
           <svg viewBox="0 0 820 420" preserveAspectRatio="xMidYMid meet" className="w-full h-full select-none">
           {/* Animated Edge Lines */}
           <g>
@@ -250,7 +250,7 @@ export default function AnimatedRelationshipGraph() {
                 {/* Selection Halo */}
                 {(isSelected || isHovered) && (
                   <circle
-                    r={isSubject ? 42 : 30}
+                    r={isSubject ? 32 : 22}
                     fill="none"
                     stroke={node.border}
                     strokeWidth="2"
@@ -261,7 +261,7 @@ export default function AnimatedRelationshipGraph() {
 
                 {/* Node Body Circle */}
                 <circle
-                  r={isSubject ? 36 : 24}
+                  r={isSubject ? 26 : 18}
                   fill={node.bg}
                   stroke={node.border}
                   strokeWidth={isSelected ? 2.5 : 1.5}
@@ -270,10 +270,10 @@ export default function AnimatedRelationshipGraph() {
 
                 {/* Node Icon */}
                 <foreignObject
-                  x={isSubject ? -14 : -10}
-                  y={isSubject ? -14 : -10}
-                  width={isSubject ? 28 : 20}
-                  height={isSubject ? 28 : 20}
+                  x={isSubject ? -10 : -7}
+                  y={isSubject ? -10 : -7}
+                  width={isSubject ? 20 : 14}
+                  height={isSubject ? 20 : 14}
                   className="pointer-events-none"
                 >
                   <div className="w-full h-full flex items-center justify-center">
@@ -286,7 +286,7 @@ export default function AnimatedRelationshipGraph() {
 
                 {/* Node Label */}
                 <text
-                  y={isSubject ? 50 : 36}
+                  y={isSubject ? 40 : 28}
                   textAnchor="middle"
                   className={`text-xs font-mono font-medium ${
                     isSelected ? "font-semibold fill-forest" : "fill-[#5C5850]"

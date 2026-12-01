@@ -413,200 +413,7 @@ export default function LandingPage() {
           </motion.div>
         </div>
 
-        {/* =========================================================================
-            LIVE PRODUCT WORKSTATION PREVIEW (Paper Sheet Folio)
-           ========================================================================= */}
-        <motion.div 
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 rounded-2xl border border-[#EAE6DE] bg-white overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
-        >
-          {/* Top Preview Sub-Header with Operational Controls */}
-          <div className="h-12 bg-[#FBF9F4] border-b border-[#EAE6DE] px-5 flex items-center justify-between text-xs font-mono text-[#6B726F]">
-            <div className="flex items-center space-x-3">
-              <span className="font-semibold text-[#111815] uppercase tracking-wider">MERIDIAN WORKSTATION</span>
-              <span className="text-[#D5CFBF]">|</span>
-              <span className="text-[#6B726F] hidden sm:inline">SESSION NVDA-2026-INV</span>
-            </div>
-
-            {/* Preview View Mode Switcher */}
-            <div className="flex items-center space-x-1 bg-white p-1 rounded-full border border-[#EAE6DE] text-xs">
-              {[
-                { key: "graph", label: "Knowledge Graph", icon: Network },
-                { key: "debate", label: "Adversarial Debate", icon: MessageSquare },
-                { key: "financials", label: "Valuation Engine", icon: BarChart3 },
-                { key: "provenance", label: "Claim Provenance", icon: ShieldCheck }
-              ].map((tab) => {
-                const Icon = tab.icon;
-                const active = activePreviewTab === tab.key;
-                return (
-                  <button aria-label="Action button"
-                    key={tab.key}
-                    onClick={() => setActivePreviewTab(tab.key as any)}
-                    className={`px-3 py-1 rounded-full flex items-center space-x-1.5 transition-all cursor-pointer ${
-                      active ? "bg-[#111815] text-[#FBF9F4] font-medium shadow-xs" : "text-[#6B726F] hover:text-[#111815]"
-                    }`}
-                  >
-                    <Icon className="w-3 h-3 text-success" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Interactive Screen Preview Container */}
-          <div className="p-6 sm:p-8 bg-white min-h-[340px]">
-            {activePreviewTab === "graph" && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono border-b border-[#EAE6DE] pb-3">
-                  <div className="flex items-center space-x-2 text-[#111815]">
-                    <span className="w-2 h-2 rounded-full bg-success"></span>
-                    <span className="font-semibold">SUBJECT: Palantir Technologies Inc. (NYSE: PLTR)</span>
-                    <span className="text-[#6B726F]">· 28 Entities · 42 Validated Edges</span>
-                  </div>
-                  <span className="text-xs text-success bg-[#EEF2FF] px-2.5 py-0.5 rounded-full border border-[#C7D2FE] font-mono font-semibold">
-                    GRAPH ENGINE: ACTIVE
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
-                    <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Sovereign Cohort</span>
-                    <div className="font-serif font-semibold text-[#111815]">DoD Project Maven / TITAN</div>
-                    <p className="text-[11.5px] text-[#555E59]">US Army Tactical Intelligence Ground Node award (\$178.4M firm-fixed).</p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
-                    <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Infrastructure Moat</span>
-                    <div className="font-serif font-semibold text-[#111815]">FedRAMP High & IL-6 Cloud</div>
-                    <p className="text-[11.5px] text-[#555E59]">Zero-trust air-gapped deployment authority across AWS GovCloud & Azure.</p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
-                    <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Commercial Expansion</span>
-                    <div className="font-serif font-semibold text-[#111815]">AIP Enterprise Bootcamps</div>
-                    <p className="text-[11.5px] text-[#555E59]">Commercial customer count grew 83% YoY to 295 US commercial accounts.</p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-1">
-                    <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Governance Risk</span>
-                    <div className="font-serif font-semibold text-[#111815]">Class F Multi-Voting Stock</div>
-                    <p className="text-[11.5px] text-[#555E59]">Founder voting trust maintains 49.999% irrevocable governance control.</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activePreviewTab === "debate" && (
-              <div className="space-y-3 text-xs">
-                <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#D97706] border border-[#EAE6DE] space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#D97706] font-semibold">CHALLENGE · Round #2</span>
-                    <span className="text-[#6B726F]">Forensic Accountant â†’ Growth Specialist</span>
-                  </div>
-                  <p className="text-[#111815] font-serif leading-relaxed">
-                    "Growth Lead cites 83% US commercial expansion. However, Rule of 40 accounting reveals customer concentration: Top 20 accounts represent 54% of revenue. If government procurement cycles extend, cash flow contraction risks are underpriced."
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FBF9F4] border-l-4 border-l-[#4F46E5] border border-[#EAE6DE] space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-success font-semibold">REBUTTAL & TOOL INVOCATION · Round #3</span>
-                    <span className="text-[#6B726F]">Tech Architect â†’ Forensic Accountant</span>
-                  </div>
-                  <p className="text-[#111815] font-serif leading-relaxed">
-                    "Invoking duckdb_math on SEC 10-K Cash Runway: Cash reserves stand at \$3.67B with zero funded debt and \$580M trailing OCF. Even under a 40% government spending freeze, operational runway exceeds 74 months."
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {activePreviewTab === "financials" && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
-                    <div className="text-xs text-[#6B726F] uppercase">FY2023 Revenue</div>
-                    <div className="text-xl font-serif font-semibold text-[#111815] mt-0.5 tabular-nums">
-                      <NumberTicker value={2225} prefix="$" suffix="M" />
-                    </div>
-                    <div className="text-xs text-success font-semibold">+17.5% YoY</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
-                    <div className="text-xs text-[#6B726F] uppercase">Gross Margin</div>
-                    <div className="text-xl font-serif font-semibold text-[#111815] mt-0.5 tabular-nums">
-                      <NumberTicker value={79.5} decimalPlaces={1} suffix="%" />
-                    </div>
-                    <div className="text-xs text-success font-semibold">Benchmark Top Quartile</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
-                    <div className="text-xs text-[#6B726F] uppercase">Cash Reserves</div>
-                    <div className="text-xl font-serif font-semibold text-[#111815] mt-0.5 tabular-nums">
-                      <NumberTicker value={3670} prefix="$" suffix="M" />
-                    </div>
-                    <div className="text-xs text-success font-semibold">Zero Debt Balance</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE]">
-                    <div className="text-xs text-[#6B726F] uppercase">Operating Cash Flow</div>
-                    <div className="text-xl font-serif font-semibold text-[#111815] mt-0.5 tabular-nums">
-                      <NumberTicker value={580} prefix="$" suffix="M" />
-                    </div>
-                    <div className="text-xs text-success font-semibold">26.1% Margin</div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activePreviewTab === "provenance" && (
-              <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between text-xs font-mono border-b border-[#EAE6DE] pb-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-                    <span className="font-semibold text-[#111815]">CRYPTOGRAPHIC PROVENANCE LEDGER</span>
-                    <span className="text-[#6B726F] hidden sm:inline">· Primary Regulatory Ground Truth</span>
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-success border border-[#C7D2FE] font-semibold text-xs">
-                    100% VERIFIED DISCLOSURES
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono">
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="px-2 py-0.5 rounded-full bg-[#111815] text-white font-semibold">SEC 10-K · ITEM 1</span>
-                      <span className="text-success font-semibold">AUDITED DISCLOSURE</span>
-                    </div>
-                    <div className="font-serif text-[#111815] font-semibold text-xs">
-                      Single-Foundry TSMC Wafer & Packaging Allocation
-                    </div>
-                    <p className="font-serif text-xs text-[#555E59] leading-relaxed italic bg-white p-3 rounded-lg border border-[#EAE6DE]">
-                      "We rely on third-party foundry TSMC to manufacture our silicon wafers and utilize advanced packaging (CoWoS-L)... packaging capacity dictates delivery lead times."
-                    </p>
-                    <div className="flex items-center justify-between text-xs text-[#6B726F] pt-1 border-t border-[#EAE6DE]">
-                      <span>Auditor: Supply Chain Lead</span>
-                      <span className="font-mono text-success">SHA-256: 9f8e7d...3120</span>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#FBF9F4] border border-[#EAE6DE] space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="px-2 py-0.5 rounded-full bg-success text-white font-semibold">SEC 10-Q · NOTE 14</span>
-                      <span className="text-success font-semibold">AUDITED DISCLOSURE</span>
-                    </div>
-                    <div className="font-serif text-[#111815] font-semibold text-xs">
-                      Hyperscaler Customer Concentration & Capex
-                    </div>
-                    <p className="font-serif text-xs text-[#555E59] leading-relaxed italic bg-white p-3 rounded-lg border border-[#EAE6DE]">
-                      "Customer A and Customer B represented 14% and 11% of total revenue. Cloud service provider customers accounted for ~41% of compute segment net sales."
-                    </p>
-                    <div className="flex items-center justify-between text-xs text-[#6B726F] pt-1 border-t border-[#EAE6DE]">
-                      <span>Auditor: Forensic Accountant</span>
-                      <span className="font-mono text-success">SHA-256: 4a3b2c...1234</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </motion.div>
+        
       </section>
 
       {/* =========================================================================
@@ -995,7 +802,7 @@ export default function LandingPage() {
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono pt-1 text-[#6B726F]">
                     <div>Auditing Persona: <span className="text-[#111815] font-semibold">Supply Chain Forensic Auditor</span></div>
-                    <div>Integrity Hash: <span className="text-success">SHA-256: 9f8e7d6c5b4a3120ef891234abcd5678</span></div>
+                    
                   </div>
                 </>
               )}
@@ -1011,7 +818,7 @@ export default function LandingPage() {
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono pt-1 text-[#6B726F]">
                     <div>Auditing Persona: <span className="text-[#111815] font-semibold">Forensic Accounting Specialist</span></div>
-                    <div>Integrity Hash: <span className="text-success">SHA-256: 4a3b2c1d9e8f70615243abcd1234ef56</span></div>
+                    
                   </div>
                 </>
               )}
@@ -1027,7 +834,7 @@ export default function LandingPage() {
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono pt-1 text-[#6B726F]">
                     <div>Auditing Persona: <span className="text-[#111815] font-semibold">Geopolitical &amp; Export Controls Analyst</span></div>
-                    <div>Integrity Hash: <span className="text-success">SHA-256: c8d7e6f5a4b321098765fedc4321ba98</span></div>
+                    
                   </div>
                 </>
               )}
@@ -1259,64 +1066,12 @@ export default function LandingPage() {
                 </tr>
               </tbody>
             </table>
-            <div className="mt-5 pt-3 border-t border-[#EAE6DE] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B726F]">
-              <span>* All valuations presented in INR under Indian Numbering System standards (₹ Lakh, ₹ Crore, ₹ Lakh Crore) at 1 USD = ₹84.15 benchmark exchange rate.</span>
-              <span className="font-semibold text-success">Deterministic DuckDB OLAP Engine</span>
-            </div>
+            
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          SECTION 6: ENTERPRISE USE CASES
-         ========================================================================= */}
-      <section className="min-h-screen py-20 border-t border-[#EAE6DE] flex flex-col justify-center scroll-mt-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-14">
-            <div className="inline-flex items-center space-x-2 mb-3">
-              <span className="w-5 h-[1.5px] bg-success"></span>
-              <span className="text-xs font-mono uppercase text-success tracking-[0.22em] font-semibold">Operational Mandates</span>
-            </div>
-            <h2 className="text-xl sm:text-xl font-serif text-[#111815] font-medium tracking-tight mb-4">
-              Engineered for capital allocators, forensic teams, and <span className="text-success italic">sovereign strategists.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-success transition-all">
-              <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Institutional Capital</span>
-              <h3 className="text-base font-serif text-[#111815] font-medium">Long/Short Equity</h3>
-              <p className="text-[#555E59] leading-relaxed text-xs">
-                Test long theses against adversarial forensic red-teams before establishing multi-hundred-million-dollar positions.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-success transition-all">
-              <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Corporate Strategy</span>
-              <h3 className="text-base font-serif text-[#111815] font-medium">M&amp;A Cross-Exam</h3>
-              <p className="text-[#555E59] leading-relaxed text-xs">
-                Audit integration friction, regulatory antitrust exposure, and true customer concentration prior to binding acquisition bids.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-success transition-all">
-              <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Forensic Accounting</span>
-              <h3 className="text-base font-serif text-[#111815] font-medium">Short-Seller Audit</h3>
-              <p className="text-[#555E59] leading-relaxed text-xs">
-                Probe circular transactions, off-balance-sheet commitments, and aggressive revenue recognition patterns across subsidiaries.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-2xl border border-[#EAE6DE] bg-[#FBF9F4] space-y-3 shadow-xs hover:border-success transition-all">
-              <span className="text-xs font-mono text-success uppercase tracking-wider font-semibold">Sovereign &amp; Defense</span>
-              <h3 className="text-base font-serif text-[#111815] font-medium">Supply Chain Moat</h3>
-              <p className="text-[#555E59] leading-relaxed text-xs">
-                Verify defense contractor software supply chains, foreign beneficial ownership, and export control adherence.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* =========================================================================
           SECTION 7: ARCHITECTURE & SECURITY
