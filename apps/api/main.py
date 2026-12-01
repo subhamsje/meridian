@@ -1,7 +1,7 @@
 import asyncio
-import os
 import json
 import os
+from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import List, Optional, Dict, Any, Union
 from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks, Header, UploadFile, File, Body
@@ -40,11 +40,24 @@ from document_parser import DocumentParsingService
 from provider_manager import ProviderManager
 from currency_service import CurrencyService, CurrencyConversionResult
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    # Start background SEC surveillance daemon if configured
+    if os.getenv("ENABLE_SURVEILLANCE_DAEMON", "false").lower() in ["true", "1"]:
+        try:
+            from sec_surveillance_daemon import SECSurveillanceDaemon
+            SECSurveillanceDaemon.get_instance().start()
+        except Exception as e:
+            print(f"[meridian:surveillance] Could not start SEC surveillance daemon: {e}")
+    yield
+
 app = FastAPI(
     title="MERIDIAN Multi-Agent Society & Intelligence API",
     version="2.0.0",
     docs_url="/api/docs",
-    openapi_url="/api/openapi.json"
+    openapi_url="/api/openapi.json",
+    lifespan=lifespan
 )
 
 app.add_middleware(
@@ -54,6 +67,7 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:8000",
         "http://127.0.0.1:8000",
+        "https://subhamsje.github.io",
     ],
     allow_origin_regex=r"https?://.*",
     allow_credentials=True,
@@ -81,17 +95,6 @@ async def telemetry_middleware(request, call_next):
     except Exception as e:
         telemetry.end_span(span.span_id, status="ERROR", additional_attributes={"error": str(e)})
         raise e
-
-@app.on_event("startup")
-def on_startup():
-    init_db()
-    # Start background SEC surveillance daemon if configured
-    if os.getenv("ENABLE_SURVEILLANCE_DAEMON", "false").lower() in ["true", "1"]:
-        try:
-            from sec_surveillance_daemon import SECSurveillanceDaemon
-            SECSurveillanceDaemon.get_instance().start()
-        except Exception as e:
-            print(f"[meridian:surveillance] Could not start SEC surveillance daemon: {e}")
 
 def get_authorized_investigation(
     investigation_id: str,
