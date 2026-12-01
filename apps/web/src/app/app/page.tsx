@@ -1466,7 +1466,7 @@ export default function WorkspaceApp() {
       {/* =========================================================================
           MAIN WORKSPACE: Simulation Area with 6 Dedicated Tabs
          ========================================================================= */}
-      <main className="flex-1 flex flex-col overflow-hidden bg-[#FBF9F4]">
+      <main className="flex-1 flex flex-col overflow-y-auto bg-[#FBF9F4]">
         {invDetail ? (
           <>
             {/* Unified Topbar */}
