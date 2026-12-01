@@ -824,7 +824,7 @@ export default function FlagshipDemoPage() {
     <div className="app-shell bg-[#FBF9F4] text-graphite font-sans selection:bg-forest selection:text-ivory">
       {/* GLOBAL TOP NAVIGATION â€” Refined Floating Pill System with Studio Contrast */}
       {/* GLOBAL TOP NAVIGATION — Landing Page Editorial Pill Header */}
-      <header className="sticky top-0 inset-x-0 z-50 shrink-0 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 select-none">
+      <header className="sticky top-0 inset-x-0 z-50 shrink-0 bg-[#FBF9F4] border-b border-[#EAE6DE] h-20 select-none">
         <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
           {/* Brand & Corporate Identity Group */}
           <div className="flex items-center space-x-3 shrink-0">

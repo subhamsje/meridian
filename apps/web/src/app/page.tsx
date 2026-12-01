@@ -52,7 +52,7 @@ export default function LandingPage() {
       {/* =========================================================================
           TOP NAVIGATION (Meridian Pill Header: rounded badge, floating nav pill, high-contrast action)
          ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4] border-b border-[#EAE6DE] h-20 transition-all">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
           {/* Brand Mark: Solid dark square badge with serif M + refined wordmark */}
           <div className="flex items-center space-x-3 shrink-0">

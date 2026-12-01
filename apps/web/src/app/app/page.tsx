@@ -1120,7 +1120,7 @@ export default function WorkspaceApp() {
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-[#FBF9F4] text-graphite font-sans">
       {/* UNIFIED FULL-WIDTH TOPBAR (Matches Landing & Demo) */}
-      <header className="h-20 shrink-0 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 z-40">
+      <header className="h-20 shrink-0 bg-[#FBF9F4] border-b border-[#EAE6DE] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 z-40">
         <div className="flex items-center space-x-3 shrink-0">
           <button
             onClick={() => setMobileSidebarOpen(true)}
