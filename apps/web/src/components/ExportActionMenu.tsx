@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { getApiBaseUrl } from "@/lib/utils";
 import { Download, FileSpreadsheet, FileText, Code2, Table, Check, Loader2 } from "lucide-react";
 
 interface ExportActionMenuProps {
@@ -12,7 +13,7 @@ interface ExportActionMenuProps {
 export default function ExportActionMenu({
   investigationId,
   companyName,
-  apiBaseUrl = "http://127.0.0.1:8000"
+  apiBaseUrl = getApiBaseUrl().replace(/\/api\/v1$/, "")
 }: ExportActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [downloading, setDownloading] = useState<string | null>(null);

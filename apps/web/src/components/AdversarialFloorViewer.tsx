@@ -1,4 +1,5 @@
 "use client";
+import { getApiBaseUrl } from "@/lib/utils";
 
 import React, { useState } from "react";
 import { Pause, Play, PlusCircle, Scale, ShieldAlert, CheckCircle2, AlertTriangle, Send } from "lucide-react";
@@ -26,7 +27,7 @@ export default function AdversarialFloorViewer({
   onTogglePause,
   onInterventionSuccess,
   token,
-  apiBase = "http://127.0.0.1:8000/api/v1",
+  apiBase = getApiBaseUrl(),
   claims = []
 }: AdversarialFloorViewerProps) {
   const [showInterveneModal, setShowInterveneModal] = useState(false);

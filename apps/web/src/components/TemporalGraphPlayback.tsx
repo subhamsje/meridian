@@ -1,4 +1,5 @@
 "use client";
+import { getApiBaseUrl } from "@/lib/utils";
 
 import React, { useState, useEffect } from "react";
 import { Play, Pause, RotateCcw, Clock, ShieldCheck, ArrowRight, TrendingUp, Layers } from "lucide-react";
@@ -29,7 +30,7 @@ export default function TemporalGraphPlayback({
   companyName,
   availableYears = [2021, 2022, 2023, 2024, 2025, 2026],
   initialYear = 2026,
-  apiBaseUrl = "http://127.0.0.1:8000"
+  apiBaseUrl = getApiBaseUrl().replace(/\/api\/v1$/, "")
 }: TemporalGraphPlaybackProps) {
   const [selectedYear, setSelectedYear] = useState<number>(initialYear);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);

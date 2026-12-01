@@ -1,4 +1,5 @@
 "use client";
+import { getApiBaseUrl } from "@/lib/utils";
 
 import React, { useState, useEffect } from "react";
 import { MessageSquare, ShieldCheck, Database, Scale, Send, CornerDownLeft, Sparkles, X, ChevronRight, AlertTriangle } from "lucide-react";
@@ -41,7 +42,7 @@ export default function AgentInterviewDrawer({
   evidenceItems = [],
   claims = [],
   token,
-  apiBase = "http://127.0.0.1:8000/api/v1"
+  apiBase = getApiBaseUrl()
 }: AgentInterviewDrawerProps) {
   const [activeTab, setActiveTab] = useState<"chat" | "vault" | "claims">("chat");
   const [messages, setMessages] = useState<Array<{
