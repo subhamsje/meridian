@@ -1147,18 +1147,93 @@ export default function WorkspaceApp() {
           </Link>
         </div>
 
-        <div className="flex items-center space-x-2.5 shrink-0">
+        <div className="flex items-center space-x-2 shrink-0 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setShowScenarioModal(true)}
-            className="px-4 py-2 rounded-full border border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium flex items-center space-x-1.5 cursor-pointer shadow-xs transition-all"
+            className="px-3.5 py-2 rounded-full border border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium flex items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New</span>
           </button>
+
+          {invDetail && (
+            <>
+              <button
+                onClick={() => setShowGodViewModal(true)}
+                className="hidden xl:inline-flex px-3.5 py-2 rounded-full border border-[#EAE6DE] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                title="God-View Inject Exogenous Event"
+              >
+                <Zap className="w-3.5 h-3.5 text-[#94671A]" />
+                <span>God-View</span>
+              </button>
+
+              <button
+                onClick={() => setShowInterviewModal(true)}
+                className="hidden xl:inline-flex px-3.5 py-2 rounded-full border border-[#EAE6DE] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                title="1-on-1 Specialist Interview"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[#4F46E5]" />
+                <span>Interview</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setShowSurveyModal(true);
+                  setSurveyResult(null);
+                }}
+                className="hidden lg:inline-flex px-3.5 py-2 rounded-full border border-[#EAE6DE] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                title="Broadcast Survey to All Specialists"
+              >
+                <Send className="w-3.5 h-3.5 text-[#4F46E5]" />
+                <span>Survey</span>
+              </button>
+
+              <button
+                onClick={() => setShowMultiCompanyModal(true)}
+                className="hidden md:inline-flex px-3.5 py-2 rounded-full border border-[#EAE6DE] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                title="Compare Peers"
+              >
+                <BarChart3 className="w-3.5 h-3.5 text-[#4F46E5]" />
+                <span>Compare</span>
+              </button>
+
+              <button
+                onClick={handleDownloadExcelModel}
+                disabled={downloadingExcel}
+                className="hidden md:inline-flex px-3.5 py-2 rounded-full border border-[#EAE6DE] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                title="Download Financial Model (.xlsx)"
+              >
+                <Download className={`w-3.5 h-3.5 text-[#4F46E5] ${downloadingExcel ? "animate-bounce" : ""}`} />
+                <span>{downloadingExcel ? "Exporting..." : ".XLSX"}</span>
+              </button>
+
+              {!isExecuting && invDetail?.status !== "COMPLETED" && (
+                <button
+                  onClick={handleResumeCheckpoint}
+                  disabled={resumingCheckpoint}
+                  className="px-3.5 py-2 rounded-full bg-[#A47B48] hover:bg-[#8e6838] text-white text-xs font-sans font-medium flex items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                >
+                  <RotateCw className={`w-3.5 h-3.5 ${resumingCheckpoint ? "animate-spin" : ""}`} />
+                  <span>{resumingCheckpoint ? "Resuming..." : "Resume"}</span>
+                </button>
+              )}
+
+              {isExecuting && (
+                <button
+                  onClick={handleCancelExecution}
+                  className="px-3.5 py-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-sans font-medium flex items-center space-x-1.5 cursor-pointer shadow-xs transition-all whitespace-nowrap"
+                >
+                  <Pause className="w-3.5 h-3.5" />
+                  <span>Cancel</span>
+                </button>
+              )}
+            </>
+          )}
+
           <button
             onClick={() => handleRunInvestigation(false)}
             disabled={isExecuting || !selectedInvId}
-            className={`px-5 py-2 rounded-full font-sans text-xs font-medium flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all ${
+            className={`px-5 py-2 rounded-full font-sans text-xs font-medium flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all whitespace-nowrap ${
               isExecuting
                 ? "bg-[#4F46E5] text-white animate-pulse"
                 : "bg-[#111815] hover:bg-[#4F46E5] text-white"
@@ -1395,151 +1470,6 @@ export default function WorkspaceApp() {
         {invDetail ? (
           <>
             {/* Unified Topbar */}
-            <header className="bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 px-4 sm:px-8 flex items-center justify-between shrink-0 sticky top-0 z-40">
-              <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
-                <button
-                  onClick={() => setMobileSidebarOpen(true)}
-                  className="lg:hidden p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
-                  aria-label="Toggle Navigation Drawer"
-                >
-                  <Menu className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setSidebarCollapsed(prev => !prev)}
-                  className="hidden lg:inline-flex p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
-                  title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-                  aria-label="Toggle Desktop Sidebar"
-                >
-                  <Columns className="w-4 h-4" />
-                </button>
-                <div className="overflow-hidden">
-                  <div className="flex items-center space-x-2">
-                    <h1 className="text-sm sm:text-sm font-serif font-semibold text-forest truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
-                      {invDetail.title}
-                    </h1>
-                    <span className={`text-xs sm:text-xs font-sans uppercase px-2 py-0.5 rounded-full shrink-0 ${
-                      invDetail.status === "COMPLETED"
-                        ? "bg-success/10 text-success border border-success/25"
-                        : "bg-brass/10 text-brass border border-brass/30 animate-pulse"
-                    }`}>
-                      {invDetail.status}
-                    </span>
-                  </div>
-                  <div className="text-xs sm:text-xs text-neutral font-sans flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
-                    <span className="glass-pill-light px-2 py-0.5 rounded text-xs font-sans">{invDetail.debate_mode || "Adversarial"}</span>
-                    <span></span>
-                    <span className="font-semibold text-forest">{societyAgents.length} Agents</span>
-                    <span className="hidden sm:inline"></span>
-                    <span className="hidden sm:inline">{interactions.length} Interactions</span>
-                    <span className="hidden md:inline"></span>
-                    <span className="hidden md:inline font-sans text-success font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Controls */}
-              <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-                <button aria-label="Action button"
-                  onClick={() => setShowGodViewModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-warning text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
-                  title="God-View Inject Exogenous Event"
-                >
-                  <Zap className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">God-View</span>
-                </button>
-
-                <button aria-label="Action button"
-                  onClick={() => setShowInterviewModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-brass text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
-                  title="1-on-1 Specialist Interview"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden md:inline">1-on-1 </span><span className="hidden sm:inline">Interview</span>
-                </button>
-
-                <button aria-label="Action button"
-                  onClick={() => {
-                    setShowSurveyModal(true);
-                    setSurveyResult(null);
-                  }}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
-                  title="Broadcast Survey to All Specialists"
-                >
-                  <Send className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">Survey</span>
-                </button>
-
-                <button aria-label="Action button"
-                  onClick={() => handleRunInvestigation(false)}
-                  disabled={isExecuting}
-                  className={`px-3.5 sm:px-4 py-2 rounded-full font-sans text-xs font-medium flex items-center space-x-1.5 cursor-pointer shadow-md transition-all shrink-0 ${
-                    isExecuting
-                      ? "bg-success text-white animate-pulse"
-                      : "bg-[#111815] hover:bg-success text-white active:scale-95 shadow-black/10"
-                  }`}
-                  title="Launch End-to-End Autonomous Multi-Agent Investigation"
-                >
-                  {isExecuting ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                      <span className="hidden sm:inline">Investigating...</span>
-                      <span className="sm:hidden">Running</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 fill-current shrink-0 text-sage-light" />
-                      <span className="hidden sm:inline">Run Investigation</span>
-                      <span className="sm:hidden">Investigate</span>
-                    </>
-                  )}
-                </button>
-                {isExecuting && (
-                  <button aria-label="Abort Active Investigation Execution"
-                    onClick={handleCancelExecution}
-                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-800/90 hover:bg-red-900 text-white font-sans text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
-                    title="Abort Active Investigation Execution"
-                  >
-                    <Pause className="w-3.5 h-3.5 shrink-0" />
-                    <span className="hidden sm:inline">Cancel</span>
-                  </button>
-                )}
-
-                {/* Crash Recovery & Resume from Checkpoint Action */}
-                {!isExecuting && invDetail?.status !== "COMPLETED" && (
-                  <button aria-label="Resume Investigation from Durable SQLite/Postgres Checkpoint"
-                    onClick={handleResumeCheckpoint}
-                    disabled={resumingCheckpoint}
-                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-brass hover:bg-[#8e6838] text-white font-sans text-xs flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm shrink-0"
-                    title="Resume Investigation from Durable SQLite/Postgres Checkpoint"
-                  >
-                    <RotateCw className={`w-3.5 h-3.5 ${resumingCheckpoint ? "animate-spin" : ""}`} />
-                    <span className="hidden sm:inline">{resumingCheckpoint ? "Resuming..." : "Resume from Checkpoint"}</span>
-                    <span className="sm:hidden">Resume</span>
-                  </button>
-                )}
-
-                {/* Multi-Company Comparison Trigger */}
-                <button aria-label="Action button"
-                  onClick={() => setShowMultiCompanyModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-forest text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
-                  title="Open Comparative Intelligence Studio (Peer Benchmarking)"
-                >
-                  <BarChart3 className="w-3.5 h-3.5 text-brass" />
-                  <span className="hidden lg:inline">Compare Peers</span>
-                </button>
-
-                {/* Excel Financial Model Export Action */}
-                <button aria-label="Download Institutional 6-Tab Financial Model (.xlsx)"
-                  onClick={handleDownloadExcelModel}
-                  disabled={downloadingExcel}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
-                  title="Download Institutional 6-Tab Financial Model (.xlsx)"
-                >
-                  <Download className={`w-3.5 h-3.5 ${downloadingExcel ? "animate-bounce" : ""}`} />
-                  <span className="hidden lg:inline">{downloadingExcel ? "Exporting..." : ".XLSX Model"}</span>
-                </button>
-              </div>
-            </header>
 
             {/* Sub-Header Checkpoint Stepper & Tab Bar */}
             <div className="border-b border-[#EAE6DE]/60 bg-[#FAF8F5]/90 backdrop-blur-md px-3 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs shrink-0 select-none">
