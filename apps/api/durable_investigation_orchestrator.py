@@ -36,8 +36,8 @@ def _build_verified_sources(evidence_items: List[EvidenceItem], db: Session, inv
         sources_out.append({
             "title": src.title if src else "Verified Institutional Filing",
             "url": src.url if (src and src.url) else "https://www.sec.gov/edgar/searchedgar/companysearch",
-            "source_tier": src.source_tier if src else "tier_1_primary",
-            "excerpt": (ev.extracted_text or "")[:240],
+            "source_tier": (getattr(src, "source_tier", None) or getattr(src, "source_type", None) or "tier_1_primary") if src else "tier_1_primary",
+            "excerpt": (getattr(ev, "extracted_passage", "") or "")[:240],
             "retrieved_at": (ev.created_at.isoformat() if ev.created_at else datetime.utcnow().isoformat())
         })
     if not sources_out:
@@ -463,11 +463,11 @@ class DurableInvestigationOrchestrator:
                 }, db, investigation.id)
 
                 emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
-                    "specialist": author_role,
-                    "role": author_role,
+                    "specialist": getattr(target_claim, "proposing_specialist_id", "Author Specialist"),
+                    "role": getattr(target_claim, "proposing_specialist_id", "Author Specialist"),
                     "tool": "query_sec_xbrl",
                     "query": challenge.exact_issue[:100],
-                    "thought": f"{author_role} is retrieving primary filings to formulate a rebuttal or concession."
+                    "thought": f"{getattr(target_claim, 'proposing_specialist_id', 'Author Specialist')} is retrieving primary filings to formulate a rebuttal or concession."
                 }, db, investigation.id)
 
                 # Solicit direct rebuttal from authoring specialist
@@ -501,12 +501,16 @@ class DurableInvestigationOrchestrator:
                 }, db, investigation.id)
 
                 rebuttal_sources = _build_verified_sources(all_evidence[2:4] if len(all_evidence) > 3 else all_evidence, db, investigation.id)
+                _resp_role = getattr(rebuttal, "responding_agent_role", getattr(rebuttal, "author_role", "Author Specialist"))
+                _resp_arg = getattr(rebuttal, "argument_text", getattr(rebuttal, "counter_argument", "Evidence-grounded rebuttal"))
+                _rev_summary = getattr(revision, "reason_for_change", getattr(revision, "revised_statement", "")) if revision else ""
+                _rev_text = f" | Epistemic Adjustment: {_rev_summary}" if _rev_summary else ""
                 emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
                     "turn_type": "concession" if rebuttal.rebuttal_type == "concession" else "rebuttal",
-                    "speaker": resp_role,
-                    "role": resp_role,
+                    "speaker": _resp_role,
+                    "role": _resp_role,
                     "claim_id": target_claim.id,
-                    "statement": f"{resp_arg}{rev_text}",
+                    "statement": f"{_resp_arg}{_rev_text}",
                     "confidence": target_claim.confidence,
                     "sources": rebuttal_sources
                 }, db, investigation.id)
@@ -802,11 +806,11 @@ class DurableInvestigationOrchestrator:
                 }, db, investigation.id)
 
                 emit_execution_event(execution.id, "adversarial_debate", "agent_thinking", {
-                    "specialist": author_role,
-                    "role": author_role,
+                    "specialist": getattr(target_claim, "proposing_specialist_id", "Author Specialist"),
+                    "role": getattr(target_claim, "proposing_specialist_id", "Author Specialist"),
                     "tool": "query_sec_xbrl",
                     "query": challenge.exact_issue[:100],
-                    "thought": f"{author_role} is retrieving primary filings to formulate a rebuttal or concession."
+                    "thought": f"{getattr(target_claim, 'proposing_specialist_id', 'Author Specialist')} is retrieving primary filings to formulate a rebuttal or concession."
                 }, db, investigation.id)
 
                 rebuttal, revision = ClaimDrivenDebateEngine.execute_rebuttal(
@@ -824,12 +828,16 @@ class DurableInvestigationOrchestrator:
                 }, db, investigation.id)
 
                 rebuttal_sources = _build_verified_sources(all_evidence[2:4] if len(all_evidence) > 3 else all_evidence, db, investigation.id)
+                _resp_role = getattr(rebuttal, "responding_agent_role", getattr(rebuttal, "author_role", "Author Specialist"))
+                _resp_arg = getattr(rebuttal, "argument_text", getattr(rebuttal, "counter_argument", "Evidence-grounded rebuttal"))
+                _rev_summary = getattr(revision, "reason_for_change", getattr(revision, "revised_statement", "")) if revision else ""
+                _rev_text = f" | Epistemic Adjustment: {_rev_summary}" if _rev_summary else ""
                 emit_execution_event(execution.id, "adversarial_debate", "debate_turn", {
                     "turn_type": "concession" if rebuttal.rebuttal_type == "concession" else "rebuttal",
-                    "speaker": resp_role,
-                    "role": resp_role,
+                    "speaker": _resp_role,
+                    "role": _resp_role,
                     "claim_id": target_claim.id,
-                    "statement": f"{resp_arg}{rev_text}",
+                    "statement": f"{_resp_arg}{_rev_text}",
                     "confidence": target_claim.confidence,
                     "sources": rebuttal_sources
                 }, db, investigation.id)

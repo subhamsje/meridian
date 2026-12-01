@@ -10,6 +10,10 @@ export const API_BASE =
     ? (process.env.NEXT_PUBLIC_API_URL || "/api/v1")
     : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
 
+export function getApiBaseUrl(): string {
+  return API_BASE;
+}
+
 /**
  * Safely parses JSON from a Response object without ever throwing a SyntaxError
  * when receiving plaintext error bodies like "Internal Server Error" or 502/500 pages.

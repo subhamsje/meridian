@@ -56,10 +56,7 @@ def test_investigation_execution_lifecycle_and_cancellation(client: TestClient, 
     assert cancel_res.status_code == 200
     assert cancel_res.json()["status"] == "cancelled"
 
-    # 6. Verify 19-Section Investment Dossier
+    # 6. Verify Hard Debate-to-Report Gate blocks Dossier (409 Conflict) on cancelled execution
     dossier_res = client.get(f"/api/v1/investigations/{inv_id}/dossier", headers=headers)
-    assert dossier_res.status_code == 200
-    dossier = dossier_res.json()
-    assert len(dossier["sections"]) == 19
-    assert dossier["investment_decision"] is not None
-    assert "0 primary documentary sources" not in dossier["investment_decision"]["overall_verdict"]
+    assert dossier_res.status_code == 409
+    assert "detail" in dossier_res.json()

@@ -2029,14 +2029,7 @@ def get_investigation_events(id: str, db: Session = Depends(get_db)):
     if not events:
         # Fallback synthetic seed events from existing interactions for telemetry audit drawer
         interactions = db.query(Interaction).filter(Interaction.investigation_id == id).all()
-        enforce_debate_completed_gate(inv, db)
-    all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
-    surviving_claims = [
-        c for c in all_claims
-        if (c.verdict or "").upper() in ("SUPPORTED", "PARTIALLY_SUPPORTED")
-        or (c.status or "").lower() in ("supported", "partially_supported")
-    ]
-    claims = surviving_claims if surviving_claims else all_claims
+        claims = db.query(Claim).filter(Claim.investigation_id == id).all()
         out = []
         seq = 1
         for c in claims[:3]:
@@ -2144,7 +2137,6 @@ def export_investigation_json(
         raise HTTPException(status_code=404, detail="Investigation not found")
 
     company = inv.company
-    enforce_debate_completed_gate(inv, db)
     all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
     surviving_claims = [
         c for c in all_claims
@@ -2216,7 +2208,6 @@ def export_investigation_csv(
     if not inv:
         raise HTTPException(status_code=404, detail="Investigation not found")
 
-    enforce_debate_completed_gate(inv, db)
     all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
     surviving_claims = [
         c for c in all_claims
@@ -2273,7 +2264,6 @@ def export_investigation_markdown(
 
     company_name = inv.company.name if inv.company else "Target Enterprise"
     ticker = inv.company.ticker if inv.company and inv.company.ticker else "PRIVATE"
-    enforce_debate_completed_gate(inv, db)
     all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
     surviving_claims = [
         c for c in all_claims
@@ -2581,7 +2571,6 @@ def evaluate_investigation_research_gaps(
 
     company_name = inv.company.name if inv.company else "Subject Entity"
     evs = db.query(EvidenceItem).filter(EvidenceItem.investigation_id == id).all()
-    enforce_debate_completed_gate(inv, db)
     all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
     surviving_claims = [
         c for c in all_claims
@@ -2848,7 +2837,6 @@ def export_investigation_excel_model(
 
     company = inv.company
     thesis = db.query(InvestmentThesis).filter(InvestmentThesis.investigation_id == id).first()
-    enforce_debate_completed_gate(inv, db)
     all_claims = db.query(Claim).filter(Claim.investigation_id == id).all()
     surviving_claims = [
         c for c in all_claims
