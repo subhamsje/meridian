@@ -2,7 +2,7 @@
 
 @theme {
   --color-forest: #0F172A;
-  --color-ivory: #F4F1E9;
+  --color-ivory: #FBF9F4;
   --color-stone: #D6D0C3;
   --color-stone-light: #E8E3D7;
   --color-stone-dark: #B8B0A0;
@@ -28,7 +28,7 @@
 }
 
 :root {
-  --background: #F4F1E9;
+  --background: #FBF9F4;
   --foreground: #303633;
   --surface: #FFFFFF;
   --surface-stone: #E8E3D7;
@@ -44,7 +44,7 @@ html {
 }
 
 body {
-  background-color: #F4F1E9;
+  background-color: #FBF9F4;
   color: #303633;
   font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
@@ -126,7 +126,7 @@ body {
 /* Institutional Top Navigation Bar (Deep Forest executive finish) */
 .editorial-nav-bar {
   background: #0F172A;
-  color: #F4F1E9;
+  color: #FBF9F4;
   border-bottom: 1px solid #1E293B;
   box-shadow: 0 1px 3px rgba(23, 43, 39, 0.08);
 }
@@ -176,7 +176,7 @@ body {
 .editorial-action-btn {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(214, 208, 195, 0.25);
-  color: #F4F1E9;
+  color: #FBF9F4;
   border-radius: 4px;
   transition: all 0.15s ease;
 }
@@ -212,14 +212,14 @@ body {
 
 /* Warm Ivory Canvas (Background canvas) */
 .surface-ivory {
-  background: #F4F1E9;
+  background: #FBF9F4;
   border: 1px solid #D6D0C3;
 }
 
 /* Deep Forest Surface (Executive cards, high-contrast summaries) */
 .surface-forest {
   background: #0F172A;
-  color: #F4F1E9;
+  color: #FBF9F4;
   border: 1px solid #1E293B;
 }
 
@@ -291,7 +291,7 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
-  background-color: #F4F1E9;
+  background-color: #FBF9F4;
   color: #303633;
 }
 
@@ -321,7 +321,7 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F1E9;
+  background: #FBF9F4;
 }
 ::-webkit-scrollbar-thumb {
   background: #D6D0C3;
