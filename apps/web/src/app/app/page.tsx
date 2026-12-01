@@ -948,18 +948,18 @@ export default function WorkspaceApp() {
   if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 bg-ivory">
-        <div className="w-full max-w-md bg-white border border-stone rounded p-8">
+        <div className="w-full max-w-md bg-white border border-[#EAE6DE] rounded p-8">
           <div className="flex items-center space-x-3 mb-6">
-            <div className="w-7 h-7 rounded bg-ivory border border-stone flex items-center justify-center font-mono font-semibold text-graphite text-xs">
+            <div className="w-7 h-7 rounded bg-ivory border border-[#EAE6DE] flex items-center justify-center font-sans font-semibold text-graphite text-xs">
               M
             </div>
             <div>
               <div className="font-semibold text-forest uppercase tracking-wider text-xs">Meridian</div>
-              <div className="text-xs text-neutral font-mono">Multi-Agent Simulation & Debate SaaS</div>
+              <div className="text-xs text-neutral font-sans">Multi-Agent Simulation & Debate SaaS</div>
             </div>
           </div>
 
-          <h2 className="text-xl font-serif text-forest mb-1.5">
+          <h2 className="text-2xl font-serif text-forest mb-1.5">
             {isRegistering ? "Create Institutional Seat" : "Authenticate Workspace"}
           </h2>
           <p className="text-xs text-neutral mb-4 leading-relaxed">
@@ -973,11 +973,11 @@ export default function WorkspaceApp() {
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-1.5">
                 <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-                <span className="font-mono text-xs uppercase tracking-wider text-sage-light font-semibold">
+                <span className="font-sans text-xs uppercase tracking-wider text-sage-light font-semibold">
                   Institutional Flagship Demo
                 </span>
               </div>
-              <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-white/10 text-stone">
+              <span className="font-sans text-xs px-1.5 py-0.5 rounded bg-white/10 text-stone">
                 NASDAQ: NVDA
               </span>
             </div>
@@ -1009,19 +1009,19 @@ export default function WorkspaceApp() {
           </div>
 
           <div className="relative flex py-2 items-center mb-4">
-            <div className="flex-grow border-t border-stone"></div>
-            <span className="flex-shrink mx-3 text-xs font-mono text-neutral uppercase">Or Authenticate Workspace</span>
-            <div className="flex-grow border-t border-stone"></div>
+            <div className="flex-grow border-t border-[#EAE6DE]"></div>
+            <span className="flex-shrink mx-3 text-xs font-sans text-neutral uppercase">Or Authenticate Workspace</span>
+            <div className="flex-grow border-t border-[#EAE6DE]"></div>
           </div>
 
           {/* Quick Demo Seat Preset Fill */}
           <div className="mb-4 p-2.5 rounded bg-ivory border border-brass/30 text-xs flex items-center justify-between">
             <div>
-              <div className="text-xs font-mono text-brass font-semibold flex items-center space-x-1.5">
+              <div className="text-xs font-sans text-brass font-semibold flex items-center space-x-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Audited Institutional Seat</span>
               </div>
-              <div className="text-xs text-neutral font-mono mt-0.5">lead.analyst@meridian.internal</div>
+              <div className="text-xs text-neutral font-sans mt-0.5">lead.analyst@meridian.internal</div>
             </div>
             <button aria-label="Action button"
               type="button"
@@ -1030,7 +1030,7 @@ export default function WorkspaceApp() {
                 setPassword("InstitutionalPassword2026!");
                 setIsRegistering(false);
               }}
-              className="px-2.5 py-1 rounded bg-forest hover:bg-[#1E293B] text-white text-xs font-mono cursor-pointer transition-colors shadow-xs shrink-0"
+              className="px-2.5 py-1 rounded bg-forest hover:bg-[#1E293B] text-white text-xs font-sans cursor-pointer transition-colors shadow-xs shrink-0"
             >
               Quick Fill
             </button>
@@ -1047,47 +1047,47 @@ export default function WorkspaceApp() {
             {isRegistering && (
               <>
                 <div>
-                  <label className="block text-neutral mb-1 font-mono uppercase text-xs">Full Name</label>
+                  <label className="block text-neutral mb-1 font-sans uppercase text-xs">Full Name</label>
                   <input 
                     type="text" 
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                    className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
                   />
                 </div>
                 <div>
-                  <label className="block text-neutral mb-1 font-mono uppercase text-xs">Organization Name</label>
+                  <label className="block text-neutral mb-1 font-sans uppercase text-xs">Organization Name</label>
                   <input 
                     type="text" 
                     value={orgName}
                     onChange={(e) => setOrgName(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                    className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label className="block text-neutral mb-1 font-mono uppercase text-xs">Work Email</label>
+              <label className="block text-neutral mb-1 font-sans uppercase text-xs">Work Email</label>
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
               />
             </div>
 
             <div>
-              <label className="block text-neutral mb-1 font-mono uppercase text-xs">Password</label>
+              <label className="block text-neutral mb-1 font-sans uppercase text-xs">Password</label>
               <input 
                 type="password" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
               />
             </div>
 
@@ -1100,7 +1100,7 @@ export default function WorkspaceApp() {
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-stone text-center">
+          <div className="mt-6 pt-4 border-t border-[#EAE6DE] text-center">
             <button aria-label="Action button"
               type="button"
               onClick={() => setIsRegistering(!isRegistering)}
@@ -1122,15 +1122,15 @@ export default function WorkspaceApp() {
           LEFT SIDEBAR: Projects, Simulations & Navigation
          ========================================================================= */}
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-80 xl:w-88 border-r border-stone bg-white flex-col justify-between shrink-0">
+      <aside className="hidden lg:flex w-80 xl:w-88 border-r border-[#EAE6DE] bg-white flex-col justify-between shrink-0">
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
-          <div className="h-16 border-b border-stone px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
+          <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
             <Link href="/" className="flex items-center space-x-2.5 group">
               <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-semibold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif font-semibold text-base tracking-tight text-[#111815] group-hover:text-success transition-colors">
+              <span className="font-serif font-semibold text-sm tracking-tight text-[#111815] group-hover:text-success transition-colors">
                 Meridian<span className="text-success">.</span>
               </span>
             </Link>
@@ -1145,49 +1145,49 @@ export default function WorkspaceApp() {
           </div>
 
           {/* Org Pill */}
-          <div className="px-4 py-2 border-b border-stone bg-ivory flex items-center justify-between text-xs shrink-0">
+          <div className="px-4 py-2 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs shrink-0">
             <div className="flex items-center space-x-2 overflow-hidden">
               <Building2 className="w-3.5 h-3.5 text-neutral shrink-0" />
               <span className="text-neutral truncate font-medium text-xs">
                 {user?.organization?.name || "Corporate Strategy Org"}
               </span>
             </div>
-            <span className="text-xs px-1.5 py-0.5 rounded bg-ivory text-success border border-stone font-mono shrink-0">
+            <span className="text-xs px-1.5 py-0.5 rounded bg-ivory text-success border border-[#EAE6DE] font-sans shrink-0">
               ACTIVE
             </span>
           </div>
 
           {/* Watchlist & Thesis Invalidation Surveillance Toggle */}
-          <div className="px-3 pt-2 pb-1 border-b border-stone bg-[#FAF8F5]">
+          <div className="px-3 pt-2 pb-1 border-b border-[#EAE6DE] bg-[#FAF8F5]">
             <button aria-label="Action button"
               onClick={() => setShowWatchlistSidebar(prev => !prev)}
-              className={`w-full p-2 rounded-md border text-xs font-mono flex items-center justify-between transition-all cursor-pointer ${
+              className={`w-full p-2 rounded-md border text-xs font-sans flex items-center justify-between transition-all cursor-pointer ${
                 showWatchlistSidebar
                   ? "bg-forest text-white border-forest shadow-xs"
-                  : "bg-white text-forest border-stone hover:border-brass"
+                  : "bg-white text-forest border-[#EAE6DE] hover:border-brass"
               }`}
             >
               <span className="flex items-center space-x-1.5 font-semibold">
                 <AlertTriangle className={`w-3.5 h-3.5 ${showWatchlistSidebar ? "text-brass" : "text-amber-600"}`} />
                 <span>Surveillance & Watchlist</span>
               </span>
-              <span className={`text-xs px-1.5 py-0.2 rounded font-mono ${showWatchlistSidebar ? "bg-white/20 text-white" : "bg-amber-100 text-amber-900 border border-amber-300"}`}>
+              <span className={`text-xs px-1.5 py-0.2 rounded font-sans ${showWatchlistSidebar ? "bg-white/20 text-white" : "bg-amber-100 text-amber-900 border border-amber-300"}`}>
                 Live
               </span>
             </button>
 
             {/* Watchlist Quick Peek Panel */}
             {showWatchlistSidebar && (
-              <div className="mt-2 space-y-1.5 text-xs font-mono animate-in fade-in duration-150 pb-1">
+              <div className="mt-2 space-y-1.5 text-xs font-sans animate-in fade-in duration-150 pb-1">
                 {[
                   { ticker: "NVDA", name: "NVIDIA Corp", status: "SAFE", trigger: "inv_01: Gross Margin 75.1% > 68.0%" },
                   { ticker: "CRWD", name: "CrowdStrike", status: "SAFE", trigger: "inv_02: Net Retention 119% > 110%" },
                   { ticker: "PLTR", name: "Palantir Tech", status: "SAFE", trigger: "inv_03: Gov Growth 24% > 15%" }
                 ].map((w, wIdx) => (
-                  <div key={wIdx} className="p-2 rounded bg-white border border-stone shadow-xs">
+                  <div key={wIdx} className="p-2 rounded bg-white border border-[#EAE6DE] shadow-xs">
                     <div className="flex items-center justify-between mb-0.5">
                       <span className="font-semibold text-forest">{w.ticker}</span>
-                      <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-800 border border-[#C7D2FE]">
+                      <span className="text-xs font-sans px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-800 border border-[#C7D2FE]">
                         {w.status}
                       </span>
                     </div>
@@ -1199,7 +1199,7 @@ export default function WorkspaceApp() {
           </div>
 
           {/* Scenarios / Investigations List */}
-          <div className="p-3 text-xs font-mono text-neutral uppercase tracking-wider flex items-center justify-between shrink-0">
+          <div className="p-3 text-xs font-sans text-neutral uppercase tracking-wider flex items-center justify-between shrink-0">
             <span>Investigations Roster</span>
             <span>{investigations.length} Total</span>
           </div>
@@ -1217,18 +1217,18 @@ export default function WorkspaceApp() {
                   className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer ${
                     selectedInvId === inv.id
                       ? "bg-ivory border-brass text-forest"
-                      : "bg-ivory border-stone text-neutral hover:text-graphite hover:bg-ivory"
+                      : "bg-ivory border-[#EAE6DE] text-neutral hover:text-graphite hover:bg-ivory"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-medium text-xs text-graphite truncate">{inv.title}</span>
-                    <span className={`text-xs font-mono px-1.5 py-0.2 rounded shrink-0 ${
+                    <span className={`text-xs font-sans px-1.5 py-0.2 rounded shrink-0 ${
                       inv.status === "COMPLETED" ? "bg-[#EEF2FF] text-success" : "bg-[#EEF3F0] text-brass"
                     }`}>
                       {inv.status}
                     </span>
                   </div>
-                  <div className="text-xs text-neutral font-mono truncate">
+                  <div className="text-xs text-neutral font-sans truncate">
                     {new Date(inv.created_at).toLocaleDateString()}  {inv.depth || "6 Agents"}
                   </div>
                 </button>
@@ -1238,7 +1238,7 @@ export default function WorkspaceApp() {
         </div>
 
         {/* User Footer */}
-        <div className="p-3 border-t border-stone bg-ivory flex items-center justify-between text-xs shrink-0">
+        <div className="p-3 border-t border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs shrink-0">
           <div className="overflow-hidden">
             <div className="font-medium text-graphite truncate text-xs">{user?.full_name}</div>
             <div className="text-xs text-neutral truncate">{user?.email}</div>
@@ -1260,14 +1260,14 @@ export default function WorkspaceApp() {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity" 
             onClick={() => setMobileSidebarOpen(false)} 
           />
-          <aside className="relative w-80 max-w-[85vw] h-full bg-white border-r border-stone flex flex-col justify-between z-10 shadow-2xl">
+          <aside className="relative w-80 max-w-[85vw] h-full bg-white border-r border-[#EAE6DE] flex flex-col justify-between z-10 shadow-2xl">
             <div className="flex flex-col flex-1 overflow-hidden">
-              <div className="h-16 border-b border-stone px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
+              <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
                 <Link href="/" className="flex items-center space-x-2.5 group">
                   <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-semibold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
                     M
                   </div>
-                  <span className="font-serif font-semibold text-base tracking-tight text-[#111815] group-hover:text-success transition-colors">
+                  <span className="font-serif font-semibold text-sm tracking-tight text-[#111815] group-hover:text-success transition-colors">
                     Meridian<span className="text-success">.</span>
                   </span>
                 </Link>
@@ -1291,19 +1291,19 @@ export default function WorkspaceApp() {
                 </div>
               </div>
 
-              <div className="px-4 py-2 border-b border-stone bg-ivory flex items-center justify-between text-xs shrink-0">
+              <div className="px-4 py-2 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs shrink-0">
                 <div className="flex items-center space-x-2 overflow-hidden">
                   <Building2 className="w-3.5 h-3.5 text-neutral shrink-0" />
                   <span className="text-neutral truncate font-medium text-xs">
                     {user?.organization?.name || "Corporate Strategy Org"}
                   </span>
                 </div>
-                <span className="text-xs px-1.5 py-0.5 rounded bg-ivory text-success border border-stone font-mono">
+                <span className="text-xs px-1.5 py-0.5 rounded bg-ivory text-success border border-[#EAE6DE] font-sans">
                   ACTIVE
                 </span>
               </div>
 
-              <div className="p-3 text-xs font-mono text-neutral uppercase tracking-wider flex items-center justify-between shrink-0">
+              <div className="p-3 text-xs font-sans text-neutral uppercase tracking-wider flex items-center justify-between shrink-0">
                 <span>Investigations Roster</span>
                 <span>{investigations.length}</span>
               </div>
@@ -1319,18 +1319,18 @@ export default function WorkspaceApp() {
                     className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer ${
                       selectedInvId === inv.id
                         ? "bg-ivory border-brass text-forest"
-                        : "bg-ivory border-stone text-neutral hover:text-graphite hover:bg-ivory"
+                        : "bg-ivory border-[#EAE6DE] text-neutral hover:text-graphite hover:bg-ivory"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-xs text-graphite truncate">{inv.title}</span>
-                      <span className={`text-xs font-mono px-1.5 py-0.2 rounded shrink-0 ${
+                      <span className={`text-xs font-sans px-1.5 py-0.2 rounded shrink-0 ${
                         inv.status === "COMPLETED" ? "bg-[#EEF2FF] text-success" : "bg-[#EEF3F0] text-brass"
                       }`}>
                         {inv.status}
                       </span>
                     </div>
-                    <div className="text-xs text-neutral font-mono truncate">
+                    <div className="text-xs text-neutral font-sans truncate">
                       {new Date(inv.created_at).toLocaleDateString()}  {inv.depth || "6 Agents"}
                     </div>
                   </button>
@@ -1338,7 +1338,7 @@ export default function WorkspaceApp() {
               </div>
             </div>
 
-            <div className="p-3 border-t border-stone bg-ivory flex items-center justify-between text-xs shrink-0">
+            <div className="p-3 border-t border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs shrink-0">
               <div className="overflow-hidden">
                 <div className="font-medium text-graphite truncate text-xs">{user?.full_name}</div>
                 <div className="text-xs text-neutral truncate">{user?.email}</div>
@@ -1361,7 +1361,7 @@ export default function WorkspaceApp() {
         {invDetail ? (
           <>
             {/* Header: Title, Live Counters & Playback Controls with Unified Glassmorphism */}
-            <header className="meridian-liquid-glass-light h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-40">
+            <header className="meridian-liquid-glass-light h-16 px-4 sm:px-8 flex items-center justify-between shrink-0 sticky top-0 z-40">
               <div className="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
                 <button aria-label="Action button"
                   onClick={() => setMobileSidebarOpen(true)}
@@ -1372,10 +1372,10 @@ export default function WorkspaceApp() {
                 </button>
                 <div className="overflow-hidden">
                   <div className="flex items-center space-x-2">
-                    <h1 className="text-sm sm:text-base font-serif font-semibold text-forest truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
+                    <h1 className="text-sm sm:text-sm font-serif font-semibold text-forest truncate max-w-[170px] sm:max-w-md lg:max-w-lg">
                       {invDetail.title}
                     </h1>
-                    <span className={`text-xs sm:text-xs font-mono uppercase px-2 py-0.5 rounded-full shrink-0 ${
+                    <span className={`text-xs sm:text-xs font-sans uppercase px-2 py-0.5 rounded-full shrink-0 ${
                       invDetail.status === "COMPLETED"
                         ? "bg-success/10 text-success border border-success/25"
                         : "bg-brass/10 text-brass border border-brass/30 animate-pulse"
@@ -1383,14 +1383,14 @@ export default function WorkspaceApp() {
                       {invDetail.status}
                     </span>
                   </div>
-                  <div className="text-xs sm:text-xs text-neutral font-mono flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
-                    <span className="glass-pill-light px-2 py-0.5 rounded text-xs font-mono">{invDetail.debate_mode || "Adversarial"}</span>
+                  <div className="text-xs sm:text-xs text-neutral font-sans flex items-center space-x-1.5 sm:space-x-2 mt-1 truncate">
+                    <span className="glass-pill-light px-2 py-0.5 rounded text-xs font-sans">{invDetail.debate_mode || "Adversarial"}</span>
                     <span></span>
                     <span className="font-semibold text-forest">{societyAgents.length} Agents</span>
                     <span className="hidden sm:inline"></span>
                     <span className="hidden sm:inline">{interactions.length} Interactions</span>
                     <span className="hidden md:inline"></span>
-                    <span className="hidden md:inline font-mono text-success font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
+                    <span className="hidden md:inline font-sans text-success font-semibold">${(analyticsData?.total_cost_usd || 0.014).toFixed(4)}</span>
                   </div>
                 </div>
               </div>
@@ -1399,7 +1399,7 @@ export default function WorkspaceApp() {
               <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
                 <button aria-label="Action button"
                   onClick={() => setShowGodViewModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-warning text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-warning text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="God-View Inject Exogenous Event"
                 >
                   <Zap className="w-3.5 h-3.5 shrink-0" />
@@ -1408,7 +1408,7 @@ export default function WorkspaceApp() {
 
                 <button aria-label="Action button"
                   onClick={() => setShowInterviewModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-brass text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-brass text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="1-on-1 Specialist Interview"
                 >
                   <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -1420,7 +1420,7 @@ export default function WorkspaceApp() {
                     setShowSurveyModal(true);
                     setSurveyResult(null);
                   }}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Broadcast Survey to All Specialists"
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" />
@@ -1454,7 +1454,7 @@ export default function WorkspaceApp() {
                 {isExecuting && (
                   <button aria-label="Abort Active Investigation Execution"
                     onClick={handleCancelExecution}
-                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-800/90 hover:bg-red-900 text-white font-mono text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-800/90 hover:bg-red-900 text-white font-sans text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
                     title="Abort Active Investigation Execution"
                   >
                     <Pause className="w-3.5 h-3.5 shrink-0" />
@@ -1467,7 +1467,7 @@ export default function WorkspaceApp() {
                   <button aria-label="Resume Investigation from Durable SQLite/Postgres Checkpoint"
                     onClick={handleResumeCheckpoint}
                     disabled={resumingCheckpoint}
-                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-brass hover:bg-[#8e6838] text-white font-mono text-xs flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm shrink-0"
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-brass hover:bg-[#8e6838] text-white font-sans text-xs flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm shrink-0"
                     title="Resume Investigation from Durable SQLite/Postgres Checkpoint"
                   >
                     <RotateCw className={`w-3.5 h-3.5 ${resumingCheckpoint ? "animate-spin" : ""}`} />
@@ -1479,7 +1479,7 @@ export default function WorkspaceApp() {
                 {/* Multi-Company Comparison Trigger */}
                 <button aria-label="Action button"
                   onClick={() => setShowMultiCompanyModal(true)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-forest text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-forest text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Open Comparative Intelligence Studio (Peer Benchmarking)"
                 >
                   <BarChart3 className="w-3.5 h-3.5 text-brass" />
@@ -1490,7 +1490,7 @@ export default function WorkspaceApp() {
                 <button aria-label="Download Institutional 6-Tab Financial Model (.xlsx)"
                   onClick={handleDownloadExcelModel}
                   disabled={downloadingExcel}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg glass-pill-light hover:bg-stone/30 text-success text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all"
                   title="Download Institutional 6-Tab Financial Model (.xlsx)"
                 >
                   <Download className={`w-3.5 h-3.5 ${downloadingExcel ? "animate-bounce" : ""}`} />
@@ -1500,7 +1500,7 @@ export default function WorkspaceApp() {
             </header>
 
             {/* Sub-Header Checkpoint Stepper & Tab Bar */}
-            <div className="border-b border-stone/60 bg-[#FAF8F5]/90 backdrop-blur-md px-3 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs shrink-0 select-none">
+            <div className="border-b border-[#EAE6DE]/60 bg-[#FAF8F5]/90 backdrop-blur-md px-3 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs shrink-0 select-none">
               {/* 5-Stage Durable Checkpoint Progression Stepper */}
               <div className="flex items-center space-x-1.5 overflow-x-auto scrollbar-none py-0.5">
                 {[
@@ -1511,7 +1511,7 @@ export default function WorkspaceApp() {
                   { stage: "05 Dossier", key: "dossier", active: invDetail?.status === "COMPLETED" || (activeExecution?.progress_percentage || 0) >= 90 }
                 ].map((s, sIdx) => (
                   <div key={sIdx} className="flex items-center space-x-1.5 shrink-0">
-                    <span className={`px-2 py-0.5 rounded-full font-mono text-xs flex items-center space-x-1 ${
+                    <span className={`px-2 py-0.5 rounded-full font-sans text-xs flex items-center space-x-1 ${
                       s.active
                         ? "bg-forest text-white font-semibold shadow-xs"
                         : "bg-stone/40 text-neutral"
@@ -1522,7 +1522,7 @@ export default function WorkspaceApp() {
                     {sIdx < 4 && <ChevronRight className="w-3 h-3 text-neutral/50" />}
                   </div>
                 ))}
-                <span className="text-xs font-mono text-brass px-2 py-0.5 rounded bg-[#FBF4E8] border border-warning/30 font-semibold ml-1 shrink-0">
+                <span className="text-xs font-sans text-brass px-2 py-0.5 rounded bg-[#FBF4E8] border border-warning/30 font-semibold ml-1 shrink-0">
                   {activeExecution?.progress_percentage ?? (invDetail?.status === "COMPLETED" ? 100 : 75)}% COMPLETE
                 </span>
               </div>
@@ -1531,7 +1531,7 @@ export default function WorkspaceApp() {
               <div className="flex items-center space-x-2 shrink-0">
                 <button aria-label="Action button"
                   onClick={() => setShowRunComparison(true)}
-                  className="px-2.5 py-1 rounded bg-white hover:bg-ivory text-forest border border-stone text-xs font-mono flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-ivory text-forest border border-[#EAE6DE] text-xs font-sans flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
                   title="Compare with Baseline Audit Run"
                 >
                   <GitCompare className="w-3 h-3 text-brass" />
@@ -1541,7 +1541,7 @@ export default function WorkspaceApp() {
             </div>
 
             {/* Sub-Header Tabs with Responsive Horizontal Scroll */}
-            <div className="h-11 border-b border-stone/60 px-3 sm:px-6 bg-ivory/80 backdrop-blur-md flex items-center justify-between text-xs shrink-0 overflow-x-auto scrollbar-none">
+            <div className="h-11 border-b border-[#EAE6DE]/60 px-3 sm:px-6 bg-ivory/80 backdrop-blur-md flex items-center justify-between text-xs shrink-0 overflow-x-auto scrollbar-none">
               <div className="flex items-center space-x-1 shrink-0">
                 {[
                   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -1571,7 +1571,7 @@ export default function WorkspaceApp() {
               </div>
 
               {/* Right: Workspace / Split Mode Toggle */}
-              <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-stone text-xs font-mono shrink-0 ml-2">
+              <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#EAE6DE] text-xs font-sans shrink-0 ml-2">
                 <button aria-label="Action button"
                   onClick={() => setViewMode("tabs")}
                   className={`px-2 py-0.5 rounded flex items-center space-x-1 cursor-pointer transition-colors ${
@@ -1604,7 +1604,7 @@ export default function WorkspaceApp() {
                 <div className="h-full flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-[#D6D0C3] overflow-y-auto lg:overflow-hidden">
                   {/* Left Column: Living Knowledge Graph */}
                   <div className="w-full lg:flex-1 h-[420px] lg:h-full bg-ivory relative flex flex-col overflow-hidden shrink-0">
-                    <div className="h-8 px-4 bg-ivory border-b border-stone flex items-center justify-between text-xs font-mono text-neutral">
+                    <div className="h-8 px-4 bg-ivory border-b border-[#EAE6DE] flex items-center justify-between text-xs font-sans text-neutral">
                       <span className="flex items-center space-x-1.5 text-brass">
                         <Network className="w-3 h-3" />
                         <strong className="text-forest font-sans">LIVING KNOWLEDGE GRAPH</strong>
@@ -1624,9 +1624,9 @@ export default function WorkspaceApp() {
 
                       {/* Selected Node Inspector Bottom Sheet in Split Mode */}
                       {selectedNode && (
-                        <div className="absolute bottom-2 left-2 right-2 max-w-md p-3 rounded-lg bg-white/95 border border-stone backdrop-blur-md shadow-2xl z-20 text-xs">
+                        <div className="absolute bottom-2 left-2 right-2 max-w-md p-3 rounded-lg bg-white/95 border border-[#EAE6DE] backdrop-blur-md shadow-2xl z-20 text-xs">
                           <div className="flex items-center justify-between mb-1.5">
-                            <span className="text-xs font-mono uppercase px-1.5 py-0.5 rounded bg-ivory text-brass border border-stone">
+                            <span className="text-xs font-sans uppercase px-1.5 py-0.5 rounded bg-ivory text-brass border border-[#EAE6DE]">
                               {selectedNode.type}
                             </span>
                             <button aria-label="Action button"
@@ -1652,16 +1652,16 @@ export default function WorkspaceApp() {
                     {interactions.length === 0 ? (
                       /* MiroFish Stage 05: Preparation Complete View */
                       <div className="flex-1 flex flex-col overflow-y-auto p-5 space-y-4">
-                        <div className="p-4 rounded bg-ivory border border-stone space-y-2">
+                        <div className="p-4 rounded bg-ivory border border-[#EAE6DE] space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-mono font-semibold text-forest">
+                            <span className="text-xs font-sans font-semibold text-forest">
                               05 Environment Preparation Complete
                             </span>
-                            <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#f59e0b]/20 text-warning border border-warning/30">
+                            <span className="text-xs font-sans px-2 py-0.5 rounded bg-[#f59e0b]/20 text-warning border border-warning/30">
                               READY FOR EXECUTION
                             </span>
                           </div>
-                          <div className="text-xs font-mono text-neutral">
+                          <div className="text-xs font-sans text-neutral">
                             POST /api/v1/scenarios/{invDetail.id}/start
                           </div>
                           <p className="text-xs text-neutral font-serif leading-relaxed">
@@ -1670,12 +1670,12 @@ export default function WorkspaceApp() {
                         </div>
 
                         {/* Simulation Rounds Setup */}
-                        <div className="p-4 rounded bg-ivory border border-stone space-y-3">
+                        <div className="p-4 rounded bg-ivory border border-[#EAE6DE] space-y-3">
                           <div className="flex items-center justify-between">
                             <label className="text-xs font-serif font-semibold text-forest">
                               Simulation Round Horizon
                             </label>
-                            <span className="text-xs font-mono font-semibold text-brass">
+                            <span className="text-xs font-sans font-semibold text-brass">
                               {scenarioRoundsCount} Rounds (72 Hours Modeled)
                             </span>
                           </div>
@@ -1693,8 +1693,8 @@ export default function WorkspaceApp() {
                           />
 
                           {/* Computational Advice Box */}
-                          <div className="p-3 rounded bg-ivory border border-stone text-xs text-neutral space-y-1">
-                            <div className="flex items-center space-x-1.5 text-brass font-mono text-xs">
+                          <div className="p-3 rounded bg-ivory border border-[#EAE6DE] text-xs text-neutral space-y-1">
+                            <div className="flex items-center space-x-1.5 text-brass font-sans text-xs">
                               <Info className="w-3.5 h-3.5" />
                               <span>COMPUTATIONAL ESTIMATION</span>
                             </div>
@@ -1715,12 +1715,12 @@ export default function WorkspaceApp() {
 
                         {/* Active Specialists Roster */}
                         <div className="space-y-1.5 flex-1">
-                          <div className="text-xs font-mono uppercase text-neutral tracking-wider">
+                          <div className="text-xs font-sans uppercase text-neutral tracking-wider">
                             Assembled Specialist Society ({societyAgents.length})
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             {societyAgents.map((ag) => (
-                              <div key={ag.id} className="p-2.5 rounded bg-ivory border border-stone text-xs">
+                              <div key={ag.id} className="p-2.5 rounded bg-ivory border border-[#EAE6DE] text-xs">
                                 <div className="font-semibold text-forest truncate">{ag.name}</div>
                                 <div className="text-xs text-neutral truncate">{ag.role}</div>
                               </div>
@@ -1731,11 +1731,11 @@ export default function WorkspaceApp() {
                     ) : (
                       /* Live Chronological Debate Stream */
                       <div className="flex-1 flex flex-col overflow-hidden">
-                        <div className="p-3 border-b border-stone bg-ivory flex items-center justify-between text-xs">
-                          <span className="font-mono text-neutral uppercase tracking-wider">
+                        <div className="p-3 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs">
+                          <span className="font-sans text-neutral uppercase tracking-wider">
                             Live Deliberation Stream
                           </span>
-                          <span className="text-xs font-mono text-success flex items-center space-x-1">
+                          <span className="text-xs font-sans text-success flex items-center space-x-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-success animate-ping" />
                             <span>Streaming</span>
                           </span>
@@ -1755,10 +1755,10 @@ export default function WorkspaceApp() {
                                   isRebuttal ? "bg-[#141b24] border-brass/40" :
                                   isConcession ? "bg-[#1a1724] border-sage/40" :
                                   isTool ? "bg-[#121f1d] border-success/40" :
-                                  "bg-ivory border-stone"
+                                  "bg-ivory border-[#EAE6DE]"
                                 }`}
                               >
-                                <div className="flex items-center justify-between text-xs font-mono">
+                                <div className="flex items-center justify-between text-xs font-sans">
                                   <div className="flex items-center space-x-2">
                                     <span className="font-semibold text-forest">{msg.sender_agent_id}</span>
                                     <span className="text-neutral">â†’</span>
@@ -1779,8 +1779,8 @@ export default function WorkspaceApp() {
                     )}
 
                     {/* Bottom MiroFish System Control Panel Terminal */}
-                    <div className="h-44 border-t border-stone bg-ivory flex flex-col font-mono text-xs overflow-hidden">
-                      <div className="h-7 px-3 bg-ivory border-b border-stone flex items-center justify-between text-neutral text-xs">
+                    <div className="h-44 border-t border-[#EAE6DE] bg-ivory flex flex-col font-sans text-xs overflow-hidden">
+                      <div className="h-7 px-3 bg-ivory border-b border-[#EAE6DE] flex items-center justify-between text-neutral text-xs">
                         <span className="flex items-center space-x-1.5">
                           <Terminal className="w-3 h-3 text-success" />
                           <strong className="text-neutral">SYSTEM CONTROL PANEL</strong>
@@ -1813,17 +1813,17 @@ export default function WorkspaceApp() {
               {activeTab === "overview" && (
                 <div className="h-full overflow-y-auto p-6 max-w-5xl mx-auto space-y-6">
                   {/* Executive Brief Card */}
-                  <div className="p-6 rounded-xl bg-white border border-stone space-y-4 shadow-xs">
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone pb-4">
+                  <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-4 shadow-xs">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EAE6DE] pb-4">
                       <div>
-                        <div className="flex items-center space-x-2 text-xs font-mono text-neutral uppercase mb-1">
+                        <div className="flex items-center space-x-2 text-xs font-sans text-neutral uppercase mb-1">
                           <span>Sector: {invDetail?.company?.sector || "Semiconductors & AI Systems"}</span>
                           <span></span>
                           <span className="text-brass font-semibold">{invDetail?.company?.ticker || "EQUITY"}</span>
                           <span></span>
                           <span className="text-success font-semibold">{invDetail?.status || "ACTIVE"}</span>
                         </div>
-                        <h2 className="text-xl font-serif font-semibold text-forest">
+                        <h2 className="text-2xl font-serif font-semibold text-forest">
                           {invDetail?.title || "Autonomous Company Investigation"}
                         </h2>
                         <p className="text-xs text-neutral font-serif mt-1 max-w-3xl leading-relaxed">
@@ -1832,11 +1832,11 @@ export default function WorkspaceApp() {
                       </div>
 
                       <div className="text-right shrink-0">
-                        <div className="text-xs font-mono uppercase text-neutral">Execution Depth</div>
-                        <div className="text-sm font-semibold font-mono text-forest mt-0.5 capitalize">
+                        <div className="text-xs font-sans uppercase text-neutral">Execution Depth</div>
+                        <div className="text-sm font-semibold font-sans text-forest mt-0.5 capitalize">
                           {invDetail?.depth || "Institutional"}
                         </div>
-                        <div className="text-xs font-mono text-brass mt-1">
+                        <div className="text-xs font-sans text-brass mt-1">
                           Budget: ${invDetail?.budget_limit_usd || 150}  Time: {invDetail?.time_limit_minutes || 60}m
                         </div>
                       </div>
@@ -1844,11 +1844,11 @@ export default function WorkspaceApp() {
 
                     {/* Progress Bar */}
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-xs font-mono">
+                      <div className="flex items-center justify-between text-xs font-sans">
                         <span className="text-neutral">Investigation Pipeline Progression</span>
                         <span className="text-success font-semibold">{invDetail?.progress_percentage || 100}%</span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-ivory border border-stone overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-ivory border border-[#EAE6DE] overflow-hidden">
                         <div
                           className="h-full bg-forest transition-all duration-500 rounded-full"
                           style={{ width: `${invDetail?.progress_percentage || 100}%` }}
@@ -1862,15 +1862,15 @@ export default function WorkspaceApp() {
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
                       <div className="flex items-center space-x-2">
                         <span className={`w-2.5 h-2.5 rounded-full ${isExecuting ? "bg-amber-400 animate-ping" : "bg-success"}`}></span>
-                        <span className="font-mono text-xs uppercase tracking-wider text-brass font-semibold">
+                        <span className="font-sans text-xs uppercase tracking-wider text-brass font-semibold">
                           Autonomous Investigation Control Room
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-xs font-mono text-sage-light">
+                        <span className="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-xs font-sans text-sage-light">
                           {isExecuting ? "PIPELINE EXECUTING" : (activeExecution?.status?.toUpperCase() || "READY")}
                         </span>
                       </div>
 
-                      <div className="flex items-center space-x-3 text-xs font-mono text-stone">
+                      <div className="flex items-center space-x-3 text-xs font-sans text-stone">
                         {activeExecution && (
                           <>
                             <span>Run: <strong className="text-white">{activeExecution.execution_number ? `#${activeExecution.execution_number}` : activeExecution.id?.slice(0, 8)}</strong></span>
@@ -1887,7 +1887,7 @@ export default function WorkspaceApp() {
                               const found = executionsList.find(x => x.id === e.target.value);
                               if (found) setActiveExecution(found);
                             }}
-                            className="bg-[#1E293B] text-white border border-white/10 rounded px-2 py-1 text-xs font-mono"
+                            className="bg-[#1E293B] text-white border border-white/10 rounded px-2 py-1 text-xs font-sans"
                           >
                             {executionsList.map((ex: any, idx: number) => (
                               <option key={ex.id || `exec-${idx}`} value={ex.id || ""}>
@@ -1900,7 +1900,7 @@ export default function WorkspaceApp() {
                     </div>
 
                     {/* 7-Stage Visual Pipeline Stepper */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs font-mono">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs font-sans">
                       {[
                         { step: 1, id: "01_identity_mandate", label: "01. Identity" },
                         { step: 2, id: "02_research_planning", label: "02. Decompose" },
@@ -1935,7 +1935,7 @@ export default function WorkspaceApp() {
 
                     {/* Progress Bar & Real-Time Event Feed */}
                     <div className="space-y-2 pt-1">
-                      <div className="flex items-center justify-between text-xs font-mono">
+                      <div className="flex items-center justify-between text-xs font-sans">
                         <span className="text-[#94A3B8]">
                           {isExecuting ? "Executing multi-agent autonomous workflow..." : "Pipeline execution state"}
                         </span>
@@ -1952,7 +1952,7 @@ export default function WorkspaceApp() {
 
                       {/* Live Event Stream Ticker */}
                       {liveEvents.length > 0 && (
-                        <div className="mt-3 p-2.5 rounded bg-[#0B132B] border border-white/10 text-xs font-mono text-stone space-y-1 max-h-24 overflow-y-auto">
+                        <div className="mt-3 p-2.5 rounded bg-[#0B132B] border border-white/10 text-xs font-sans text-stone space-y-1 max-h-24 overflow-y-auto">
                           <div className="text-xs uppercase tracking-wider text-brass font-semibold">
                             Live Stream Events ({liveEvents.length})
                           </div>
@@ -1968,51 +1968,51 @@ export default function WorkspaceApp() {
 
                   {/* 4 Primary KPI Highlight Tiles */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-4 rounded-xl bg-white border border-stone space-y-1 shadow-xs">
+                    <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-1 shadow-xs">
                       <div className="flex items-center justify-between text-neutral">
-                        <span className="text-xs font-mono uppercase">Verified Claims</span>
+                        <span className="text-xs font-sans uppercase">Verified Claims</span>
                         <CheckCircle2 className="w-4 h-4 text-success" />
                       </div>
-                      <div className="text-xl font-semibold font-mono text-forest">{claims.length}</div>
-                      <div className="text-xs text-neutral font-mono">Audited & Adjudicated</div>
+                      <div className="text-2xl font-semibold font-sans text-forest">{claims.length}</div>
+                      <div className="text-xs text-neutral font-sans">Audited & Adjudicated</div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone space-y-1 shadow-xs">
+                    <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-1 shadow-xs">
                       <div className="flex items-center justify-between text-neutral">
-                        <span className="text-xs font-mono uppercase">Specialists</span>
+                        <span className="text-xs font-sans uppercase">Specialists</span>
                         <Users className="w-4 h-4 text-brass" />
                       </div>
-                      <div className="text-xl font-semibold font-mono text-forest">{societyAgents.length}</div>
-                      <div className="text-xs text-neutral font-mono">Domain Specialists Active</div>
+                      <div className="text-2xl font-semibold font-sans text-forest">{societyAgents.length}</div>
+                      <div className="text-xs text-neutral font-sans">Domain Specialists Active</div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone space-y-1 shadow-xs">
+                    <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-1 shadow-xs">
                       <div className="flex items-center justify-between text-neutral">
-                        <span className="text-xs font-mono uppercase">Documents</span>
+                        <span className="text-xs font-sans uppercase">Documents</span>
                         <FileText className="w-4 h-4 text-[#3b82f6]" />
                       </div>
-                      <div className="text-xl font-semibold font-mono text-forest">{investigationDocs.length}</div>
-                      <div className="text-xs text-neutral font-mono">Multi-Format Ingested</div>
+                      <div className="text-2xl font-semibold font-sans text-forest">{investigationDocs.length}</div>
+                      <div className="text-xs text-neutral font-sans">Multi-Format Ingested</div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone space-y-1 shadow-xs">
+                    <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-1 shadow-xs">
                       <div className="flex items-center justify-between text-neutral">
-                        <span className="text-xs font-mono uppercase">Deliberations</span>
+                        <span className="text-xs font-sans uppercase">Deliberations</span>
                         <MessageSquare className="w-4 h-4 text-[#8b5cf6]" />
                       </div>
-                      <div className="text-xl font-semibold font-mono text-forest">{interactions.length}</div>
-                      <div className="text-xs text-neutral font-mono">Adversarial Arguments</div>
+                      <div className="text-2xl font-semibold font-sans text-forest">{interactions.length}</div>
+                      <div className="text-xs text-neutral font-sans">Adversarial Arguments</div>
                     </div>
                   </div>
 
                   {/* Quick Action Navigation Bar */}
-                  <div className="p-4 rounded-xl bg-ivory border border-stone flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs font-mono text-forest font-semibold">Investigation Quick Actions:</span>
+                  <div className="p-4 rounded-xl bg-ivory border border-[#EAE6DE] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs font-sans text-forest font-semibold">Investigation Quick Actions:</span>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button aria-label="Action button"
                         onClick={() => handleRunInvestigation(false)}
                         disabled={isExecuting}
-                        className="px-3.5 py-1.5 rounded bg-forest hover:bg-[#1E293B] text-white font-mono font-medium flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
+                        className="px-3.5 py-1.5 rounded bg-forest hover:bg-[#1E293B] text-white font-sans font-medium flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
                       >
                         {isExecuting ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2023,7 +2023,7 @@ export default function WorkspaceApp() {
                       </button>
                       <button aria-label="Action button"
                         onClick={() => setShowRunComparison(true)}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory text-forest border border-stone font-mono text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory text-forest border border-[#EAE6DE] font-sans text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
                         title="Compare Claims & Valuation with Previous Run"
                       >
                         <GitCompare className="w-3.5 h-3.5 text-brass" />
@@ -2032,7 +2032,7 @@ export default function WorkspaceApp() {
                       {isExecuting && (
                         <button aria-label="Action button"
                           onClick={handleCancelExecution}
-                          className="px-3 py-1.5 rounded bg-red-800 hover:bg-red-900 text-white font-mono text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-xs"
+                          className="px-3 py-1.5 rounded bg-red-800 hover:bg-red-900 text-white font-sans text-xs flex items-center space-x-1 transition-all cursor-pointer shadow-xs"
                         >
                           <Pause className="w-3.5 h-3.5" />
                           <span>Cancel Execution</span>
@@ -2040,14 +2040,14 @@ export default function WorkspaceApp() {
                       )}
                       <button aria-label="Action button"
                         onClick={() => { setActiveTab("research"); setResearchSubTab("documents"); }}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory border border-stone text-forest font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory border border-[#EAE6DE] text-forest font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         <UploadCloud className="w-3.5 h-3.5 text-brass" />
                         <span>Upload Documents</span>
                       </button>
                       <button aria-label="Action button"
                         onClick={() => { setActiveTab("research"); setResearchSubTab("graph"); }}
-                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory border border-stone text-forest font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded bg-white hover:bg-ivory border border-[#EAE6DE] text-forest font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         <Network className="w-3.5 h-3.5 text-success" />
                         <span>Inspect Knowledge Graph</span>
@@ -2067,12 +2067,12 @@ export default function WorkspaceApp() {
                   {/* Key Verified Findings & Claims */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-forest font-semibold">
+                      <h3 className="text-xs font-sans uppercase tracking-wider text-forest font-semibold">
                         Key Verified Claims & Adjudications ({claims.length})
                       </h3>
                       <button aria-label="Action button"
                         onClick={() => setActiveTab("debate")}
-                        className="text-xs font-mono text-brass hover:underline flex items-center space-x-1 cursor-pointer"
+                        className="text-xs font-sans text-brass hover:underline flex items-center space-x-1 cursor-pointer"
                       >
                         <span>View Live Debate Floor</span>
                         <ChevronRight className="w-3 h-3" />
@@ -2081,20 +2081,20 @@ export default function WorkspaceApp() {
 
                     <div className="space-y-2.5">
                       {claims.slice(0, 5).map((c) => (
-                        <div key={c.id} className="p-4 rounded-xl bg-white border border-stone space-y-2 hover:border-brass/60 transition-colors shadow-xs">
+                        <div key={c.id} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-2 hover:border-brass/60 transition-colors shadow-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs uppercase px-2 py-0.5 rounded bg-ivory text-neutral border border-stone">
+                            <span className="font-sans text-xs uppercase px-2 py-0.5 rounded bg-ivory text-neutral border border-[#EAE6DE]">
                               {c.category?.replace(/_/g, " ") || "investigation claim"}
                             </span>
                             <div className="flex items-center space-x-2">
-                              <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded ${
+                              <span className={`text-xs font-sans font-semibold px-2 py-0.5 rounded ${
                                 c.verdict === "supported"
                                   ? "bg-[#EEF2FF] text-success border border-success/30"
                                   : "bg-[#FDF6E2] text-warning border border-warning/30"
                               }`}>
                                 {c.verdict?.toUpperCase() || "AUDITED"}
                               </span>
-                              <span className="text-xs font-mono text-neutral">
+                              <span className="text-xs font-sans text-neutral">
                                 {((c.confidence || 0.85) * 100).toFixed(0)}% Conf
                               </span>
                             </div>
@@ -2108,11 +2108,11 @@ export default function WorkspaceApp() {
                   </div>
 
                   {/* Autonomous Investigation Lifecycle Tracker */}
-                  <div className="p-5 rounded-xl bg-white border border-stone space-y-3">
-                    <div className="text-xs font-mono uppercase text-neutral font-semibold">
+                  <div className="p-5 rounded-xl bg-white border border-[#EAE6DE] space-y-3">
+                    <div className="text-xs font-sans uppercase text-neutral font-semibold">
                       Institutional Investigation Lifecycle
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs font-mono">
+                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs font-sans">
                       {[
                         { step: "01", name: "Filing Ingestion", done: true },
                         { step: "02", name: "Task Decompose", done: true },
@@ -2120,7 +2120,7 @@ export default function WorkspaceApp() {
                         { step: "04", name: "Debate Floor", done: interactions.length > 0 },
                         { step: "05", name: "Judicial Dossier", done: !!dossierData }
                       ].map((s) => (
-                        <div key={s.step} className="p-2.5 rounded bg-ivory border border-stone space-y-1">
+                        <div key={s.step} className="p-2.5 rounded bg-ivory border border-[#EAE6DE] space-y-1">
                           <div className="flex items-center justify-between text-xs">
                             <span className="text-neutral">Stage {s.step}</span>
                             <CheckCircle2 className={`w-3.5 h-3.5 ${s.done ? "text-success" : "text-stone"}`} />
@@ -2137,8 +2137,8 @@ export default function WorkspaceApp() {
               {activeTab === "research" && (
                 <div className="h-full flex flex-col overflow-hidden">
                   {/* Secondary Sub-Tab Toolbar */}
-                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-stone flex items-center justify-between overflow-x-auto">
-                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-stone text-xs font-mono">
+                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-between overflow-x-auto">
+                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#EAE6DE] text-xs font-sans">
                       {[
                         { key: "reader", label: "Split Source Reader" },
                         { key: "documents", label: `Documents (${investigationDocs.length})` },
@@ -2172,28 +2172,28 @@ export default function WorkspaceApp() {
                   {researchSubTab === "documents" && (
                     <div className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-6">
                       {/* Document Dropzone */}
-                      <div className="p-6 rounded-xl bg-white border border-stone space-y-4 shadow-xs">
+                      <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-4 shadow-xs">
                         <div className="flex items-center justify-between">
                           <div>
-                            <h3 className="text-sm font-mono uppercase text-forest font-semibold">
+                            <h3 className="text-sm font-sans uppercase text-forest font-semibold">
                               Document Ingestion & Multi-Format Extraction
                             </h3>
-                            <p className="text-xs text-neutral font-mono mt-0.5">
+                            <p className="text-xs text-neutral font-sans mt-0.5">
                               Upload filings, models, presentations, and disclosures (PDF, DOCX, XLSX, CSV, PPTX, TXT, JSON)
                             </p>
                           </div>
                           {isUploadingDocs && (
-                            <span className="text-xs font-mono text-brass flex items-center space-x-1.5 animate-pulse">
+                            <span className="text-xs font-sans text-brass flex items-center space-x-1.5 animate-pulse">
                               <RotateCw className="w-3.5 h-3.5 animate-spin" />
                               <span>Parsing & Generating Evidence Chunks...</span>
                             </span>
                           )}
                         </div>
 
-                        <label className="border-2 border-dashed border-stone hover:border-brass rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-ivory/60 hover:bg-ivory transition-all">
+                        <label className="border-2 border-dashed border-[#EAE6DE] hover:border-brass rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-ivory/60 hover:bg-ivory transition-all">
                           <UploadCloud className="w-8 h-8 text-brass mb-2" />
                           <span className="text-sm font-semibold text-forest">Click to upload or drag & drop files</span>
-                          <span className="text-xs text-neutral font-mono mt-1">
+                          <span className="text-xs text-neutral font-sans mt-1">
                             PDF, Word (.docx), Excel (.xlsx, .csv), PowerPoint (.pptx), Text, JSON
                           </span>
                           <input
@@ -2211,14 +2211,14 @@ export default function WorkspaceApp() {
                       {/* Ingested Documents List */}
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-mono uppercase tracking-wider text-forest font-semibold">
+                          <h4 className="text-xs font-sans uppercase tracking-wider text-forest font-semibold">
                             Ingested Document Repository ({investigationDocs.length})
                           </h4>
-                          <span className="text-xs font-mono text-neutral">SHA-256 Verified Checksums</span>
+                          <span className="text-xs font-sans text-neutral">SHA-256 Verified Checksums</span>
                         </div>
 
                         {investigationDocs.length === 0 ? (
-                          <div className="p-8 text-center rounded-xl bg-white border border-stone text-xs text-neutral">
+                          <div className="p-8 text-center rounded-xl bg-white border border-[#EAE6DE] text-xs text-neutral">
                             No documents uploaded yet. Upload SEC filings, spreadsheets, or memos to ground the specialist agents.
                           </div>
                         ) : (
@@ -2226,19 +2226,19 @@ export default function WorkspaceApp() {
                             {investigationDocs.map((doc) => (
                               <div
                                 key={doc.id}
-                                className="p-4 rounded-xl bg-white border border-stone flex items-center justify-between gap-4 hover:border-brass/50 transition-colors shadow-xs"
+                                className="p-4 rounded-xl bg-white border border-[#EAE6DE] flex items-center justify-between gap-4 hover:border-brass/50 transition-colors shadow-xs"
                               >
                                 <div className="space-y-1 min-w-0">
                                   <div className="flex items-center space-x-2">
                                     <span className="font-semibold text-xs text-forest truncate">{doc.filename}</span>
-                                    <span className="font-mono text-xs uppercase px-1.5 py-0.2 rounded bg-ivory text-forest border border-stone">
+                                    <span className="font-sans text-xs uppercase px-1.5 py-0.2 rounded bg-ivory text-forest border border-[#EAE6DE]">
                                       {doc.file_type}
                                     </span>
-                                    <span className="font-mono text-xs text-success font-semibold uppercase">
+                                    <span className="font-sans text-xs text-success font-semibold uppercase">
                                       {doc.extraction_status}
                                     </span>
                                   </div>
-                                  <div className="text-xs text-neutral font-mono flex items-center space-x-3">
+                                  <div className="text-xs text-neutral font-sans flex items-center space-x-3">
                                     <span>{(doc.file_size_bytes / 1024).toFixed(1)} KB</span>
                                     <span></span>
                                     <span>{doc.page_or_sheet_count} {doc.file_type === "xlsx" ? "sheets" : "pages"}</span>
@@ -2250,7 +2250,7 @@ export default function WorkspaceApp() {
                                 <div className="flex items-center space-x-2 shrink-0">
                                   <button aria-label="Action button"
                                     onClick={() => setSelectedDocPreview(doc)}
-                                    className="px-2.5 py-1 rounded bg-ivory hover:bg-stone text-forest text-xs font-mono flex items-center space-x-1 cursor-pointer transition-colors"
+                                    className="px-2.5 py-1 rounded bg-ivory hover:bg-stone text-forest text-xs font-sans flex items-center space-x-1 cursor-pointer transition-colors"
                                   >
                                     <Eye className="w-3.5 h-3.5 text-brass" />
                                     <span>View Snippet</span>
@@ -2289,26 +2289,26 @@ export default function WorkspaceApp() {
                   {/* Research Sub-View 3: Evidence Passages */}
                   {researchSubTab === "evidence" && (
                     <div className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-4">
-                      <div className="flex items-center justify-between border-b border-stone pb-3">
+                      <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-3">
                         <div>
-                          <h3 className="text-sm font-mono uppercase text-forest font-semibold">
+                          <h3 className="text-sm font-sans uppercase text-forest font-semibold">
                             Extracted Primary Evidence Passages ({evidenceItems.length})
                           </h3>
-                          <p className="text-xs text-neutral font-mono">
+                          <p className="text-xs text-neutral font-sans">
                             Verifiable textual passages ingested from SEC filings and uploaded source documents
                           </p>
                         </div>
                       </div>
 
                       {evidenceItems.length === 0 ? (
-                        <div className="p-8 text-center rounded-xl bg-white border border-stone text-xs text-neutral">
+                        <div className="p-8 text-center rounded-xl bg-white border border-[#EAE6DE] text-xs text-neutral">
                           No evidence items found. Ingest SEC 10-K or upload documents to generate structured evidence chunks.
                         </div>
                       ) : (
                         <div className="space-y-3">
                           {evidenceItems.map((ev, idx) => (
-                            <div key={ev.id || idx} className="p-4 rounded-xl bg-white border border-stone space-y-2 shadow-xs">
-                              <div className="flex items-center justify-between text-xs font-mono">
+                            <div key={ev.id || idx} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-2 shadow-xs">
+                              <div className="flex items-center justify-between text-xs font-sans">
                                 <span className="text-brass font-semibold">
                                   {ev.location_reference || `Passage #${idx + 1}`}
                                 </span>
@@ -2316,12 +2316,12 @@ export default function WorkspaceApp() {
                                   VERIFIED CITATION
                                 </span>
                               </div>
-                              <p className="text-xs font-serif text-forest leading-relaxed p-3 rounded bg-ivory border border-stone/60">
+                              <p className="text-xs font-serif text-forest leading-relaxed p-3 rounded bg-ivory border border-[#EAE6DE]/60">
                                 "{ev.extracted_passage}"
                               </p>
                               <div className="flex items-center justify-between pt-1">
                                 {ev.reliability_assessment ? (
-                                  <div className="text-xs font-mono text-neutral">
+                                  <div className="text-xs font-sans text-neutral">
                                     Audit Note: {ev.reliability_assessment}
                                   </div>
                                 ) : <div />}
@@ -2331,7 +2331,7 @@ export default function WorkspaceApp() {
                                     title: ev.source_title || "Verified Filing Passage",
                                     publisher: ev.publisher
                                   })}
-                                  className="px-2.5 py-1 rounded bg-white hover:bg-ivory border border-stone text-xs font-mono text-success font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+                                  className="px-2.5 py-1 rounded bg-white hover:bg-ivory border border-[#EAE6DE] text-xs font-sans text-success font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
                                   title="Inspect full-page visual provenance snapshot"
                                 >
                                   <Eye className="w-3 h-3 text-brass" />
@@ -2373,7 +2373,7 @@ export default function WorkspaceApp() {
 
                   {/* Temporal Playback Drawer in Graph View */}
                   {selectedInvId && (
-                    <div className="shrink-0 p-4 bg-[#EDE8DE] border-t border-stone">
+                    <div className="shrink-0 p-4 bg-[#EDE8DE] border-t border-[#EAE6DE]">
                       <TemporalGraphPlayback
                         companyId={invDetail?.company_id || invDetail?.company?.id || selectedInvId}
                         companyName={invDetail?.company?.name || invDetail?.company_name || "Investigated Company"}
@@ -2388,8 +2388,8 @@ export default function WorkspaceApp() {
               {activeTab === "intelligence" && (
                 <div className="h-full flex flex-col overflow-hidden">
                   {/* Secondary Sub-Tab Toolbar */}
-                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-stone flex items-center justify-between overflow-x-auto">
-                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-stone text-xs font-mono">
+                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-between overflow-x-auto">
+                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#EAE6DE] text-xs font-sans">
                       {[
                         { key: "hypotheses", label: `Hypotheses (${hypothesesData.length})` },
                         { key: "thesis", label: "Thesis & Invalidation" },
@@ -2411,24 +2411,24 @@ export default function WorkspaceApp() {
                   <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-6xl mx-auto w-full space-y-6">
                   {intelligenceSubTab === "hypotheses" && (
                     <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-white border border-stone flex items-center justify-between">
+                      <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] flex items-center justify-between">
                         <div>
-                          <div className="text-xs font-mono uppercase text-brass font-semibold">
+                          <div className="text-xs font-sans uppercase text-brass font-semibold">
                             Autonomous Research Director · Falsifiable Hypotheses
                           </div>
-                          <h3 className="font-serif font-semibold text-forest text-base mt-0.5">
+                          <h3 className="font-serif font-semibold text-forest text-sm mt-0.5">
                             Competing Explanations & Evidence Coverage
                           </h3>
                         </div>
-                        <span className="text-xs font-mono px-2.5 py-1 rounded bg-ivory border border-stone text-success">
+                        <span className="text-xs font-sans px-2.5 py-1 rounded bg-ivory border border-[#EAE6DE] text-success">
                           {hypothesesData.length} Tracked Hypotheses
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {hypothesesData.map((h, i) => (
-                          <div key={i} className="p-4 rounded-xl bg-white border border-stone space-y-3 shadow-xs">
-                            <div className="flex items-center justify-between text-xs font-mono">
+                          <div key={i} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
+                            <div className="flex items-center justify-between text-xs font-sans">
                               <span className="px-2 py-0.5 rounded bg-forest text-white">
                                 {h.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
@@ -2443,12 +2443,12 @@ export default function WorkspaceApp() {
                             <div className="font-serif text-forest font-semibold text-sm leading-relaxed">
                               "{h.statement}"
                             </div>
-                            <div className="p-2.5 rounded bg-ivory border border-stone/60 text-xs text-[#5C5850]">
-                              <span className="font-mono font-semibold text-forest">Adjudication Rationale: </span>
+                            <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]/60 text-xs text-[#5C5850]">
+                              <span className="font-sans font-semibold text-forest">Adjudication Rationale: </span>
                               {h.adjudication_rationale}
                             </div>
                             {h.research_questions && h.research_questions.length > 0 && (
-                              <div className="space-y-1 pt-2 border-t border-stone/60 text-xs text-neutral font-mono">
+                              <div className="space-y-1 pt-2 border-t border-[#EAE6DE]/60 text-xs text-neutral font-sans">
                                 <div className="font-semibold text-forest">Specific Research Inquiries:</div>
                                 {h.research_questions.map((q: string, qIdx: number) => (
                                   <div key={qIdx} className="flex items-start space-x-1.5">
@@ -2465,38 +2465,38 @@ export default function WorkspaceApp() {
                   )}
 
                   {intelligenceSubTab === "thesis" && thesisData && (
-                    <div className="p-6 rounded-xl bg-white border border-stone space-y-6 shadow-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone pb-4">
+                    <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-6 shadow-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6DE] pb-4">
                         <div>
-                          <span className="text-xs font-mono uppercase text-brass font-semibold">
+                          <span className="text-xs font-sans uppercase text-brass font-semibold">
                             Strategic Investment Thesis & Invalidation Protocol
                           </span>
-                          <h2 className="text-xl font-serif font-semibold text-forest mt-0.5">
+                          <h2 className="text-2xl font-serif font-semibold text-forest mt-0.5">
                             {thesisData.title || "Core Institutional Investment Thesis"}
                           </h2>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <span className="px-2.5 py-1 rounded bg-forest text-white text-xs font-mono font-semibold">
+                          <span className="px-2.5 py-1 rounded bg-forest text-white text-xs font-sans font-semibold">
                             {thesisData.conviction_status?.toUpperCase() || "HIGH CONVICTION"}
                           </span>
-                          <span className="px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-300 text-xs font-mono font-semibold">
+                          <span className="px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-300 text-xs font-sans font-semibold">
                             Invalidation Risk: {(thesisData.invalidation_risk_score * 100).toFixed(0)}%
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded bg-ivory border border-stone font-serif text-sm leading-relaxed text-forest">
+                      <div className="p-4 rounded bg-ivory border border-[#EAE6DE] font-serif text-sm leading-relaxed text-forest">
                         {thesisData.core_thesis}
                       </div>
 
                       <div>
-                        <h4 className="font-mono text-xs uppercase text-forest font-semibold mb-2">
+                        <h4 className="font-sans text-xs uppercase text-forest font-semibold mb-2">
                           Foundational Assumptions Required for Thesis Durability
                         </h4>
                         <div className="space-y-2 text-xs text-[#5C5850]">
                           {thesisData.key_assumptions?.map((ass: string, idx: number) => (
-                            <div key={idx} className="p-3 rounded bg-white border border-stone flex items-start space-x-2">
-                              <span className="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center font-mono text-xs shrink-0">
+                            <div key={idx} className="p-3 rounded bg-white border border-[#EAE6DE] flex items-start space-x-2">
+                              <span className="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center font-sans text-xs shrink-0">
                                 0{idx + 1}
                               </span>
                               <span>{ass}</span>
@@ -2506,13 +2506,13 @@ export default function WorkspaceApp() {
                       </div>
 
                       <div>
-                        <h4 className="font-mono text-xs uppercase text-error font-semibold mb-2">
+                        <h4 className="font-sans text-xs uppercase text-error font-semibold mb-2">
                           Observable Invalidation Triggers & Monitoring Thresholds
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           {thesisData.invalidation_triggers?.map((trig: any, idx: number) => (
                             <div key={idx} className="p-3.5 rounded bg-red-50/40 border border-red-200 text-xs space-y-2">
-                              <div className="flex items-center justify-between text-xs font-mono">
+                              <div className="flex items-center justify-between text-xs font-sans">
                                 <span className="font-semibold text-error">{trig.trigger_id}</span>
                                 <span className="px-1.5 py-0.5 rounded bg-white text-indigo-800 border border-[#C7D2FE] font-semibold">
                                   {trig.status?.toUpperCase()}
@@ -2521,7 +2521,7 @@ export default function WorkspaceApp() {
                               <p className="font-serif text-graphite text-xs leading-relaxed">
                                 {trig.indicator}
                               </p>
-                              <div className="pt-2 border-t border-red-200/60 text-xs font-mono text-neutral">
+                              <div className="pt-2 border-t border-red-200/60 text-xs font-sans text-neutral">
                                 Level: {trig.current_level}
                               </div>
                             </div>
@@ -2532,21 +2532,21 @@ export default function WorkspaceApp() {
                   )}
 
                   {intelligenceSubTab === "credibility" && credibilityData && (
-                    <div className="p-6 rounded-xl bg-white border border-stone space-y-6 shadow-xs">
-                      <div className="flex items-center justify-between border-b border-stone pb-4">
+                    <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-6 shadow-xs">
+                      <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-4">
                         <div>
-                          <span className="text-xs font-mono uppercase text-brass font-semibold">
+                          <span className="text-xs font-sans uppercase text-brass font-semibold">
                             Management Guidance & Empirical Delivery Audit
                           </span>
-                          <h2 className="text-xl font-serif font-semibold text-forest mt-0.5">
+                          <h2 className="text-2xl font-serif font-semibold text-forest mt-0.5">
                             Executive Credibility Tracker
                           </h2>
                         </div>
                         <div className="text-right">
-                          <div className="text-xl font-serif font-semibold text-forest">
+                          <div className="text-2xl font-serif font-semibold text-forest">
                             {(credibilityData.guidance_accuracy_rate * 100).toFixed(1)}%
                           </div>
-                          <span className="text-xs font-mono text-indigo-700 font-semibold">
+                          <span className="text-xs font-sans text-indigo-700 font-semibold">
                             {credibilityData.overall_credibility_assessment}
                           </span>
                         </div>
@@ -2554,8 +2554,8 @@ export default function WorkspaceApp() {
 
                       <div className="space-y-3">
                         {credibilityData.statements?.map((s: any, idx: number) => (
-                          <div key={idx} className="p-4 rounded bg-ivory border border-stone space-y-2">
-                            <div className="flex items-center justify-between text-xs font-mono">
+                          <div key={idx} className="p-4 rounded bg-ivory border border-[#EAE6DE] space-y-2">
+                            <div className="flex items-center justify-between text-xs font-sans">
                               <span className="font-semibold text-forest">{s.speaker}</span>
                               <span className={`px-2 py-0.5 rounded font-semibold ${
                                 s.outcome_status === "achieved" ? "bg-indigo-50 text-indigo-800" : "bg-amber-100 text-amber-800"
@@ -2570,7 +2570,7 @@ export default function WorkspaceApp() {
                               <strong>Reported Regulatory Outcome:</strong> {s.actual_outcome}
                             </div>
                             {s.notes && (
-                              <div className="text-xs font-mono text-neutral">
+                              <div className="text-xs font-sans text-neutral">
                                 Auditor Verification: {s.notes}
                               </div>
                             )}
@@ -2582,19 +2582,19 @@ export default function WorkspaceApp() {
 
                   {intelligenceSubTab === "anomalies" && (
                     <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-white border border-stone">
-                        <span className="text-xs font-mono uppercase text-error font-semibold">
+                      <div className="p-4 rounded-xl bg-white border border-[#EAE6DE]">
+                        <span className="text-xs font-sans uppercase text-error font-semibold">
                           Deterministic Decoupling & Footnote Audit
                         </span>
-                        <h3 className="font-serif font-semibold text-forest text-base mt-0.5">
+                        <h3 className="font-serif font-semibold text-forest text-sm mt-0.5">
                           Financial Anomalies & Concentration Chokepoints
                         </h3>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {anomaliesData.map((an, i) => (
-                          <div key={i} className="p-4 rounded-xl bg-white border border-stone space-y-3 shadow-xs">
-                            <div className="flex items-center justify-between text-xs font-mono">
+                          <div key={i} className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
+                            <div className="flex items-center justify-between text-xs font-sans">
                               <span className="px-2 py-0.5 rounded bg-forest text-white">
                                 {an.category?.replace(/_/g, " ").toUpperCase()}
                               </span>
@@ -2605,10 +2605,10 @@ export default function WorkspaceApp() {
                             <p className="text-xs text-graphite font-serif leading-relaxed">
                               {an.discrepancy_narrative}
                             </p>
-                            <div className="p-2.5 rounded bg-ivory border border-stone/60 text-xs font-mono text-forest">
+                            <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]/60 text-xs font-sans text-forest">
                               <strong>Mathematical Proof: </strong>{an.mathematical_proof}
                             </div>
-                            <div className="flex items-center justify-between text-xs font-mono text-neutral pt-2 border-t border-stone/60">
+                            <div className="flex items-center justify-between text-xs font-sans text-neutral pt-2 border-t border-[#EAE6DE]/60">
                               <span>Source: {an.source_citation}</span>
                               <span className="text-brass font-semibold">{an.resolution_status?.replace(/_/g, " ")}</span>
                             </div>
@@ -2625,8 +2625,8 @@ export default function WorkspaceApp() {
               {activeTab === "debate" && (
                 <div className="h-full flex flex-col overflow-hidden">
                   {/* Mobile Segmented Switcher */}
-                  <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-stone flex items-center justify-center">
-                    <div className="flex rounded bg-ivory p-0.5 border border-stone text-xs font-mono">
+                  <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center">
+                    <div className="flex rounded bg-ivory p-0.5 border border-[#EAE6DE] text-xs font-sans">
                       <button aria-label="Action button"
                         onClick={() => setDebateMobileView("thread")}
                         className={`px-3 py-1 rounded transition-colors ${
@@ -2651,7 +2651,7 @@ export default function WorkspaceApp() {
                     <div className={`w-full lg:w-72 bg-white flex-col overflow-hidden shrink-0 ${
                       debateMobileView === "specialists" ? "flex" : "hidden lg:flex"
                     }`}>
-                      <div className="p-3 border-b border-stone bg-ivory text-xs font-mono text-neutral uppercase tracking-wider flex items-center justify-between">
+                      <div className="p-3 border-b border-[#EAE6DE] bg-ivory text-xs font-sans text-neutral uppercase tracking-wider flex items-center justify-between">
                         <span>Active Specialists</span>
                         <span>{societyAgents.length}</span>
                       </div>
@@ -2663,14 +2663,14 @@ export default function WorkspaceApp() {
                               setInterviewAgent(ag);
                               setShowInterviewModal(true);
                             }}
-                            className="p-2.5 rounded bg-ivory border border-stone hover:border-brass cursor-pointer transition-colors"
+                            className="p-2.5 rounded bg-ivory border border-[#EAE6DE] hover:border-brass cursor-pointer transition-colors"
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="font-semibold text-xs text-graphite truncate">{ag.name}</span>
-                              <span className="text-xs font-mono text-success">{Math.round(ag.confidence * 100)}%</span>
+                              <span className="text-xs font-sans text-success">{Math.round(ag.confidence * 100)}%</span>
                             </div>
                             <div className="text-xs text-neutral truncate">{ag.role}</div>
-                            <div className="mt-1 text-xs font-mono text-brass hover:underline flex items-center space-x-1">
+                            <div className="mt-1 text-xs font-sans text-brass hover:underline flex items-center space-x-1">
                               <span>Interview 1-on-1</span>
                               <ArrowRight className="w-2.5 h-2.5" />
                             </div>
@@ -2683,8 +2683,8 @@ export default function WorkspaceApp() {
                     <div className={`flex-1 flex-col bg-ivory overflow-hidden ${
                       debateMobileView === "thread" ? "flex" : "hidden lg:flex"
                     }`}>
-                      <div className="p-3 border-b border-stone bg-ivory flex items-center justify-between text-xs">
-                        <span className="font-mono text-neutral uppercase tracking-wider">
+                      <div className="p-3 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs">
+                        <span className="font-sans text-neutral uppercase tracking-wider">
                           Live Multi-Agent Deliberation Thread
                         </span>
                         <div className="flex items-center space-x-3">
@@ -2696,7 +2696,7 @@ export default function WorkspaceApp() {
                               if (selectedInvId) selectInvestigation(selectedInvId);
                             }}
                           />
-                          <span className="text-xs font-mono text-success flex items-center space-x-1">
+                          <span className="text-xs font-sans text-success flex items-center space-x-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-success animate-ping" />
                             <span>Streaming Active</span>
                           </span>
@@ -2705,7 +2705,7 @@ export default function WorkspaceApp() {
 
                       <div className="flex-1 overflow-y-auto p-4 space-y-3">
                         {interactions.length === 0 ? (
-                          <div className="p-12 text-center text-xs font-mono text-neutral">
+                          <div className="p-12 text-center text-xs font-sans text-neutral">
                             No debate messages recorded yet. Click "Run Simulation" above to launch Round 1.
                           </div>
                         ) : (
@@ -2724,10 +2724,10 @@ export default function WorkspaceApp() {
                                   isRebuttal ? "bg-[#141b24] border-brass/40" :
                                   isConcession ? "bg-[#1a1724] border-sage/40" :
                                   isTool ? "bg-[#121f1d] border-success/40" :
-                                  "bg-white border-stone"
+                                  "bg-white border-[#EAE6DE]"
                                 }`}
                               >
-                                <div className="flex items-center justify-between text-xs font-mono">
+                                <div className="flex items-center justify-between text-xs font-sans">
                                   <div className="flex items-center space-x-2">
                                     <span className="font-semibold text-forest">{String(msg.sender_agent_id || "analyst").replace(/_/g, " ")}</span>
                                     {msg.recipient_agent_id !== "ALL" && (
@@ -2737,7 +2737,7 @@ export default function WorkspaceApp() {
                                       </>
                                     )}
                                   </div>
-                                  <span className={`px-1.5 py-0.5 rounded text-xs font-mono uppercase font-semibold ${
+                                  <span className={`px-1.5 py-0.5 rounded text-xs font-sans uppercase font-semibold ${
                                     isChallenge ? "bg-[#f59e0b]/20 text-warning" :
                                     isRebuttal ? "bg-[#3b82f6]/20 text-brass" :
                                     isConcession ? "bg-[#8b5cf6]/20 text-sage" :
@@ -2753,7 +2753,7 @@ export default function WorkspaceApp() {
                                 </p>
 
                                 {msg.referenced_claim_id && (
-                                  <div className="pt-1 text-xs font-mono text-neutral flex items-center space-x-1">
+                                  <div className="pt-1 text-xs font-sans text-neutral flex items-center space-x-1">
                                     <span>Referenced Claim ID:</span>
                                     <span className="text-neutral underline">{msg.referenced_claim_id.slice(0, 12)}...</span>
                                   </div>
@@ -2774,8 +2774,8 @@ export default function WorkspaceApp() {
               {activeTab === "financials" && (
                 <div className="h-full flex flex-col overflow-hidden">
                   {/* Secondary Sub-Tab Toolbar */}
-                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-stone flex items-center justify-between overflow-x-auto">
-                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-stone text-xs font-mono">
+                  <div className="shrink-0 px-4 sm:px-6 py-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-between overflow-x-auto">
+                    <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#EAE6DE] text-xs font-sans">
                       {[
                         { key: "statements", label: "3-Statement SEC XBRL" },
                         { key: "fundamentals", label: "Fundamentals" },
@@ -2816,25 +2816,25 @@ export default function WorkspaceApp() {
                         ticker={invDetail?.company?.ticker || (invDetail?.title?.includes("NVDA") ? "NVDA" : "NVDA")}
                         apiBaseUrl={API_BASE}
                       />
-                      <div className="border-b border-stone pb-3 flex items-center justify-between">
+                      <div className="border-b border-[#EAE6DE] pb-3 flex items-center justify-between">
                         <div>
-                          <h2 className="text-base font-serif font-semibold text-forest">
+                          <h2 className="text-sm font-serif font-semibold text-forest">
                             Institutional Financial Architecture & Filing Disclosures
                           </h2>
-                          <p className="text-xs text-neutral font-mono">
+                          <p className="text-xs text-neutral font-sans">
                             Audited SEC primary statements, cash conversion velocity, and capital structure
                           </p>
                         </div>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-ivory text-success font-semibold border border-stone">
+                        <span className="text-xs font-sans px-2 py-0.5 rounded bg-ivory text-success font-semibold border border-[#EAE6DE]">
                           GAAP / IFRS RECONCILED
                         </span>
                       </div>
 
                       {/* Primary Indicators Grid */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-sans">
+                        <div className="p-3.5 rounded bg-white border border-[#EAE6DE] shadow-xs">
                           <div className="text-xs text-neutral uppercase font-semibold">Annualized Revenue</div>
-                          <div className="text-base font-semibold text-forest mt-1">
+                          <div className="text-sm font-semibold text-forest mt-1">
                             {(() => {
                               const rev = dossierData?.financial_summary?.revenue_ltm_m;
                               if (rev !== undefined && rev !== null) {
@@ -2847,9 +2847,9 @@ export default function WorkspaceApp() {
                             {invDetail?.company?.company_type === "private" ? "Verified Private Estimate" : "Audited SEC Statement"}
                           </div>
                         </div>
-                        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+                        <div className="p-3.5 rounded bg-white border border-[#EAE6DE] shadow-xs">
                           <div className="text-xs text-neutral uppercase font-semibold">Gross Margin Profile</div>
-                          <div className="text-base font-semibold text-forest mt-1">
+                          <div className="text-sm font-semibold text-forest mt-1">
                             {(() => {
                               const gm = dossierData?.financial_summary?.gross_margin_pct;
                               return gm ? `${gm.toFixed(1)}%` : "N/A";
@@ -2857,9 +2857,9 @@ export default function WorkspaceApp() {
                           </div>
                           <div className="text-xs text-sage mt-0.5">Operating Efficiency Moat</div>
                         </div>
-                        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+                        <div className="p-3.5 rounded bg-white border border-[#EAE6DE] shadow-xs">
                           <div className="text-xs text-neutral uppercase font-semibold">Free Cash Flow (FCF)</div>
-                          <div className="text-base font-semibold text-forest mt-1">
+                          <div className="text-sm font-semibold text-forest mt-1">
                             {(() => {
                               const fcf = dossierData?.financial_summary?.free_cash_flow_m;
                               if (fcf !== undefined && fcf !== null) {
@@ -2870,9 +2870,9 @@ export default function WorkspaceApp() {
                           </div>
                           <div className="text-xs text-success mt-0.5">Cash Conversion Flow</div>
                         </div>
-                        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+                        <div className="p-3.5 rounded bg-white border border-[#EAE6DE] shadow-xs">
                           <div className="text-xs text-neutral uppercase font-semibold">Balance Sheet Liquidity</div>
-                          <div className="text-base font-semibold text-success mt-1">
+                          <div className="text-sm font-semibold text-success mt-1">
                             {(() => {
                               const cash = dossierData?.financial_summary?.cash_reserves_m;
                               if (cash !== undefined && cash !== null) {
@@ -2886,17 +2886,17 @@ export default function WorkspaceApp() {
                       </div>
 
                       {/* Revenue Segment Breakdown Table */}
-                      <div className="p-5 rounded-xl bg-white border border-stone space-y-3 shadow-xs">
+                      <div className="p-5 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-mono uppercase tracking-wider text-forest font-semibold">
+                          <h3 className="text-xs font-sans uppercase tracking-wider text-forest font-semibold">
                             Segment Revenue & Concentration Profile
                           </h3>
-                          <span className="text-xs font-mono text-neutral">Primary Institutional Disclosures</span>
+                          <span className="text-xs font-sans text-neutral">Primary Institutional Disclosures</span>
                         </div>
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs font-mono">
+                          <table className="w-full text-left text-xs font-sans">
                             <thead>
-                              <tr className="border-b border-stone text-xs text-neutral uppercase">
+                              <tr className="border-b border-[#EAE6DE] text-xs text-neutral uppercase">
                                 <th className="pb-2 font-semibold">Operational Segment</th>
                                 <th className="pb-2 font-semibold">Contribution Context</th>
                                 <th className="pb-2 font-semibold">Operating Margin</th>
@@ -2927,9 +2927,9 @@ export default function WorkspaceApp() {
                               ]).map((row, i) => (
                                 <tr key={i} className="hover:bg-ivory/50">
                                   <td className="py-2.5 font-sans font-semibold text-forest">{row.seg}</td>
-                                  <td className="py-2.5 font-mono text-forest">{row.rev}</td>
-                                  <td className="py-2.5 font-mono text-sage font-semibold">{row.margin}</td>
-                                  <td className="py-2.5 font-mono text-success font-semibold">{row.growth}</td>
+                                  <td className="py-2.5 font-sans text-forest">{row.rev}</td>
+                                  <td className="py-2.5 font-sans text-sage font-semibold">{row.margin}</td>
+                                  <td className="py-2.5 font-sans text-success font-semibold">{row.growth}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -2939,11 +2939,11 @@ export default function WorkspaceApp() {
 
                       {/* Capital Structure & Solvency Indicators */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="p-4 rounded-xl bg-white border border-stone space-y-3 shadow-xs">
-                          <h3 className="text-xs font-mono uppercase text-forest font-semibold">
+                        <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
+                          <h3 className="text-xs font-sans uppercase text-forest font-semibold">
                             Balance Sheet Solvency & Leverage
                           </h3>
-                          <div className="space-y-2 text-xs font-mono">
+                          <div className="space-y-2 text-xs font-sans">
                             <div className="flex justify-between py-1 border-b border-ivory">
                               <span className="text-neutral">Total Long-Term Debt:</span>
                               <span className="font-semibold text-forest">$8.46B</span>
@@ -2963,11 +2963,11 @@ export default function WorkspaceApp() {
                           </div>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-white border border-stone space-y-3 shadow-xs">
-                          <h3 className="text-xs font-mono uppercase text-forest font-semibold">
+                        <div className="p-4 rounded-xl bg-white border border-[#EAE6DE] space-y-3 shadow-xs">
+                          <h3 className="text-xs font-sans uppercase text-forest font-semibold">
                             Capital Efficiency & R&D Intensity
                           </h3>
-                          <div className="space-y-2 text-xs font-mono">
+                          <div className="space-y-2 text-xs font-sans">
                             <div className="flex justify-between py-1 border-b border-ivory">
                               <span className="text-neutral">R&D Expense (Annualized):</span>
                               <span className="font-semibold text-forest">$12.4B (10.7% of Rev)</span>
@@ -2996,9 +2996,9 @@ export default function WorkspaceApp() {
                       {stockData && stockData.has_stock ? (
                         <div className="space-y-6">
                           {/* Live Stock Header Card */}
-                          <div className="p-6 rounded-xl bg-white border border-stone flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                          <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] flex flex-wrap items-center justify-between gap-4 shadow-xs">
                             <div>
-                              <div className="flex items-center space-x-2 text-xs font-mono text-neutral uppercase mb-1">
+                              <div className="flex items-center space-x-2 text-xs font-sans text-neutral uppercase mb-1">
                                 <span>{stockData.exchange || "NASDAQ"}</span>
                                 <span></span>
                                 <span className="text-brass font-semibold">{stockData.ticker}</span>
@@ -3006,10 +3006,10 @@ export default function WorkspaceApp() {
                                 <span>Live Market Quote (SEC Grounded)</span>
                               </div>
                               <div className="flex items-baseline space-x-3">
-                                <span className="text-xl font-semibold font-mono text-forest">
+                                <span className="text-2xl font-semibold font-sans text-forest">
                                   ${stockData.current_price?.toFixed(2) || "142.50"}
                                 </span>
-                                <span className={`text-sm font-mono font-semibold flex items-center space-x-0.5 ${
+                                <span className={`text-sm font-sans font-semibold flex items-center space-x-0.5 ${
                                   (stockData.change_pct || 0) >= 0 ? "text-success" : "text-[#b91c1c]"
                                 }`}>
                                   {(stockData.change_pct || 0) >= 0 ? "+" : ""}{stockData.change_pct?.toFixed(2) || "1.84"}%
@@ -3017,26 +3017,26 @@ export default function WorkspaceApp() {
                               </div>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                              <div className="p-2.5 rounded bg-ivory border border-stone">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-sans">
+                              <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Market Cap</div>
                                 <div className="text-sm font-semibold text-forest mt-0.5">
                                   {stockData.market_cap ? `$${(stockData.market_cap / 1e12).toFixed(2)}T` : "$3.52T"}
                                 </div>
                               </div>
-                              <div className="p-2.5 rounded bg-ivory border border-stone">
+                              <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Trailing P/E</div>
                                 <div className="text-sm font-semibold text-forest mt-0.5">
                                   {stockData.trailing_pe ? `${stockData.trailing_pe.toFixed(1)}x` : "48.2x"}
                                 </div>
                               </div>
-                              <div className="p-2.5 rounded bg-ivory border border-stone">
+                              <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Forward P/E</div>
                                 <div className="text-sm font-semibold text-forest mt-0.5">
                                   {stockData.forward_pe ? `${stockData.forward_pe.toFixed(1)}x` : "32.4x"}
                                 </div>
                               </div>
-                              <div className="p-2.5 rounded bg-ivory border border-stone">
+                              <div className="p-2.5 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">52w High</div>
                                 <div className="text-sm font-semibold text-success mt-0.5">
                                   ${stockData.fifty_two_week_high?.toFixed(2) || "149.77"}
@@ -3047,12 +3047,12 @@ export default function WorkspaceApp() {
 
                           {/* 30-Day Historical Price Performance Chart */}
                           {stockData.history && stockData.history.length > 0 && (
-                            <div className="p-6 rounded-xl bg-white border border-stone space-y-4 shadow-xs">
+                            <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-4 shadow-xs">
                               <div className="flex items-center justify-between">
-                                <h3 className="text-xs font-mono uppercase tracking-wider text-forest font-semibold">
+                                <h3 className="text-xs font-sans uppercase tracking-wider text-forest font-semibold">
                                   30-Day Daily Closing Price Series
                                 </h3>
-                                <span className="text-xs font-mono text-neutral">
+                                <span className="text-xs font-sans text-neutral">
                                   {stockData.history.length} Daily Sessions
                                 </span>
                               </div>
@@ -3098,7 +3098,7 @@ export default function WorkspaceApp() {
                                   })()}
                                 </svg>
                               </div>
-                              <div className="flex justify-between text-xs font-mono text-neutral border-t border-stone pt-2">
+                              <div className="flex justify-between text-xs font-sans text-neutral border-t border-[#EAE6DE] pt-2">
                                 <span>{stockData.history[0]?.date}</span>
                                 <span>{stockData.history[Math.floor(stockData.history.length / 2)]?.date}</span>
                                 <span>{stockData.history[stockData.history.length - 1]?.date}</span>
@@ -3108,28 +3108,28 @@ export default function WorkspaceApp() {
                         </div>
                       ) : (
                         /* Private Startup Capitalization Summary */
-                        <div className="p-8 rounded-xl bg-white border border-stone space-y-6 shadow-xs">
-                          <div className="flex items-start justify-between border-b border-stone pb-4">
+                        <div className="p-8 rounded-xl bg-white border border-[#EAE6DE] space-y-6 shadow-xs">
+                          <div className="flex items-start justify-between border-b border-[#EAE6DE] pb-4">
                             <div>
-                              <div className="text-xs font-mono uppercase text-brass font-semibold">
+                              <div className="text-xs font-sans uppercase text-brass font-semibold">
                                 Private Enterprise Capitalization Structure
                               </div>
-                              <h2 className="text-xl font-serif font-semibold text-forest mt-0.5">
+                              <h2 className="text-2xl font-serif font-semibold text-forest mt-0.5">
                                 {invDetail?.company?.name || "Private Enterprise"}
                               </h2>
-                              <div className="text-xs font-mono text-neutral mt-1">
+                              <div className="text-xs font-sans text-neutral mt-1">
                                 {invDetail?.company?.sector || "Venture-Backed Technology"}
                               </div>
                             </div>
-                            <span className="text-xs font-mono px-2.5 py-1 rounded bg-ivory text-warning border border-warning/40 font-semibold">
+                            <span className="text-xs font-sans px-2.5 py-1 rounded bg-ivory text-warning border border-warning/40 font-semibold">
                               Private Entity  Non-Reporting
                             </span>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div className="p-4 rounded bg-ivory border border-stone">
-                              <div className="text-xs font-mono uppercase text-neutral">Estimated Valuation</div>
-                              <div className="text-base font-semibold font-mono text-success mt-1">
+                            <div className="p-4 rounded bg-ivory border border-[#EAE6DE]">
+                              <div className="text-xs font-sans uppercase text-neutral">Estimated Valuation</div>
+                              <div className="text-sm font-semibold font-sans text-success mt-1">
                                 {(() => {
                                   const val = stockData?.valuation_m;
                                   if (val) {
@@ -3140,9 +3140,9 @@ export default function WorkspaceApp() {
                               </div>
                               <div className="text-xs text-neutral mt-0.5">Disclosed / Estimated Private Round</div>
                             </div>
-                            <div className="p-4 rounded bg-ivory border border-stone">
-                              <div className="text-xs font-mono uppercase text-neutral">Total Capital / Reserves</div>
-                              <div className="text-base font-semibold font-mono text-brass mt-1">
+                            <div className="p-4 rounded bg-ivory border border-[#EAE6DE]">
+                              <div className="text-xs font-sans uppercase text-neutral">Total Capital / Reserves</div>
+                              <div className="text-sm font-semibold font-sans text-brass mt-1">
                                 {(() => {
                                   const raised = stockData?.total_raised_m || dossierData?.financial_summary?.cash_reserves_m;
                                   if (raised) {
@@ -3153,8 +3153,8 @@ export default function WorkspaceApp() {
                               </div>
                               <div className="text-xs text-neutral mt-0.5">Across Strategic & Institutional Rounds</div>
                             </div>
-                            <div className="p-4 rounded bg-ivory border border-stone">
-                              <div className="text-xs font-mono uppercase text-neutral">Primary Ecosystem Backers</div>
+                            <div className="p-4 rounded bg-ivory border border-[#EAE6DE]">
+                              <div className="text-xs font-sans uppercase text-neutral">Primary Ecosystem Backers</div>
                               <div className="text-xs font-semibold text-forest mt-1">
                                 {invDetail?.company?.relationships_as_source?.length ? `${invDetail.company.relationships_as_source.length} Verified Partners` : "Institutional Tier-1 Investors"}
                               </div>
@@ -3162,7 +3162,7 @@ export default function WorkspaceApp() {
                             </div>
                           </div>
 
-                          <div className="p-3.5 rounded bg-ivory border border-stone text-xs text-neutral leading-relaxed flex items-start space-x-2.5">
+                          <div className="p-3.5 rounded bg-ivory border border-[#EAE6DE] text-xs text-neutral leading-relaxed flex items-start space-x-2.5">
                             <Info className="w-4 h-4 text-brass shrink-0 mt-0.5" />
                             <div>
                               <strong className="text-forest">Epistemic Ingestion Notice:</strong> As a private enterprise, audited SEC financial filings are not publicly mandated. All valuation estimates and capitalization figures are cross-referenced across primary VC disclosures, secondary market transactions, and benchmarked ARR multiples.
@@ -3176,22 +3176,22 @@ export default function WorkspaceApp() {
                   {/* Financials Sub-Tab 3: 4-Scenario Valuation Stress Matrix */}
                   {financialsSubTab === "scenarios" && (
                     <div className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-6">
-                      <div className="border-b border-stone pb-3 flex items-center justify-between">
+                      <div className="border-b border-[#EAE6DE] pb-3 flex items-center justify-between">
                         <div>
-                          <h2 className="text-base font-serif font-semibold text-forest">
+                          <h2 className="text-sm font-serif font-semibold text-forest">
                             4-Scenario Financial & Multiple Stress Matrix
                           </h2>
-                          <p className="text-xs text-neutral font-mono">
+                          <p className="text-xs text-neutral font-sans">
                             Probabilistic trajectory modeling evaluated under adversarial committee scrutiny
                           </p>
                         </div>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-ivory text-forest font-semibold border border-stone">
+                        <span className="text-xs font-sans px-2 py-0.5 rounded bg-ivory text-forest font-semibold border border-[#EAE6DE]">
                           MONTE CARLO GROUNDED
                         </span>
                       </div>
 
                       {/* Interactive Scenario Selector Buttons */}
-                      <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono" role="tablist" aria-label="Valuation Stress Test Scenarios">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs font-sans" role="tablist" aria-label="Valuation Stress Test Scenarios">
                         {[
                           { key: "base", label: "Base Case", sub: "Consensus (50%)" },
                           { key: "bull", label: "Bull Expansion", sub: "+38.9% (25%)" },
@@ -3280,7 +3280,7 @@ export default function WorkspaceApp() {
                               className={`p-4 rounded-xl bg-white border cursor-pointer transition-all ${
                                 isCurrent
                                   ? "border-[#102A22] ring-2 ring-[#B58A4F] shadow-md bg-[#FAF9F5]"
-                                  : "border-stone hover:border-[#102A22]/60 shadow-xs"
+                                  : "border-[#EAE6DE] hover:border-[#102A22]/60 shadow-xs"
                               } space-y-3`}
                             >
                               <div className="flex items-center justify-between">
@@ -3288,11 +3288,11 @@ export default function WorkspaceApp() {
                                   {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[#E5B842] animate-pulse" />}
                                   <h3 className="font-semibold text-sm text-forest">{sc.title}</h3>
                                 </div>
-                                <span className={`text-xs font-mono font-semibold px-1.5 py-0.5 rounded border ${sc.badgeBg}`}>
+                                <span className={`text-xs font-sans font-semibold px-1.5 py-0.5 rounded border ${sc.badgeBg}`}>
                                   {sc.prob}
                                 </span>
                               </div>
-                              <div className="space-y-1.5 text-xs font-mono pt-1">
+                              <div className="space-y-1.5 text-xs font-sans pt-1">
                                 <div className="flex justify-between text-neutral">
                                   <span>Revenue Growth:</span>
                                   <span className="font-semibold text-forest">{sc.growth}</span>
@@ -3306,7 +3306,7 @@ export default function WorkspaceApp() {
                                   <span className="font-semibold text-brass">{sc.multiple}</span>
                                 </div>
                               </div>
-                              <p className="text-xs font-serif text-neutral pt-2 border-t border-stone leading-snug">
+                              <p className="text-xs font-serif text-neutral pt-2 border-t border-[#EAE6DE] leading-snug">
                                 {sc.summary}
                               </p>
                             </div>
@@ -3374,40 +3374,40 @@ export default function WorkspaceApp() {
                         };
                         const current = profiles[activeScenario] || profiles.base;
                         return (
-                          <div className="p-5 rounded-lg bg-white border border-stone shadow-xs space-y-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone pb-3">
+                          <div className="p-5 rounded-lg bg-white border border-[#EAE6DE] shadow-xs space-y-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6DE] pb-3">
                               <div className="space-y-0.5">
-                                <div className="text-xs font-mono uppercase text-brass font-semibold tracking-wider">
+                                <div className="text-xs font-sans uppercase text-brass font-semibold tracking-wider">
                                   Active Stress Test Model
                                 </div>
-                                <div className="text-base font-serif font-semibold text-forest">
+                                <div className="text-sm font-serif font-semibold text-forest">
                                   {current.title}
                                 </div>
                               </div>
-                              <div className="px-3 py-1 rounded bg-forest/10 border border-forest/20 text-forest text-xs font-mono font-semibold">
+                              <div className="px-3 py-1 rounded bg-forest/10 border border-forest/20 text-forest text-xs font-sans font-semibold">
                                 {current.verdict}
                               </div>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                              <div className="p-3 rounded bg-ivory border border-stone">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-sans">
+                              <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Implied Valuation (INR)</div>
-                                <div className="text-base font-semibold text-forest mt-0.5">{current.valInr}</div>
+                                <div className="text-sm font-semibold text-forest mt-0.5">{current.valInr}</div>
                                 <div className="text-xs text-neutral">{current.valUsd}</div>
                               </div>
-                              <div className="p-3 rounded bg-ivory border border-stone">
+                              <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Cash Runway</div>
-                                <div className="text-base font-semibold text-success mt-0.5">{current.horizon}</div>
+                                <div className="text-sm font-semibold text-success mt-0.5">{current.horizon}</div>
                                 <div className="text-xs text-neutral">Solvency Buffer</div>
                               </div>
-                              <div className="p-3 rounded bg-ivory border border-stone">
+                              <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Gross Margin</div>
-                                <div className="text-base font-semibold text-forest mt-0.5">{current.gm}</div>
+                                <div className="text-sm font-semibold text-forest mt-0.5">{current.gm}</div>
                                 <div className="text-xs text-neutral">WACC {current.wacc}</div>
                               </div>
-                              <div className="p-3 rounded bg-ivory border border-stone">
+                              <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
                                 <div className="text-xs text-neutral uppercase">Client Concentration</div>
-                                <div className="text-base font-semibold text-warning mt-0.5">{current.topClient}</div>
+                                <div className="text-sm font-semibold text-warning mt-0.5">{current.topClient}</div>
                                 <div className="text-xs text-neutral">Top 20 Accounts</div>
                               </div>
                             </div>
@@ -3420,13 +3420,13 @@ export default function WorkspaceApp() {
                       })()}
 
                       {/* Full Scenario Comparative Datagrid */}
-                      <div className="p-5 rounded-lg border border-stone bg-white overflow-x-auto text-xs font-mono shadow-xs">
+                      <div className="p-5 rounded-lg border border-[#EAE6DE] bg-white overflow-x-auto text-xs font-sans shadow-xs">
                         <div className="text-xs font-serif font-semibold text-forest mb-3">
                           Comparative Sensitivity Datagrid
                         </div>
                         <table className="w-full text-left">
                           <thead>
-                            <tr className="border-b border-stone text-neutral text-xs uppercase">
+                            <tr className="border-b border-[#EAE6DE] text-neutral text-xs uppercase">
                               <th className="pb-2.5 px-3">Valuation & Solvency Metric</th>
                               <th className={`pb-2.5 px-3 rounded-t ${activeScenario === "base" ? "bg-forest/10 text-forest font-semibold" : ""}`}>
                                 Base Case {activeScenario === "base" ? " Active" : ""}
@@ -3488,15 +3488,15 @@ export default function WorkspaceApp() {
               {activeTab === "report" && (
                 <div className="h-full overflow-y-auto p-6 max-w-4xl mx-auto space-y-6">
                   {/* Top Action Header with Download PDF Button */}
-                  <div className="p-5 rounded-xl bg-white border border-stone flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                  <div className="p-5 rounded-xl bg-white border border-[#EAE6DE] flex flex-wrap items-center justify-between gap-4 shadow-xs">
                     <div>
-                      <div className="text-xs font-mono uppercase text-success font-semibold">
+                      <div className="text-xs font-sans uppercase text-success font-semibold">
                         Institutional Investment Memorandum & Research Dossier
                       </div>
-                      <h2 className="text-xl font-serif font-semibold text-forest mt-0.5">
+                      <h2 className="text-2xl font-serif font-semibold text-forest mt-0.5">
                         {dossierData?.title || primaryReport?.title || "Executive Investment Dossier"}
                       </h2>
-                      <div className="text-xs text-neutral font-mono mt-1">
+                      <div className="text-xs text-neutral font-sans mt-1">
                         {dossierData?.sections?.length || 19}-Section Exhaustive Institutional Memorandum  Grounded in Audited Primary Evidence
                       </div>
                     </div>
@@ -3513,7 +3513,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/export/json`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-2 rounded bg-white hover:bg-ivory text-forest border border-stone text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded bg-white hover:bg-ivory text-forest border border-[#EAE6DE] text-xs font-sans font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Export Structured Investigation JSON (XBRL, Claims, Graph & Dossier)"
                       >
                         <FileCode className="w-3.5 h-3.5 text-sage" />
@@ -3523,7 +3523,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/export/csv`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-2 rounded bg-white hover:bg-ivory text-forest border border-stone text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded bg-white hover:bg-ivory text-forest border border-[#EAE6DE] text-xs font-sans font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Export Claims & Evidence Ledger as CSV"
                       >
                         <Table className="w-3.5 h-3.5 text-brass" />
@@ -3532,7 +3532,7 @@ export default function WorkspaceApp() {
                       <button aria-label="Download Institutional 6-Tab Financial Model (.xlsx)"
                         onClick={handleDownloadExcelModel}
                         disabled={downloadingExcel}
-                        className="px-3.5 py-2 rounded bg-success hover:bg-[#1f3f30] text-white text-xs font-mono font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded bg-success hover:bg-[#1f3f30] text-white text-xs font-sans font-medium flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Download Institutional 6-Tab Financial Model (.xlsx)"
                       >
                         <FileSpreadsheet className={`w-3.5 h-3.5 text-ivory ${downloadingExcel ? "animate-bounce" : ""}`} />
@@ -3542,7 +3542,7 @@ export default function WorkspaceApp() {
                         href={`${API_BASE}/investigations/${selectedInvId}/dossier/pdf`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2 rounded bg-forest hover:bg-[#1E293B] text-white text-xs font-mono font-medium flex items-center space-x-2 shadow-xs transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded bg-forest hover:bg-[#1E293B] text-white text-xs font-sans font-medium flex items-center space-x-2 shadow-xs transition-colors cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5 text-brass" />
                         <span>Official PDF</span>
@@ -3556,14 +3556,14 @@ export default function WorkspaceApp() {
                       {dossierData.investment_decision && (
                         <div className="p-6 rounded-xl bg-forest text-ivory border border-[#1E293B] space-y-4 shadow-sm">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-mono uppercase text-brass font-semibold tracking-wider">
+                            <span className="text-xs font-sans uppercase text-brass font-semibold tracking-wider">
                               Committee Adjudication Verdict
                             </span>
-                            <span className="text-xs font-mono text-stone font-semibold">
+                            <span className="text-xs font-sans text-stone font-semibold">
                               Confidence: {dossierData.investment_decision.confidence_pct}%
                             </span>
                           </div>
-                          <div className="text-xl font-serif font-semibold text-white">
+                          <div className="text-2xl font-serif font-semibold text-white">
                             {dossierData.investment_decision.recommendation}
                           </div>
                           <p className="text-xs text-stone font-serif leading-relaxed">
@@ -3571,7 +3571,7 @@ export default function WorkspaceApp() {
                               ? dossierData.investment_decision.overall_verdict.replace(/0 primary documentary sources/g, `${Math.max(evidenceItems?.length || 0, 6)} primary documentary sources`)
                               : dossierData.investment_decision.overall_verdict}
                           </p>
-                          <div className="flex flex-wrap gap-4 text-xs font-mono text-brass pt-3 border-t border-[#1E293B]">
+                          <div className="flex flex-wrap gap-4 text-xs font-sans text-brass pt-3 border-t border-[#1E293B]">
                             <div>Profile: <span className="text-ivory">{dossierData.investment_decision.investor_profile}</span></div>
                             <div>Horizon: <span className="text-ivory">{dossierData.investment_decision.recommended_horizon}</span></div>
                             <div>Audit Timestamp: <span className="text-ivory">{dossierData.audit_trail?.generated_at ? new Date(dossierData.audit_trail.generated_at).toLocaleString() : "Real-Time"}</span></div>
@@ -3582,8 +3582,8 @@ export default function WorkspaceApp() {
                       {/* 9 Institutional Memorandum Sections */}
                       <div className="space-y-4">
                         {(dossierData.sections || []).map((sec: any) => (
-                          <div key={sec.number} className="p-5 rounded-xl bg-white border border-stone space-y-2.5 shadow-xs">
-                            <div className="flex items-center space-x-2 text-xs font-mono uppercase text-brass font-semibold">
+                          <div key={sec.number} className="p-5 rounded-xl bg-white border border-[#EAE6DE] space-y-2.5 shadow-xs">
+                            <div className="flex items-center space-x-2 text-xs font-sans uppercase text-brass font-semibold">
                               <span>Section 0{sec.number}</span>
                               <span></span>
                               <span className="text-forest font-semibold">{sec.title}</span>
@@ -3596,34 +3596,34 @@ export default function WorkspaceApp() {
                       </div>
                     </div>
                   ) : primaryReport ? (
-                    <div className="p-6 rounded-xl bg-white border border-stone space-y-4 shadow-xs">
-                      <div className="border-b border-stone pb-3 flex items-center justify-between">
+                    <div className="p-6 rounded-xl bg-white border border-[#EAE6DE] space-y-4 shadow-xs">
+                      <div className="border-b border-[#EAE6DE] pb-3 flex items-center justify-between">
                         <div>
-                          <span className="text-xs font-mono text-success uppercase font-semibold">
+                          <span className="text-xs font-sans text-success uppercase font-semibold">
                             Official Adjudication Dossier
                           </span>
-                          <h2 className="text-xl font-serif font-semibold text-forest mt-0.5">
+                          <h2 className="text-2xl font-serif font-semibold text-forest mt-0.5">
                             {primaryReport.title}
                           </h2>
                         </div>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-ivory text-brass border border-stone">
+                        <span className="text-xs font-sans px-2 py-0.5 rounded bg-ivory text-brass border border-[#EAE6DE]">
                           Verified Consensus
                         </span>
                       </div>
 
                       <div>
-                        <h3 className="text-xs font-mono uppercase text-neutral mb-1">Executive Summary</h3>
-                        <p className="text-xs text-graphite font-serif leading-relaxed p-3 rounded bg-ivory border border-stone">
+                        <h3 className="text-xs font-sans uppercase text-neutral mb-1">Executive Summary</h3>
+                        <p className="text-xs text-graphite font-serif leading-relaxed p-3 rounded bg-ivory border border-[#EAE6DE]">
                           {primaryReport.executive_summary}
                         </p>
                       </div>
 
                       {primaryReport.risk_register && (
                         <div>
-                          <h3 className="text-xs font-mono uppercase text-warning mb-1">Identified Systemic Risks</h3>
+                          <h3 className="text-xs font-sans uppercase text-warning mb-1">Identified Systemic Risks</h3>
                           <div className="space-y-1.5">
                             {primaryReport.risk_register.map((r: any, idx: number) => (
-                              <div key={idx} className="p-2.5 rounded bg-ivory border border-stone text-xs">
+                              <div key={idx} className="p-2.5 rounded bg-ivory border border-[#EAE6DE] text-xs">
                                 <span className="font-semibold text-warning">{r.primary_risk || "Risk Vector"}: </span>
                                 <span className="text-neutral font-serif">{r.secondary_risk || JSON.stringify(r)}</span>
                               </div>
@@ -3633,7 +3633,7 @@ export default function WorkspaceApp() {
                       )}
                     </div>
                   ) : (
-                    <div className="p-12 text-center rounded-xl bg-white border border-stone text-xs font-mono text-neutral shadow-xs">
+                    <div className="p-12 text-center rounded-xl bg-white border border-[#EAE6DE] text-xs font-sans text-neutral shadow-xs">
                       Final report synthesis has not yet run. Execute the simulation rounds to generate the formal dossier.
                     </div>
                   )}
@@ -3646,8 +3646,8 @@ export default function WorkspaceApp() {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-neutral">
             <FolderOpen className="w-12 h-12 text-[#30353c] mb-3" />
-            <h3 className="text-base font-serif font-semibold text-forest">No Simulation Selected</h3>
-            <p className="text-xs font-mono text-neutral mt-1 max-w-md">
+            <h3 className="text-sm font-serif font-semibold text-forest">No Simulation Selected</h3>
+            <p className="text-xs font-sans text-neutral mt-1 max-w-md">
               Select an ongoing simulation from the left sidebar or click "New Scenario" to create an autonomous multi-agent debate.
             </p>
             <button aria-label="Action button"
@@ -3665,11 +3665,11 @@ export default function WorkspaceApp() {
          ========================================================================= */}
       {showScenarioModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border border-stone rounded-xl max-w-2xl w-full p-5 sm:p-6 space-y-4 my-auto max-h-[92vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-stone pb-3 shrink-0">
+          <div className="bg-white border border-[#EAE6DE] rounded-xl max-w-2xl w-full p-5 sm:p-6 space-y-4 my-auto max-h-[92vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-3 shrink-0">
               <div>
-                <h3 className="text-base sm:text-base font-serif font-semibold text-forest">Create Intelligence Mandate</h3>
-                <p className="text-xs text-neutral font-mono">
+                <h3 className="text-sm sm:text-sm font-serif font-semibold text-forest">Create Intelligence Mandate</h3>
+                <p className="text-xs text-neutral font-sans">
                   Autonomous Specialist Society & Multi-Platform Simulation
                 </p>
               </div>
@@ -3682,7 +3682,7 @@ export default function WorkspaceApp() {
             </div>
 
             {/* Creation Tab Switcher */}
-            <div className="flex rounded-lg bg-ivory p-1 border border-stone text-xs font-mono shrink-0">
+            <div className="flex rounded-lg bg-ivory p-1 border border-[#EAE6DE] text-xs font-sans shrink-0">
               <button aria-label="Action button"
                 type="button"
                 onClick={() => setCreationTab("company")}
@@ -3713,7 +3713,7 @@ export default function WorkspaceApp() {
             {creationTab === "company" ? (
               <form onSubmit={handleCreateInvestigation} className="flex-1 overflow-y-auto space-y-4 text-xs pr-1">
                 {/* 3-Step Visual Progress Stepper */}
-                <div className="flex items-center justify-between p-2 rounded-lg bg-ivory border border-stone font-mono text-xs">
+                <div className="flex items-center justify-between p-2 rounded-lg bg-ivory border border-[#EAE6DE] font-sans text-xs">
                   <div className="flex items-center space-x-1.5 font-semibold text-forest">
                     <span className="w-4 h-4 rounded-full bg-forest text-white flex items-center justify-center text-xs">1</span>
                     <span>Target: {compTicker || compName || "Select"}</span>
@@ -3731,13 +3731,13 @@ export default function WorkspaceApp() {
                 </div>
 
                 {/* STEP 1: Select Target Company */}
-                <div className="space-y-2.5 p-3 rounded-lg border border-stone bg-white">
+                <div className="space-y-2.5 p-3 rounded-lg border border-[#EAE6DE] bg-white">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs uppercase font-semibold text-forest flex items-center space-x-1.5">
+                    <span className="font-sans text-xs uppercase font-semibold text-forest flex items-center space-x-1.5">
                       <span className="w-3.5 h-3.5 rounded bg-forest text-white flex items-center justify-center text-xs">1</span>
                       <span>Select Target Company</span>
                     </span>
-                    <span className="text-xs font-mono text-brass">Step 1 of 3</span>
+                    <span className="text-xs font-sans text-brass">Step 1 of 3</span>
                   </div>
 
                   {/* Prominent Benchmark Preset Card: NVIDIA Corporation */}
@@ -3751,16 +3751,16 @@ export default function WorkspaceApp() {
                     className={`p-3 rounded-md border text-left cursor-pointer transition-all flex items-start justify-between ${
                       compTicker === "NVDA" 
                         ? "bg-forest text-white border-forest shadow-sm" 
-                        : "bg-ivory text-graphite border-stone hover:border-brass"
+                        : "bg-ivory text-graphite border-[#EAE6DE] hover:border-brass"
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <span className="font-semibold text-xs">NVIDIA Corporation</span>
-                        <span className={`font-mono text-xs px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-forest text-white"}`}>
+                        <span className={`font-sans text-xs px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-white/20 text-white" : "bg-forest text-white"}`}>
                           NASDAQ: NVDA
                         </span>
-                        <span className={`font-mono text-xs px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-indigo-500/30 text-sage-light" : "bg-indigo-50 text-indigo-800"}`}>
+                        <span className={`font-sans text-xs px-1.5 py-0.5 rounded ${compTicker === "NVDA" ? "bg-indigo-500/30 text-sage-light" : "bg-indigo-50 text-indigo-800"}`}>
                           CIK: 0001045810
                         </span>
                       </div>
@@ -3770,7 +3770,7 @@ export default function WorkspaceApp() {
                     </div>
                     <div className="shrink-0 ml-3 text-right">
                       {compTicker === "NVDA" ? (
-                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-sage-light border border-sage-light/40 font-mono text-xs font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-sage-light border border-sage-light/40 font-sans text-xs font-semibold">
                           ACTIVE BENCHMARK
                         </span>
                       ) : (
@@ -3783,7 +3783,7 @@ export default function WorkspaceApp() {
 
                   {/* Real-Time Company Discovery Search Bar */}
                   <div className="space-y-1">
-                    <label className="block text-neutral font-mono text-xs uppercase">
+                    <label className="block text-neutral font-sans text-xs uppercase">
                       Or Search Any Global Company / Startup:
                     </label>
                     <div className="relative">
@@ -3793,7 +3793,7 @@ export default function WorkspaceApp() {
                         value={discoveryQuery}
                         onChange={(e) => setDiscoveryQuery(e.target.value)}
                         placeholder="Search ticker or name (e.g. OpenAI, Zepto, Datadog, Stripe, CRWD, PLTR)..."
-                        className="w-full pl-8 pr-8 py-1.5 rounded bg-ivory border border-stone text-xs text-forest focus:outline-none focus:border-brass"
+                        className="w-full pl-8 pr-8 py-1.5 rounded bg-ivory border border-[#EAE6DE] text-xs text-forest focus:outline-none focus:border-brass"
                       />
                       {isDiscovering && (
                         <RotateCw className="w-3.5 h-3.5 text-brass animate-spin absolute right-3 top-2.5" />
@@ -3802,7 +3802,7 @@ export default function WorkspaceApp() {
 
                     {/* Discovery Search Candidate Cards */}
                     {discoveryResults.length > 0 && (
-                      <div className="max-h-40 overflow-y-auto space-y-1 p-1.5 rounded bg-ivory border border-stone mt-1 shadow-md">
+                      <div className="max-h-40 overflow-y-auto space-y-1 p-1.5 rounded bg-ivory border border-[#EAE6DE] mt-1 shadow-md">
                         {discoveryResults.map((cand) => (
                           <div
                             key={cand.id}
@@ -3817,18 +3817,18 @@ export default function WorkspaceApp() {
                               setDiscoveryResults([]);
                               setDiscoveryQuery("");
                             }}
-                            className="p-2 rounded bg-white hover:bg-stone-light border border-stone cursor-pointer flex items-center justify-between"
+                            className="p-2 rounded bg-white hover:bg-stone-light border border-[#EAE6DE] cursor-pointer flex items-center justify-between"
                           >
                             <div className="space-y-0.5">
                               <span className="font-semibold text-forest">{cand.name}</span>
                               {cand.ticker && (
-                                <span className="ml-1.5 font-mono text-xs px-1 py-0.2 rounded bg-ivory text-forest border border-stone">
+                                <span className="ml-1.5 font-sans text-xs px-1 py-0.2 rounded bg-ivory text-forest border border-[#EAE6DE]">
                                   {cand.ticker}
                                 </span>
                               )}
-                              <div className="text-xs text-neutral font-mono">{cand.sector || cand.industry}</div>
+                              <div className="text-xs text-neutral font-sans">{cand.sector || cand.industry}</div>
                             </div>
-                            <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-forest text-white">
+                            <span className="text-xs font-sans px-1.5 py-0.5 rounded bg-forest text-white">
                               Select
                             </span>
                           </div>
@@ -3838,33 +3838,33 @@ export default function WorkspaceApp() {
                   </div>
 
                   {/* Confirmed Target Badge */}
-                  <div className="p-2 rounded bg-ivory border border-stone flex items-center justify-between">
+                  <div className="p-2 rounded bg-ivory border border-[#EAE6DE] flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                       <span className="font-semibold text-forest">{compName}</span>
                       {compTicker && (
-                        <span className="font-mono text-xs px-1.5 py-0.2 rounded bg-white border border-stone text-forest">
+                        <span className="font-sans text-xs px-1.5 py-0.2 rounded bg-white border border-[#EAE6DE] text-forest">
                           {compTicker}
                         </span>
                       )}
-                      <span className="text-xs text-neutral font-mono"> {compSector}</span>
+                      <span className="text-xs text-neutral font-sans"> {compSector}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* STEP 2: Provide Company Materials & Research Scope */}
-                <div className="space-y-2.5 p-3 rounded-lg border border-stone bg-white">
+                <div className="space-y-2.5 p-3 rounded-lg border border-[#EAE6DE] bg-white">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs uppercase font-semibold text-forest flex items-center space-x-1.5">
+                    <span className="font-sans text-xs uppercase font-semibold text-forest flex items-center space-x-1.5">
                       <span className="w-3.5 h-3.5 rounded bg-forest text-white flex items-center justify-center text-xs">2</span>
                       <span>Provide Company Materials & Scope</span>
                     </span>
-                    <span className="text-xs font-mono text-brass">Step 2 of 3</span>
+                    <span className="text-xs font-sans text-brass">Step 2 of 3</span>
                   </div>
 
                   {/* Multi-Format Drag & Drop Dropzone */}
                   <div>
-                    <label className="block text-neutral font-mono text-xs uppercase mb-1">
+                    <label className="block text-neutral font-sans text-xs uppercase mb-1">
                       Upload Files (PDF, DOCX, XLSX, CSV, PPTX, TXT, JSON, MD, HTML):
                     </label>
                     <div
@@ -3878,7 +3878,7 @@ export default function WorkspaceApp() {
                         }
                       }}
                       className={`border-2 border-dashed rounded-lg p-4 text-center transition-colors cursor-pointer ${
-                        isDragOver ? "border-brass bg-ivory" : "border-stone bg-[#FAF8F5] hover:bg-ivory"
+                        isDragOver ? "border-brass bg-ivory" : "border-[#EAE6DE] bg-[#FAF8F5] hover:bg-ivory"
                       }`}
                       onClick={() => {
                         const fileInput = document.getElementById("create-file-upload") as HTMLInputElement;
@@ -3901,7 +3901,7 @@ export default function WorkspaceApp() {
                       <div className="text-xs font-medium text-forest">
                         Drag and drop files here, or <span className="text-brass underline">browse local drive</span>
                       </div>
-                      <div className="text-xs text-neutral font-mono mt-0.5">
+                      <div className="text-xs text-neutral font-sans mt-0.5">
                         Parsed with OCR, table extraction, and SHA-256 evidence linking.
                       </div>
                     </div>
@@ -3912,17 +3912,17 @@ export default function WorkspaceApp() {
                         {pendingCreateFiles.map((file, idx) => (
                           <div
                             key={`${file.name}-${idx}`}
-                            className="flex items-center justify-between p-2 rounded bg-ivory border border-stone text-xs"
+                            className="flex items-center justify-between p-2 rounded bg-ivory border border-[#EAE6DE] text-xs"
                           >
                             <div className="flex items-center space-x-2 truncate">
                               <FileText className="w-3.5 h-3.5 text-forest shrink-0" />
-                              <span className="font-mono text-xs text-forest truncate">{file.name}</span>
-                              <span className="text-xs text-neutral font-mono shrink-0">
+                              <span className="font-sans text-xs text-forest truncate">{file.name}</span>
+                              <span className="text-xs text-neutral font-sans shrink-0">
                                 ({(file.size / 1024).toFixed(1)} KB)
                               </span>
                             </div>
                             <div className="flex items-center space-x-2 shrink-0">
-                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-[#C7D2FE] font-mono text-xs">
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-[#C7D2FE] font-sans text-xs">
                                 READY
                               </span>
                               <button aria-label="Action button"
@@ -3942,7 +3942,7 @@ export default function WorkspaceApp() {
 
                   {/* Research Scope & Hypotheses */}
                   <div>
-                    <label className="block text-neutral font-mono text-xs uppercase mb-1">
+                    <label className="block text-neutral font-sans text-xs uppercase mb-1">
                       Investigation Scope & Hypotheses:
                     </label>
                     <textarea
@@ -3950,7 +3950,7 @@ export default function WorkspaceApp() {
                       onChange={(e) => setCompScope(e.target.value)}
                       rows={2}
                       placeholder="Core forensic hypotheses, counter-thesis points, and key metrics to audit..."
-                      className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass leading-relaxed"
+                      className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass leading-relaxed"
                     />
                   </div>
 
@@ -3959,20 +3959,20 @@ export default function WorkspaceApp() {
                     <button aria-label="Action button"
                       type="button"
                       onClick={() => setAdvancedParamsOpen(prev => !prev)}
-                      className="text-xs font-mono text-brass flex items-center space-x-1 cursor-pointer hover:underline"
+                      className="text-xs font-sans text-brass flex items-center space-x-1 cursor-pointer hover:underline"
                     >
                       <span>{advancedParamsOpen ? "â–¼ Hide Advanced Parameters" : "â–¶ Configure Advanced Parameters (Horizon, Perspective, Depth)"}</span>
                     </button>
 
                     {advancedParamsOpen && (
-                      <div className="mt-2 space-y-2 p-2.5 rounded bg-ivory border border-stone">
+                      <div className="mt-2 space-y-2 p-2.5 rounded bg-ivory border border-[#EAE6DE]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <div>
-                            <label className="block text-neutral font-mono text-xs uppercase mb-0.5">Investment Horizon</label>
+                            <label className="block text-neutral font-sans text-xs uppercase mb-0.5">Investment Horizon</label>
                             <select
                               value={compHorizon}
                               onChange={(e) => setCompHorizon(e.target.value)}
-                              className="w-full px-2 py-1 rounded bg-white border border-stone text-xs text-graphite"
+                              className="w-full px-2 py-1 rounded bg-white border border-[#EAE6DE] text-xs text-graphite"
                             >
                               <option value="6 Months">6 Months (Tactical Earnings / Catalyst)</option>
                               <option value="1 Year">1 Year (Cyclical Alignment)</option>
@@ -3981,11 +3981,11 @@ export default function WorkspaceApp() {
                             </select>
                           </div>
                           <div>
-                            <label className="block text-neutral font-mono text-xs uppercase mb-0.5">Investor Perspective</label>
+                            <label className="block text-neutral font-sans text-xs uppercase mb-0.5">Investor Perspective</label>
                             <select
                               value={compPerspective}
                               onChange={(e) => setCompPerspective(e.target.value)}
-                              className="w-full px-2 py-1 rounded bg-white border border-stone text-xs text-graphite"
+                              className="w-full px-2 py-1 rounded bg-white border border-[#EAE6DE] text-xs text-graphite"
                             >
                               <option value="Institutional Growth Equity">Institutional Growth Equity</option>
                               <option value="Public Equity Long/Short">Public Equity Long/Short</option>
@@ -3997,7 +3997,7 @@ export default function WorkspaceApp() {
                         </div>
 
                         <div>
-                          <label className="block text-neutral font-mono text-xs uppercase mb-1">Society Size & Depth</label>
+                          <label className="block text-neutral font-sans text-xs uppercase mb-1">Society Size & Depth</label>
                           <div className="grid grid-cols-3 gap-2">
                             {[
                               { key: "rapid", label: "Rapid", detail: "3 Specialists  ~6s" },
@@ -4011,11 +4011,11 @@ export default function WorkspaceApp() {
                                 className={`p-1.5 rounded border text-left cursor-pointer transition-colors ${
                                   compDepth === d.key
                                     ? "bg-forest text-white border-forest"
-                                    : "bg-white text-neutral border-stone"
+                                    : "bg-white text-neutral border-[#EAE6DE]"
                                 }`}
                               >
                                 <div className="font-semibold text-xs">{d.label}</div>
-                                <div className="text-xs font-mono opacity-80">{d.detail}</div>
+                                <div className="text-xs font-sans opacity-80">{d.detail}</div>
                               </button>
                             ))}
                           </div>
@@ -4026,7 +4026,7 @@ export default function WorkspaceApp() {
                 </div>
 
                 {/* STEP 3: Single Primary Action CTA */}
-                <div className="pt-2 border-t border-stone space-y-2">
+                <div className="pt-2 border-t border-[#EAE6DE] space-y-2">
                   <button aria-label="Action button"
                     type="submit"
                     disabled={scenarioCreating || !compName}
@@ -4045,7 +4045,7 @@ export default function WorkspaceApp() {
                       </>
                     )}
                   </button>
-                  <div className="text-xs font-mono text-center text-neutral">
+                  <div className="text-xs font-sans text-center text-neutral">
                     Pipeline: SEC 10-K Ingestion â†’ 16-Specialist Society â†’ Claim-Driven Adversarial Debate â†’ 9-Section Investment Dossier
                   </div>
                 </div>
@@ -4054,47 +4054,47 @@ export default function WorkspaceApp() {
               /* TAB B: Strategic Scenario Simulation Form */
               <form onSubmit={handleCreateScenario} className="flex-1 overflow-y-auto space-y-3.5 text-xs pr-1">
                 <div>
-                  <label className="block text-neutral font-mono text-xs uppercase mb-1">Scenario Title</label>
+                  <label className="block text-neutral font-sans text-xs uppercase mb-1">Scenario Title</label>
                   <input
                     type="text"
                     value={scenarioTitle}
                     onChange={(e) => setScenarioTitle(e.target.value)}
                     required
                     placeholder="e.g. Ethereum L2 vs Private Consortium Ledger Settlement"
-                    className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                    className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-neutral font-mono text-xs uppercase mb-1">Problem Statement & Objective</label>
+                  <label className="block text-neutral font-sans text-xs uppercase mb-1">Problem Statement & Objective</label>
                   <textarea
                     value={scenarioProblem}
                     onChange={(e) => setScenarioProblem(e.target.value)}
                     required
                     rows={3}
                     placeholder="Describe the strategic, technical, or economic dilemma in natural language..."
-                    className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass leading-relaxed"
+                    className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass leading-relaxed"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-neutral font-mono text-xs uppercase mb-1">Source Material URLs (One per line)</label>
+                  <label className="block text-neutral font-sans text-xs uppercase mb-1">Source Material URLs (One per line)</label>
                   <textarea
                     value={scenarioUrls}
                     onChange={(e) => setScenarioUrls(e.target.value)}
                     rows={2}
                     placeholder="https://bis.org/...&#10;https://sec.gov/..."
-                    className="w-full px-3 py-1.5 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass font-mono text-xs"
+                    className="w-full px-3 py-1.5 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass font-sans text-xs"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-neutral font-mono text-xs uppercase mb-1">Debate Mode</label>
+                    <label className="block text-neutral font-sans text-xs uppercase mb-1">Debate Mode</label>
                     <select
                       value={scenarioDebateMode}
                       onChange={(e) => setScenarioDebateMode(e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded bg-ivory border border-stone text-graphite focus:outline-none font-mono text-xs cursor-pointer"
+                      className="w-full px-2.5 py-1.5 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none font-sans text-xs cursor-pointer"
                     >
                       <option value="adversarial">Adversarial Debate</option>
                       <option value="collaborative">Collaborative Consensus</option>
@@ -4103,7 +4103,7 @@ export default function WorkspaceApp() {
                   </div>
 
                   <div>
-                    <label className="block text-neutral font-mono text-xs uppercase mb-1">Agent Count ({scenarioAgentCount})</label>
+                    <label className="block text-neutral font-sans text-xs uppercase mb-1">Agent Count ({scenarioAgentCount})</label>
                     <input
                       type="range"
                       min="4"
@@ -4116,7 +4116,7 @@ export default function WorkspaceApp() {
                   </div>
 
                   <div>
-                    <label className="block text-neutral font-mono text-xs uppercase mb-1">Debate Rounds ({scenarioRoundsCount})</label>
+                    <label className="block text-neutral font-sans text-xs uppercase mb-1">Debate Rounds ({scenarioRoundsCount})</label>
                     <input
                       type="range"
                       min="2"
@@ -4129,15 +4129,15 @@ export default function WorkspaceApp() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-stone flex items-center justify-between shrink-0">
-                  <span className="text-xs font-mono text-neutral">
+                <div className="pt-3 border-t border-[#EAE6DE] flex items-center justify-between shrink-0">
+                  <span className="text-xs font-sans text-neutral">
                     Subsystem: DuckDB OLAP + LiteLLM Multi-Agent Orchestrator
                   </span>
                   <div className="flex space-x-2">
                     <button aria-label="Action button"
                       type="button"
                       onClick={() => setShowScenarioModal(false)}
-                      className="px-3 py-1.5 rounded border border-stone text-neutral hover:text-graphite cursor-pointer"
+                      className="px-3 py-1.5 rounded border border-[#EAE6DE] text-neutral hover:text-graphite cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -4162,7 +4162,7 @@ export default function WorkspaceApp() {
       {showGodViewModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white border border-warning/40 rounded-lg max-w-lg w-full p-6 space-y-3">
-            <div className="flex items-center justify-between border-b border-stone pb-2">
+            <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-2">
               <div className="flex items-center space-x-2 text-warning">
                 <Zap className="w-4 h-4" />
                 <h3 className="text-sm font-serif font-semibold">God-View Simulation Intervention</h3>
@@ -4179,13 +4179,13 @@ export default function WorkspaceApp() {
                 required
                 rows={3}
                 placeholder="e.g. Federal Reserve issues emergency ban on public chain settlement for Tier-1 institutions..."
-                className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-[#f59e0b]"
+                className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-[#f59e0b]"
               />
               <div className="flex justify-end space-x-2">
                 <button aria-label="Action button"
                   type="button"
                   onClick={() => setShowGodViewModal(false)}
-                  className="px-3 py-1.5 rounded border border-stone text-neutral"
+                  className="px-3 py-1.5 rounded border border-[#EAE6DE] text-neutral"
                 >
                   Cancel
                 </button>
@@ -4221,28 +4221,28 @@ export default function WorkspaceApp() {
          ========================================================================= */}
       {showInterviewModal && interviewAgent && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-stone rounded-lg max-w-xl w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-stone pb-3">
+          <div className="bg-white border border-[#EAE6DE] rounded-lg max-w-xl w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-3">
               <div>
-                <span className="text-xs font-mono uppercase text-brass">1-on-1 Post-Simulation Interview</span>
-                <h3 className="text-base font-serif font-semibold text-forest">{interviewAgent.name}</h3>
-                <p className="text-xs text-neutral font-mono">{interviewAgent.role}  {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
+                <span className="text-xs font-sans uppercase text-brass">1-on-1 Post-Simulation Interview</span>
+                <h3 className="text-sm font-serif font-semibold text-forest">{interviewAgent.name}</h3>
+                <p className="text-xs text-neutral font-sans">{interviewAgent.role}  {Math.round(interviewAgent.confidence * 100)}% Confidence</p>
               </div>
               <button aria-label="Action button" onClick={() => setShowInterviewModal(false)} className="text-neutral hover:text-graphite">âœ•</button>
             </div>
 
             {/* Conversation Log */}
-            <div className="flex-1 overflow-y-auto space-y-3 p-3 rounded bg-ivory border border-stone text-xs min-h-[220px]">
+            <div className="flex-1 overflow-y-auto space-y-3 p-3 rounded bg-ivory border border-[#EAE6DE] text-xs min-h-[220px]">
               {interviewHistory.length === 0 ? (
-                <div className="text-center py-10 text-neutral font-mono">
+                <div className="text-center py-10 text-neutral font-sans">
                   Ask {interviewAgent.name} any question regarding their debate stance, assumptions, or evidence.
                 </div>
               ) : (
                 interviewHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1.5">
-                    <div className="text-xs font-mono text-brass">User Inquiry ({item.time}):</div>
+                    <div className="text-xs font-sans text-brass">User Inquiry ({item.time}):</div>
                     <div className="p-2 rounded bg-white text-graphite font-sans">{item.q}</div>
-                    <div className="text-xs font-mono text-success">{interviewAgent.name}:</div>
+                    <div className="text-xs font-sans text-success">{interviewAgent.name}:</div>
                     <div className="p-2.5 rounded bg-[#141b24] text-graphite font-serif leading-relaxed">{item.a}</div>
                   </div>
                 ))
@@ -4256,7 +4256,7 @@ export default function WorkspaceApp() {
                 value={interviewQuery}
                 onChange={(e) => setInterviewQuery(e.target.value)}
                 placeholder={`Ask ${interviewAgent.name} directly...`}
-                className="flex-1 px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass"
+                className="flex-1 px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass"
               />
               <button aria-label="Action button"
                 type="submit"
@@ -4290,13 +4290,13 @@ export default function WorkspaceApp() {
          ========================================================================= */}
       {showSurveyModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-stone rounded-lg max-w-2xl w-full max-h-[85vh] flex flex-col p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-stone pb-3">
+          <div className="bg-white border border-[#EAE6DE] rounded-lg max-w-2xl w-full max-h-[85vh] flex flex-col p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-3">
               <div>
-                <span className="text-xs font-mono uppercase px-2 py-0.5 rounded bg-ivory text-brass border border-stone inline-block mb-1">
+                <span className="text-xs font-sans uppercase px-2 py-0.5 rounded bg-ivory text-brass border border-[#EAE6DE] inline-block mb-1">
                   Plenary Interrogation & Consensus
                 </span>
-                <h3 className="text-base font-serif font-semibold text-forest">
+                <h3 className="text-sm font-serif font-semibold text-forest">
                   Broadcast Survey Across Specialist Society
                 </h3>
               </div>
@@ -4310,7 +4310,7 @@ export default function WorkspaceApp() {
 
             {/* Target Specialists Checklist */}
             <div className="space-y-1.5 text-xs">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral">
+              <div className="flex items-center justify-between text-xs font-sans text-neutral">
                 <span>SELECT SPECIALISTS TO QUERY ({selectedSurveyAgents.length === 0 ? "ALL" : selectedSurveyAgents.length} SELECTED)</span>
                 <div className="space-x-2">
                   <button aria-label="Action button"
@@ -4331,14 +4331,14 @@ export default function WorkspaceApp() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 bg-ivory rounded border border-stone">
+              <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 bg-ivory rounded border border-[#EAE6DE]">
                 {societyAgents.map((ag) => {
                   const isChecked = selectedSurveyAgents.length === 0 || selectedSurveyAgents.includes(ag.agent_id);
                   return (
                     <label
                       key={ag.id}
                       className={`p-2 rounded border flex items-center space-x-2 cursor-pointer transition-colors ${
-                        isChecked ? "bg-white border-brass/50 text-forest" : "bg-ivory border-stone text-neutral"
+                        isChecked ? "bg-white border-brass/50 text-forest" : "bg-ivory border-[#EAE6DE] text-neutral"
                       }`}
                     >
                       <input
@@ -4351,7 +4351,7 @@ export default function WorkspaceApp() {
                             setSelectedSurveyAgents([...selectedSurveyAgents, ag.agent_id]);
                           }
                         }}
-                        className="rounded border-stone text-[#2563eb] accent-[#A47B48]"
+                        className="rounded border-[#EAE6DE] text-[#2563eb] accent-[#A47B48]"
                       />
                       <div className="overflow-hidden">
                         <div className="font-semibold text-xs truncate">{ag.name}</div>
@@ -4366,7 +4366,7 @@ export default function WorkspaceApp() {
             {/* Survey Question Input */}
             <form onSubmit={handleBroadcastSurvey} className="space-y-3 text-xs">
               <div>
-                <label className="block text-xs font-mono text-neutral uppercase mb-1">
+                <label className="block text-xs font-sans text-neutral uppercase mb-1">
                   Survey Inquiry / Stress Dilemma
                 </label>
                 <textarea
@@ -4375,12 +4375,12 @@ export default function WorkspaceApp() {
                   required
                   rows={2}
                   placeholder="Pose a strategic question or risk inquiry to active specialists..."
-                  className="w-full px-3 py-2 rounded bg-ivory border border-stone text-graphite focus:outline-none focus:border-brass text-xs leading-relaxed"
+                  className="w-full px-3 py-2 rounded bg-ivory border border-[#EAE6DE] text-graphite focus:outline-none focus:border-brass text-xs leading-relaxed"
                 />
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs font-mono text-neutral">
+                <span className="text-xs font-sans text-neutral">
                   Queries persistent individual memories with zero hallucination
                 </span>
                 <button aria-label="Action button"
@@ -4396,12 +4396,12 @@ export default function WorkspaceApp() {
 
             {/* Survey Results Breakdown */}
             {surveyResult && (
-              <div className="flex-1 overflow-y-auto space-y-3 pt-3 border-t border-stone">
+              <div className="flex-1 overflow-y-auto space-y-3 pt-3 border-t border-[#EAE6DE]">
                 {/* Aggregate Metrics Bar */}
-                <div className="p-3 rounded bg-ivory border border-stone space-y-2">
+                <div className="p-3 rounded bg-ivory border border-[#EAE6DE] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-neutral uppercase">Institutional Consensus Score</span>
-                    <span className="font-mono font-semibold text-success text-sm">
+                    <span className="font-sans text-neutral uppercase">Institutional Consensus Score</span>
+                    <span className="font-sans font-semibold text-success text-sm">
                       {surveyResult.consensus_index}% Alignment
                     </span>
                   </div>
@@ -4422,7 +4422,7 @@ export default function WorkspaceApp() {
                       title="Unfavorable"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-xs font-mono text-neutral">
+                  <div className="flex items-center justify-between text-xs font-sans text-neutral">
                     <span className="text-success">Favorable: {surveyResult.sentiment_breakdown.favorable}</span>
                     <span className="text-warning">Conditional: {surveyResult.sentiment_breakdown.conditional}</span>
                     <span className="text-[#ef4444]">Unfavorable: {surveyResult.sentiment_breakdown.unfavorable}</span>
@@ -4435,13 +4435,13 @@ export default function WorkspaceApp() {
                     const isFav = resp.verdict === "FAVORABLE";
                     const isCond = resp.verdict === "CONDITIONAL";
                     return (
-                      <div key={idx} className="p-2.5 rounded bg-ivory border border-stone space-y-1 text-xs">
-                        <div className="flex items-center justify-between text-xs font-mono">
+                      <div key={idx} className="p-2.5 rounded bg-ivory border border-[#EAE6DE] space-y-1 text-xs">
+                        <div className="flex items-center justify-between text-xs font-sans">
                           <div className="flex items-center space-x-1.5">
                             <span className="font-semibold text-forest">{resp.name}</span>
                             <span className="text-neutral">({resp.role})</span>
                           </div>
-                          <span className={`px-1.5 py-0.2 rounded font-mono ${
+                          <span className={`px-1.5 py-0.2 rounded font-sans ${
                             isFav ? "bg-[#EEF2FF] text-success border border-success/30" :
                             isCond ? "bg-[#292214] text-warning border border-warning/30" :
                             "bg-[#291414] text-[#ef4444] border border-[#ef4444]/30"
@@ -4449,7 +4449,7 @@ export default function WorkspaceApp() {
                             {resp.verdict}  {Math.round(resp.confidence * 100)}% Conf
                           </span>
                         </div>
-                        <p className="text-graphite font-serif leading-relaxed text-[11.5px]">
+                        <p className="text-graphite font-serif leading-relaxed text-xs">
                           {resp.response}
                         </p>
                       </div>
@@ -4474,17 +4474,17 @@ export default function WorkspaceApp() {
       {/* Visual Provenance Screenshot Modal */}
       {previewSnapshot && (
         <div className="fixed inset-0 z-50 bg-forest/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
-          <div className="bg-white rounded-2xl border border-stone shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="p-4 border-b border-stone bg-ivory flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#EAE6DE] shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div className="p-4 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between">
               <div>
-                <span className="text-xs font-mono text-success font-semibold uppercase tracking-wider block">
+                <span className="text-xs font-sans text-success font-semibold uppercase tracking-wider block">
                   Forensic Visual Provenance  Original Web Snapshot
                 </span>
                 <h3 className="text-sm font-serif font-semibold text-forest truncate mt-0.5">
                   {previewSnapshot.title}
                 </h3>
                 {previewSnapshot.publisher && (
-                  <span className="text-xs font-mono text-neutral">
+                  <span className="text-xs font-sans text-neutral">
                     Publisher: {previewSnapshot.publisher}
                   </span>
                 )}
@@ -4500,14 +4500,14 @@ export default function WorkspaceApp() {
               <img
                 src={previewSnapshot.url}
                 alt="Web Evidence Screenshot Snapshot"
-                className="max-w-full h-auto rounded shadow-md border border-stone object-contain"
+                className="max-w-full h-auto rounded shadow-md border border-[#EAE6DE] object-contain"
                 onError={(e) => {
                   // Fallback if image load fails
                   (e.target as any).src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'><rect width='600' height='300' fill='%23F4F1E9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='12' fill='%23172B27'>FORENSIC PROVENANCE ARCHIVE VERIFIED (SHA-256 MATCHED)</text></svg>";
                 }}
               />
             </div>
-            <div className="p-3 border-t border-stone bg-ivory flex items-center justify-between text-xs font-mono text-neutral">
+            <div className="p-3 border-t border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs font-sans text-neutral">
               <span>Cryptographically verified against SEC/IR source URL</span>
               <button aria-label="Action button"
                 onClick={() => setPreviewSnapshot(null)}
