@@ -1118,7 +1118,58 @@ export default function WorkspaceApp() {
   const primaryReport = reports[0];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#FBF9F4] text-graphite font-sans">
+    <div className="flex flex-col h-screen overflow-hidden bg-[#FBF9F4] text-graphite font-sans">
+      {/* UNIFIED FULL-WIDTH TOPBAR (Matches Landing & Demo) */}
+      <header className="h-20 shrink-0 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 z-40">
+        <div className="flex items-center space-x-3 shrink-0">
+          <button
+            onClick={() => setMobileSidebarOpen(true)}
+            className="lg:hidden p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
+            aria-label="Toggle Navigation Drawer"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setSidebarCollapsed(prev => !prev)}
+            className="hidden lg:inline-flex p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
+            title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+            aria-label="Toggle Desktop Sidebar"
+          >
+            <Columns className="w-4 h-4" />
+          </button>
+          <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
+            <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
+              M
+            </div>
+            <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+              Meridian<span className="text-[#4F46E5]">.</span>
+            </span>
+          </Link>
+        </div>
+
+        <div className="flex items-center space-x-2.5 shrink-0">
+          <button
+            onClick={() => setShowScenarioModal(true)}
+            className="px-4 py-2 rounded-full border border-[#D5CFBF] hover:border-[#111815] bg-white text-[#111815] text-xs font-sans font-medium flex items-center space-x-1.5 cursor-pointer shadow-xs transition-all"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>New</span>
+          </button>
+          <button
+            onClick={() => handleRunInvestigation(false)}
+            disabled={isExecuting || !selectedInvId}
+            className={`px-5 py-2 rounded-full font-sans text-xs font-medium flex items-center space-x-1.5 cursor-pointer shadow-sm transition-all ${
+              isExecuting
+                ? "bg-[#4F46E5] text-white animate-pulse"
+                : "bg-[#111815] hover:bg-[#4F46E5] text-white"
+            }`}
+          >
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>{isExecuting ? "Investigating..." : "Run Investigation"}</span>
+          </button>
+        </div>
+      </header>
+      <div className="flex flex-1 min-h-0 overflow-hidden">
       {/* =========================================================================
           LEFT SIDEBAR: Projects, Simulations & Navigation
          ========================================================================= */}
@@ -4535,6 +4586,7 @@ export default function WorkspaceApp() {
         onClose={() => setShowMultiCompanyModal(false)}
         baseTicker={invDetail?.company?.ticker || "NVDA"}
       />
+      </div>
     </div>
   );
 }
