@@ -821,7 +821,7 @@ export default function FlagshipDemoPage() {
   }
 
   return (
-    <div className="app-shell bg-ivory text-graphite font-sans selection:bg-forest selection:text-ivory">
+    <div className="app-shell bg-[#FBF9F4] text-graphite font-sans selection:bg-forest selection:text-ivory">
       {/* GLOBAL TOP NAVIGATION â€” Refined Floating Pill System with Studio Contrast */}
       {/* GLOBAL TOP NAVIGATION — Landing Page Editorial Pill Header */}
       <header className="sticky top-0 inset-x-0 z-50 shrink-0 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 select-none">
@@ -1015,7 +1015,7 @@ export default function FlagshipDemoPage() {
                   value={mandateText}
                   onChange={(e) => setMandateText(e.target.value)}
                   rows={3}
-                  className="w-full mt-2 p-2.5 rounded-[4px] bg-ivory border border-[#EAE6DE] text-xs text-forest leading-relaxed focus:outline-none focus:border-forest"
+                  className="w-full mt-2 p-2.5 rounded-[4px] bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-forest leading-relaxed focus:outline-none focus:border-forest"
                 />
               ) : (
                 <p className="text-xs font-serif font-medium text-forest leading-relaxed mt-1">
@@ -1033,7 +1033,7 @@ export default function FlagshipDemoPage() {
               {/* Scope Registry Tags */}
               <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-[#EAE6DE]">
                 {["Corporate Structure (Class F)", "ASC 606 Revenue Recognition", "DoD Budget Appropriations", "Customer Concentration (18.2%)", "Valuation Sensitivity (8.0x -> 3.0x)"].map(tag => (
-                  <span key={tag} className="text-xs font-sans px-2 py-0.5 rounded-[3px] bg-ivory border border-[#EAE6DE] text-forest">
+                  <span key={tag} className="text-xs font-sans px-2 py-0.5 rounded-[3px] bg-[#FBF9F4] border border-[#EAE6DE] text-forest">
                     {tag}
                   </span>
                 ))}
@@ -1146,7 +1146,7 @@ export default function FlagshipDemoPage() {
               <div className="border border-[#EAE6DE] rounded-[4px] overflow-x-auto scrollbar-none bg-white shadow-xs">
                 <table className="w-full min-w-[550px] text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-ivory border-b border-[#EAE6DE] text-xs font-sans text-neutral uppercase tracking-wider">
+                    <tr className="bg-[#FBF9F4] border-b border-[#EAE6DE] text-xs font-sans text-neutral uppercase tracking-wider">
                       <th className="py-2.5 px-3">Publisher / Authority</th>
                       <th className="py-2.5 px-3">Document Title</th>
                       <th className="py-2.5 px-3">Category</th>
@@ -1230,13 +1230,13 @@ export default function FlagshipDemoPage() {
                       const el = document.getElementById("evidence-disclosures-table");
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="px-3 py-2 rounded-[4px] border border-[#EAE6DE] bg-white hover:bg-ivory text-forest text-xs font-medium cursor-pointer transition-colors"
+                    className="px-3 py-2 rounded-[4px] border border-[#EAE6DE] bg-white hover:bg-[#FBF9F4] text-forest text-xs font-medium cursor-pointer transition-colors"
                   >
                     Review Evidence
                   </button>
                   <button aria-label="Action button"
                     onClick={() => setCurrentStage(2)}
-                    className="px-3 py-2 rounded-[4px] border border-[#EAE6DE] bg-white hover:bg-ivory text-forest text-xs font-medium cursor-pointer transition-colors"
+                    className="px-3 py-2 rounded-[4px] border border-[#EAE6DE] bg-white hover:bg-[#FBF9F4] text-forest text-xs font-medium cursor-pointer transition-colors"
                   >
                     Inspect Graph
                   </button>
@@ -1262,7 +1262,7 @@ export default function FlagshipDemoPage() {
               <div className="hidden lg:flex w-10 shrink-0 h-full flex-col items-center py-3 border-r border-[#EAE6DE] bg-white z-20 select-none">
                 <button aria-label="Action button"
                   onClick={() => setLeftPanelCollapsed(false)}
-                  className="p-2 rounded text-neutral hover:text-forest hover:bg-ivory transition-colors cursor-pointer"
+                  className="p-2 rounded text-neutral hover:text-forest hover:bg-[#FBF9F4] transition-colors cursor-pointer"
                   title="Expand Entity Directory"
                 >
                   <Layers className="w-4 h-4 text-forest" />
@@ -1274,7 +1274,7 @@ export default function FlagshipDemoPage() {
             ) : (
               <div className="fixed inset-0 z-50 lg:relative lg:inset-auto lg:z-auto bg-forest/60 lg:bg-transparent flex justify-start">
                 <div className="w-80 max-w-[85vw] lg:w-80 shrink-0 h-full flex flex-col overflow-hidden bg-white select-none shadow-sm border-r border-[#EAE6DE]">
-                <div className="h-11 shrink-0 px-3.5 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between">
+                <div className="h-11 shrink-0 px-3.5 border-b border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between">
                   <div className="flex items-center space-x-1.5 text-xs font-sans uppercase text-forest tracking-wider font-semibold">
                     <Layers className="w-3.5 h-3.5 text-forest" />
                     <span>Entity Directory</span>
@@ -1285,7 +1285,7 @@ export default function FlagshipDemoPage() {
                     </span>
                     <button aria-label="Action button"
                       onClick={() => setLeftPanelCollapsed(true)}
-                      className="p-1 rounded text-neutral hover:text-forest hover:bg-ivory transition-colors cursor-pointer"
+                      className="p-1 rounded text-neutral hover:text-forest hover:bg-[#FBF9F4] transition-colors cursor-pointer"
                       title="Collapse Entity Directory"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
@@ -1295,7 +1295,7 @@ export default function FlagshipDemoPage() {
 
                 {/* Entity Search Bar */}
                 <div className="shrink-0 p-2.5 border-b border-[#EAE6DE] bg-white">
-                  <div className="flex items-center space-x-2 bg-ivory px-2.5 py-1.5 rounded-[4px] border border-[#EAE6DE]">
+                  <div className="flex items-center space-x-2 bg-[#FBF9F4] px-2.5 py-1.5 rounded-[4px] border border-[#EAE6DE]">
                     <Search className="w-3.5 h-3.5 text-neutral" />
                     <input
                       type="text"
@@ -1335,7 +1335,7 @@ export default function FlagshipDemoPage() {
                         }}
                         className={`w-full text-left px-2.5 py-2 rounded-[3px] text-xs transition-colors flex items-center justify-between cursor-pointer ${
                           isSelected 
-                            ? "bg-ivory text-forest font-semibold border border-[#EAE6DE]" 
+                            ? "bg-[#FBF9F4] text-forest font-semibold border border-[#EAE6DE]" 
                             : "text-[#5C5850] hover:text-forest hover:bg-[#FAF9F5] border border-transparent"
                         }`}
                       >
@@ -1373,7 +1373,7 @@ export default function FlagshipDemoPage() {
             )}
 
             {/* Center Panel: Knowledge Graph Fixed Viewport (Occupies all remaining area) */}
-            <div className="flex-1 min-h-0 min-w-0 h-full relative overflow-hidden bg-ivory flex flex-col">
+            <div className="flex-1 min-h-0 min-w-0 h-full relative overflow-hidden bg-[#FBF9F4] flex flex-col">
               {/* Interactive Temporal Graph Timeline Scrubber Bar */}
               <div className="h-12 border-b border-[#EAE6DE] bg-white/80 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-20">
                 <div className="flex items-center space-x-2">
@@ -1503,7 +1503,7 @@ export default function FlagshipDemoPage() {
                   type="button"
                   onClick={() => setRightPanelCollapsed(false)}
                   aria-label="Expand Provenance Inspector Panel"
-                  className="p-2 rounded text-neutral hover:text-forest hover:bg-ivory transition-colors cursor-pointer"
+                  className="p-2 rounded text-neutral hover:text-forest hover:bg-[#FBF9F4] transition-colors cursor-pointer"
                   title="Expand Provenance Inspector"
                 >
                   <ShieldCheck className="w-4 h-4 text-forest" />
@@ -1515,7 +1515,7 @@ export default function FlagshipDemoPage() {
             ) : (
               <div className="fixed inset-x-0 bottom-0 top-16 z-30 lg:relative lg:inset-auto lg:z-auto bg-black/40 lg:bg-transparent flex justify-end">
                 <div className="w-80 sm:w-96 max-w-[90vw] shrink-0 h-full flex flex-col overflow-hidden bg-white shadow-xl lg:shadow-none border-l border-[#EAE6DE]">
-                <div className="h-11 shrink-0 px-3.5 border-b border-[#EAE6DE] bg-ivory text-xs font-sans uppercase tracking-wider text-forest flex items-center justify-between">
+                <div className="h-11 shrink-0 px-3.5 border-b border-[#EAE6DE] bg-[#FBF9F4] text-xs font-sans uppercase tracking-wider text-forest flex items-center justify-between">
                   <span className="font-semibold flex items-center space-x-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-sage" />
                     <span>Provenance Inspector</span>
@@ -1539,7 +1539,7 @@ export default function FlagshipDemoPage() {
                 {selectedNode ? (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-sans uppercase px-2 py-0.5 rounded bg-ivory text-sage border border-[#EAE6DE]">
+                      <span className="text-xs font-sans uppercase px-2 py-0.5 rounded bg-[#FBF9F4] text-sage border border-[#EAE6DE]">
                         {String(selectedNode.type || "ENTITY").replace(/_/g, " ")}
                       </span>
                       <span className="text-xs font-sans text-success font-semibold">
@@ -1554,11 +1554,11 @@ export default function FlagshipDemoPage() {
                       </div>
                     )}
 
-                    <p className="text-xs text-graphite leading-relaxed bg-ivory p-3 rounded border border-[#EAE6DE] font-serif mb-4">
+                    <p className="text-xs text-graphite leading-relaxed bg-[#FBF9F4] p-3 rounded border border-[#EAE6DE] font-serif mb-4">
                       {selectedNode.description || `Corporate entity mapped within ${demoData?.company?.name || "NVIDIA Corporation"} institutional intelligence network.`}
                     </p>
 
-                    <div className="p-3 rounded bg-ivory border border-[#EAE6DE] space-y-1 mb-4">
+                    <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-1 mb-4">
                       <div className="text-xs font-sans uppercase text-neutral">Primary Documentary Source</div>
                       <div className="text-forest font-semibold text-xs">
                         SEC Form 10-K & Congressional Research Service
@@ -1583,7 +1583,7 @@ export default function FlagshipDemoPage() {
                               <div 
                                 key={e.id}
                                 onClick={() => setSelectedEdge(e)}
-                                className="p-2.5 rounded bg-white hover:bg-ivory border border-[#EAE6DE] cursor-pointer transition-colors shadow-xs"
+                                className="p-2.5 rounded bg-white hover:bg-[#FBF9F4] border border-[#EAE6DE] cursor-pointer transition-colors shadow-xs"
                               >
                                 <div className="flex items-center justify-between text-xs font-sans uppercase text-brass mb-1">
                                   <span>{String(e.relationship || "RELATED_TO").replace(/_/g, " ")}</span>
@@ -1601,13 +1601,13 @@ export default function FlagshipDemoPage() {
                   </div>
                 ) : selectedEdge ? (
                   <div>
-                    <div className="text-xs font-sans uppercase px-2 py-0.5 rounded bg-ivory text-brass border border-[#EAE6DE] mb-2 inline-block font-semibold">
+                    <div className="text-xs font-sans uppercase px-2 py-0.5 rounded bg-[#FBF9F4] text-brass border border-[#EAE6DE] mb-2 inline-block font-semibold">
                       {String(selectedEdge.relationship || "RELATED_TO").replace(/_/g, " ")}
                     </div>
                     <h3 className="text-sm font-semibold text-forest mb-2">
                       Relationship Provenance Link
                     </h3>
-                    <p className="text-xs text-graphite leading-relaxed bg-ivory p-3 rounded border border-[#EAE6DE] font-serif mb-4">
+                    <p className="text-xs text-graphite leading-relaxed bg-[#FBF9F4] p-3 rounded border border-[#EAE6DE] font-serif mb-4">
                       "{selectedEdge.description || (selectedEdge as any).citation || "Verified commercial / technological relationship established via regulatory disclosures."}"
                     </p>
                     
@@ -1639,7 +1639,7 @@ export default function FlagshipDemoPage() {
               </div>
 
                 {/* Stage Navigation Footer */}
-                <div className="shrink-0 p-3 border-t border-[#EAE6DE] bg-ivory flex justify-between items-center">
+                <div className="shrink-0 p-3 border-t border-[#EAE6DE] bg-[#FBF9F4] flex justify-between items-center">
                   <button aria-label="Action button"
                     onClick={() => setCurrentStage(1)}
                     className="px-3 py-1.5 rounded border border-[#EAE6DE] bg-white text-graphite hover:bg-[#EAE5D9] text-xs cursor-pointer transition-colors"
@@ -1664,7 +1664,7 @@ export default function FlagshipDemoPage() {
         {currentStage === 3 && (
           <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4]">
             {/* Mobile / Tablet Viewport Switcher */}
-            <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
+            <div className="lg:hidden shrink-0 p-2 bg-[#FBF9F4] border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
                 <button aria-label="Action button"
                   onClick={() => setStage3MobileTab("specialists")}
@@ -1697,7 +1697,7 @@ export default function FlagshipDemoPage() {
             <div className={`col-span-3 flex-col overflow-hidden bg-white border-r border-[#EAE6DE] ${
               stage3MobileTab === "specialists" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
-              <div className="p-3 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between gap-2">
+              <div className="p-3 border-b border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between gap-2">
                 <div className="flex items-center space-x-1.5 flex-1">
                   <Search className="w-3.5 h-3.5 text-neutral" />
                   <input
@@ -1722,7 +1722,7 @@ export default function FlagshipDemoPage() {
                       className={`w-full text-left p-2.5 rounded border transition-colors cursor-pointer group ${
                         isSelected
                           ? "bg-forest border-forest text-white shadow-xs"
-                          : "bg-white border-[#EAE6DE] text-graphite hover:bg-ivory"
+                          : "bg-white border-[#EAE6DE] text-graphite hover:bg-[#FBF9F4]"
                       }`}
                       onClick={() => {
                         setSelectedAgent(ag);
@@ -1733,7 +1733,7 @@ export default function FlagshipDemoPage() {
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className={`font-medium text-xs truncate ${isSelected ? "text-white" : "text-forest"}`}>{ag.name}</span>
-                        <span className={`text-xs font-sans px-1.5 py-0.2 rounded ${isSelected ? "bg-[#1E293B] text-stone" : "bg-ivory text-neutral"}`}>
+                        <span className={`text-xs font-sans px-1.5 py-0.2 rounded ${isSelected ? "bg-[#1E293B] text-stone" : "bg-[#FBF9F4] text-neutral"}`}>
                           {ag.analytical_style?.split("_")[0]}
                         </span>
                       </div>
@@ -1752,7 +1752,7 @@ export default function FlagshipDemoPage() {
                           className={`px-2 py-0.5 rounded text-xs font-sans flex items-center space-x-1 transition-all ${
                             isSelected
                               ? "bg-white/20 hover:bg-white/30 text-white font-semibold"
-                              : "bg-ivory group-hover:bg-forest text-forest group-hover:text-white border border-[#EAE6DE]"
+                              : "bg-[#FBF9F4] group-hover:bg-forest text-forest group-hover:text-white border border-[#EAE6DE]"
                           }`}
                           title="Open Interactive Interrogation Drawer"
                         >
@@ -1767,7 +1767,7 @@ export default function FlagshipDemoPage() {
             </div>
 
             {/* Center 5 Cols: Execution Timeline & Deliberation Stream */}
-            <div className={`col-span-5 flex-col overflow-hidden bg-ivory border-r border-[#EAE6DE] ${
+            <div className={`col-span-5 flex-col overflow-hidden bg-[#FBF9F4] border-r border-[#EAE6DE] ${
               stage3MobileTab === "stream" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
               <div className="p-3 border-b border-[#EAE6DE] bg-white flex items-center justify-between">
@@ -1780,7 +1780,7 @@ export default function FlagshipDemoPage() {
                     Peer-to-Peer Inquiries, Challenges & Formal Rebuttals
                   </div>
                 </div>
-                <span className="text-xs font-sans px-2 py-0.5 rounded bg-ivory text-neutral border border-[#EAE6DE]">
+                <span className="text-xs font-sans px-2 py-0.5 rounded bg-[#FBF9F4] text-neutral border border-[#EAE6DE]">
                   {interactions.length} Events
                 </span>
               </div>
@@ -1801,9 +1801,9 @@ export default function FlagshipDemoPage() {
                       <span className={`px-1.5 py-0.5 rounded font-sans text-xs ${
                         msg.interaction_type === "CHALLENGE" ? "bg-[#FBF4E8] text-warning border border-warning/40" :
                         msg.interaction_type === "REBUT" ? "bg-[#EEF3F0] text-forest border border-forest/30" :
-                        msg.interaction_type === "CONCEDE" ? "bg-ivory text-sage border border-sage/30" :
+                        msg.interaction_type === "CONCEDE" ? "bg-[#FBF9F4] text-sage border border-sage/30" :
                         msg.interaction_type === "USER_INTERVENTION" ? "bg-[#EEF2FF] text-success border border-success/40" :
-                        "bg-ivory text-neutral"
+                        "bg-[#FBF9F4] text-neutral"
                       }`}>
                         {msg.interaction_type}
                       </span>
@@ -1821,7 +1821,7 @@ export default function FlagshipDemoPage() {
               stage3MobileTab === "interrogate" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
               {/* Tab Header: Specialist Interrogation vs MiroFish Simulation Suite */}
-              <div className="p-2 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between">
+              <div className="p-2 border-b border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between">
                 <div className="flex items-center space-x-1 bg-white p-0.5 rounded border border-[#EAE6DE] text-xs">
                   <button aria-label="Action button"
                     onClick={() => setSimTab("interrogate")}
@@ -1854,7 +1854,7 @@ export default function FlagshipDemoPage() {
                 selectedAgent ? (
                 <div className="flex-1 flex flex-col overflow-hidden">
                   {/* Selected Agent Header */}
-                  <div className="p-4 border-b border-[#EAE6DE] bg-ivory">
+                  <div className="p-4 border-b border-[#EAE6DE] bg-[#FBF9F4]">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="text-xs font-sans uppercase text-brass tracking-wider font-semibold">
@@ -1876,7 +1876,7 @@ export default function FlagshipDemoPage() {
                   {/* Scrollable Action Workspace */}
                   <div className="flex-1 overflow-y-auto p-4 space-y-4 text-graphite">
                     {/* Interrogation Console */}
-                    <div className="p-4 rounded bg-ivory border border-[#EAE6DE]">
+                    <div className="p-4 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                       <div className="flex items-center justify-between mb-3 border-b border-[#EAE6DE] pb-2">
                         <div className="flex items-center space-x-1.5 text-xs font-semibold text-forest">
                           <MessageSquare className="w-3.5 h-3.5 text-sage" />
@@ -1982,7 +1982,7 @@ export default function FlagshipDemoPage() {
                                   </div>
                                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                                     {round.responses?.map((resp: any, respIdx: number) => (
-                                      <div key={respIdx} className="p-2 rounded bg-ivory border border-[#EAE6DE]">
+                                      <div key={respIdx} className="p-2 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                                         <div className="flex items-center justify-between text-xs font-sans mb-1">
                                           <span className="text-success font-semibold">{resp.agent_name}</span>
                                           <span className="text-neutral">{resp.role}</span>
@@ -2002,7 +2002,7 @@ export default function FlagshipDemoPage() {
                     </div>
 
                     {/* Quantitative Exogenous Scenario Shock */}
-                    <div className="p-4 rounded bg-ivory border border-[#EAE6DE]">
+                    <div className="p-4 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                       <div className="flex items-center space-x-1.5 text-xs font-semibold text-warning mb-1">
                         <AlertTriangle className="w-3.5 h-3.5" />
                         <span>One-Click Exogenous Shock & Scenario Playground</span>
@@ -2074,7 +2074,7 @@ export default function FlagshipDemoPage() {
                           </div>
 
                           <div className="grid grid-cols-2 gap-2 text-xs font-sans">
-                            <div className="p-2 rounded bg-ivory border border-[#EAE6DE]">
+                            <div className="p-2 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                               <div className="text-xs text-neutral uppercase">Gross Margin</div>
                               <div className="text-sm font-semibold text-forest mt-0.5 flex items-center space-x-1">
                                 <span className="line-through text-neutral text-xs">74.6%</span>
@@ -2082,7 +2082,7 @@ export default function FlagshipDemoPage() {
                               </div>
                             </div>
 
-                            <div className="p-2 rounded bg-ivory border border-[#EAE6DE]">
+                            <div className="p-2 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                               <div className="text-xs text-neutral uppercase">Invalidation Trigger (inv_01)</div>
                               <div className={`text-xs font-semibold mt-1 px-1.5 py-0.5 rounded flex items-center justify-between ${
                                 shockedMetrics.invalidationTriggerStatus === "BREACHED"
@@ -2134,7 +2134,7 @@ export default function FlagshipDemoPage() {
 
                           {activeHypoResult.stressed_metrics && (
                             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#EAE6DE]">
-                              <div className="p-2 rounded bg-ivory border border-[#EAE6DE]">
+                              <div className="p-2 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                                 <div className="text-xs font-sans text-neutral">Baseline Multiple</div>
                                 <div className="text-xs font-sans font-semibold text-forest">
                                   {activeHypoResult.baseline_metrics?.terminal_multiple || "8.0x ARR"}
@@ -2168,7 +2168,7 @@ export default function FlagshipDemoPage() {
               ) : (
                 /* MiroFish Benchmark: Simulation Configuration & Terminal Console */
                 <div className="flex-1 flex flex-col overflow-hidden">
-                  <div className="p-4 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between">
+                  <div className="p-4 border-b border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between">
                     <div>
                       <div className="flex items-center space-x-2">
                         <span className="text-sm font-semibold text-forest">Society Simulation Ready</span>
@@ -2184,7 +2184,7 @@ export default function FlagshipDemoPage() {
 
                   <div className="flex-1 overflow-y-auto p-4 space-y-4">
                     {/* Simulation Round Configuration */}
-                    <div className="p-4 rounded bg-ivory border border-[#EAE6DE] space-y-3">
+                    <div className="p-4 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-forest">Simulation Round Parameters</span>
                         <span className="text-xs font-sans text-sage bg-white px-2 py-0.5 rounded border border-[#EAE6DE]">
@@ -2259,7 +2259,7 @@ export default function FlagshipDemoPage() {
               )}
 
               {/* Stage Footer */}
-              <div className="p-3 border-t border-[#EAE6DE] bg-ivory flex justify-between items-center">
+              <div className="p-3 border-t border-[#EAE6DE] bg-[#FBF9F4] flex justify-between items-center">
                 <button aria-label="Action button"
                   onClick={() => setCurrentStage(2)}
                   className="px-3 py-1.5 rounded border border-[#EAE6DE] bg-white text-graphite hover:bg-[#EAE5D9] text-xs cursor-pointer transition-colors"
@@ -2282,7 +2282,7 @@ export default function FlagshipDemoPage() {
         {currentStage === 4 && (
           <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4]">
             {/* Mobile / Tablet Viewport Switcher */}
-            <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
+            <div className="lg:hidden shrink-0 p-2 bg-[#FBF9F4] border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
                 <button aria-label="Action button"
                   onClick={() => setStage4MobileTab("floor")}
@@ -2315,13 +2315,13 @@ export default function FlagshipDemoPage() {
             <div className={`col-span-3 flex-col overflow-hidden bg-white border-r border-[#EAE6DE] ${
               stage4MobileTab === "specialists" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
-              <div className="p-3 border-b border-[#EAE6DE] bg-ivory text-xs font-sans uppercase tracking-wider text-forest flex items-center justify-between">
+              <div className="p-3 border-b border-[#EAE6DE] bg-[#FBF9F4] text-xs font-sans uppercase tracking-wider text-forest flex items-center justify-between">
                 <span className="font-semibold">Specialist Roster</span>
                 <span className="text-brass text-xs font-semibold">Mandate Stances</span>
               </div>
               <div className="flex-1 overflow-y-auto p-2 space-y-1">
                 {societyAgents.map((ag) => (
-                  <div key={ag.id} className="p-2.5 rounded bg-ivory border border-[#EAE6DE] text-xs">
+                  <div key={ag.id} className="p-2.5 rounded bg-[#FBF9F4] border border-[#EAE6DE] text-xs">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-forest truncate">{ag.name}</span>
                       <span className={`text-xs font-sans px-1.5 py-0.5 rounded font-semibold ${
@@ -2342,7 +2342,7 @@ export default function FlagshipDemoPage() {
             </div>
 
             {/* Panel B: 6 Cols - Structured Adversarial Debate Chamber */}
-            <div className={`col-span-6 flex-col overflow-hidden bg-ivory border-r border-[#EAE6DE] ${
+            <div className={`col-span-6 flex-col overflow-hidden bg-[#FBF9F4] border-r border-[#EAE6DE] ${
               stage4MobileTab === "floor" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
               <div className="p-3 border-b border-[#EAE6DE] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2370,7 +2370,7 @@ export default function FlagshipDemoPage() {
                     className={`px-2.5 py-1 rounded text-xs font-sans flex items-center space-x-1 transition-all cursor-pointer border ${
                       isDebatePaused
                         ? "bg-forest text-white border-forest"
-                        : "bg-white hover:bg-ivory text-forest border-[#EAE6DE]"
+                        : "bg-white hover:bg-[#FBF9F4] text-forest border-[#EAE6DE]"
                     }`}
                     title="Pause/Step Deliberation to Inspect Round Logic"
                   >
@@ -2440,7 +2440,7 @@ export default function FlagshipDemoPage() {
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="font-sans text-xs uppercase px-1.5 py-0.5 rounded bg-ivory text-forest font-semibold border border-[#EAE6DE]">
+                        <span className="font-sans text-xs uppercase px-1.5 py-0.5 rounded bg-[#FBF9F4] text-forest font-semibold border border-[#EAE6DE]">
                           {String(c.proposing_specialist_id || c.specialist_id || c.agent_id || "investigator").replace(/_/g, " ")}
                         </span>
                         <div className="flex items-center space-x-2">
@@ -2482,7 +2482,7 @@ export default function FlagshipDemoPage() {
                               ? "bg-[#EEF3F0] border-forest/30 text-forest"
                               : arg.argument_type === "challenge"
                               ? "bg-[#FBF4E8] border-warning/30 text-graphite"
-                              : "bg-ivory border-[#EAE6DE] text-graphite"
+                              : "bg-[#FBF9F4] border-[#EAE6DE] text-graphite"
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs font-sans uppercase mb-1">
@@ -2545,19 +2545,19 @@ export default function FlagshipDemoPage() {
             <div className={`col-span-3 flex-col overflow-hidden bg-white border-l border-[#EAE6DE] ${
               stage4MobileTab === "evidence" ? "flex flex-1 min-h-0" : "hidden lg:flex"
             }`}>
-              <div className="p-3 border-b border-[#EAE6DE] bg-ivory text-xs font-sans uppercase tracking-wider text-forest font-semibold">
+              <div className="p-3 border-b border-[#EAE6DE] bg-[#FBF9F4] text-xs font-sans uppercase tracking-wider text-forest font-semibold">
                 Evidence Provenance
               </div>
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {selectedClaim ? (
                   <div>
                     <div className="text-xs font-sans text-brass uppercase mb-1 font-semibold">Disputed Claim Under Audit</div>
-                    <div className="text-xs font-serif text-graphite bg-ivory p-3 rounded border border-[#EAE6DE] mb-4 leading-relaxed">
+                    <div className="text-xs font-serif text-graphite bg-[#FBF9F4] p-3 rounded border border-[#EAE6DE] mb-4 leading-relaxed">
                       "{selectedClaim.statement}"
                     </div>
 
                     <div className="text-xs font-sans uppercase text-neutral mb-1.5 font-semibold">Supporting Institutional Sources:</div>
-                    <div className="p-3 rounded bg-ivory border border-[#EAE6DE] space-y-1.5 text-xs">
+                    <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <div className="text-forest font-sans text-xs font-semibold">SEC Form 10-K (December 31, 2025)</div>
                         <button aria-label="Action button"
@@ -2577,7 +2577,7 @@ export default function FlagshipDemoPage() {
                       </p>
                     </div>
 
-                    <div className="mt-3 p-3 rounded bg-ivory border border-[#EAE6DE] space-y-1.5 text-xs">
+                    <div className="mt-3 p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <div className="text-success font-sans text-xs font-semibold">
                           {(demoData?.company?.ticker || "").toUpperCase() === "NVDA" ? "TSMC Fab 18 & CoWoS-L Advanced Packaging Audit" : "CRS Defense Modernization Review"}
@@ -2758,7 +2758,7 @@ export default function FlagshipDemoPage() {
 
                       {/* Key Takeaways */}
                       {sec.key_takeaways && (
-                        <div className="mt-3 p-3.5 rounded bg-ivory border border-[#EAE6DE]">
+                        <div className="mt-3 p-3.5 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                           <div className="text-xs font-sans uppercase text-forest font-semibold mb-1.5 tracking-wider">Key Analytical Takeaways</div>
                           <ul className="list-disc list-inside text-xs text-graphite space-y-1 font-serif">
                             {sec.key_takeaways.map((takeaway: string, idx: number) => (
@@ -2772,7 +2772,7 @@ export default function FlagshipDemoPage() {
                       {sec.metrics && (
                         <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                           {Object.entries(sec.metrics).map(([k, v]: [string, any]) => (
-                            <div key={k} className="p-2.5 rounded bg-ivory border border-[#EAE6DE]">
+                            <div key={k} className="p-2.5 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                               <div className="text-xs font-sans uppercase text-neutral font-semibold">{k}</div>
                               <div className="text-xs font-sans font-semibold text-forest mt-0.5">{String(v)}</div>
                             </div>
@@ -2782,7 +2782,7 @@ export default function FlagshipDemoPage() {
 
                       {/* Supply Chain Chokepoints */}
                       {sec.chokepoints && (
-                        <div className="mt-3 p-3.5 rounded bg-ivory border border-[#EAE6DE]">
+                        <div className="mt-3 p-3.5 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                           <div className="text-xs font-sans uppercase text-warning font-semibold mb-1.5 tracking-wider">Identified Supply Chain Chokepoints</div>
                           <ul className="list-disc list-inside text-xs text-graphite space-y-1 font-serif">
                             {sec.chokepoints.map((cp: string, idx: number) => (
@@ -2794,7 +2794,7 @@ export default function FlagshipDemoPage() {
 
                       {/* Verified Claims List */}
                       {sec.verified_claims_list && (
-                        <div className="mt-3 p-3.5 rounded bg-ivory border border-[#EAE6DE] space-y-2">
+                        <div className="mt-3 p-3.5 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-2">
                           <div className="text-xs font-sans uppercase text-forest font-semibold tracking-wider">Verified Forensic Assertions</div>
                           <div className="space-y-1.5">
                             {sec.verified_claims_list.map((c: string, idx: number) => (
@@ -2811,7 +2811,7 @@ export default function FlagshipDemoPage() {
                       {sec.scenarios && (
                         <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
                           {Object.entries(sec.scenarios).map(([scName, scData]: [string, any]) => (
-                            <div key={scName} className="p-3 rounded bg-ivory border border-[#EAE6DE] space-y-1 text-xs">
+                            <div key={scName} className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-1 text-xs">
                               <div className="flex items-center justify-between font-sans">
                                 <span className="font-semibold text-forest">{scName.split('(')[0]}</span>
                                 <span className="px-1.5 py-0.5 rounded bg-forest text-white text-xs font-semibold">{scData["Valuation (INR)"]?.split('(')[0]}</span>
@@ -2838,7 +2838,7 @@ export default function FlagshipDemoPage() {
 
                       {/* Evidence Audit Ledger */}
                       {sec.evidence_audit_ledger && (
-                        <div className="mt-3 p-3.5 rounded bg-ivory border border-[#EAE6DE] space-y-1.5">
+                        <div className="mt-3 p-3.5 rounded bg-[#FBF9F4] border border-[#EAE6DE] space-y-1.5">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-xs font-sans uppercase text-forest font-semibold tracking-wider">Cryptographic Proof & SHA-256 Ledger</span>
                             <span className="text-xs font-sans text-indigo-700 font-semibold">NIST FIPS 180-4 Compliant</span>
@@ -2911,7 +2911,7 @@ export default function FlagshipDemoPage() {
                   <h2 className="text-xs font-sans uppercase tracking-wider text-neutral font-semibold mb-2">
                     Executive Assessment
                   </h2>
-                  <div className="p-4 rounded bg-ivory border border-[#EAE6DE] text-xs leading-relaxed font-serif text-graphite">
+                  <div className="p-4 rounded bg-[#FBF9F4] border border-[#EAE6DE] text-xs leading-relaxed font-serif text-graphite">
                     {primaryReport.executive_summary}
                   </div>
                 </section>
@@ -2923,25 +2923,25 @@ export default function FlagshipDemoPage() {
                       Audited Unit Economics & Fundamental Parameters
                     </h2>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-sans">
-                      <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
+                      <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                         <div className="text-xs text-neutral uppercase">Annualized Revenue</div>
                         <div className="text-sm font-semibold text-forest mt-1">
                           ${(primaryReport.financial_analysis.revenue_usd_m / 1e3).toFixed(1)}B
                         </div>
                       </div>
-                      <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
+                      <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                         <div className="text-xs text-neutral uppercase">Gross Margin</div>
                         <div className="text-sm font-semibold text-forest mt-1">
                           {primaryReport.financial_analysis.gross_margin_pct}%
                         </div>
                       </div>
-                      <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
+                      <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                         <div className="text-xs text-neutral uppercase">Free Cash Flow</div>
                         <div className="text-sm font-semibold text-success mt-1">
                           ${(primaryReport.financial_analysis.free_cash_flow_m / 1e3).toFixed(1)}B
                         </div>
                       </div>
-                      <div className="p-3 rounded bg-ivory border border-[#EAE6DE]">
+                      <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE]">
                         <div className="text-xs text-neutral uppercase">Balance Sheet Cash</div>
                         <div className="text-sm font-semibold text-success mt-1">
                           ${(primaryReport.financial_analysis.cash_and_equivalents_m / 1e3).toFixed(1)}B
@@ -2959,7 +2959,7 @@ export default function FlagshipDemoPage() {
                     </h2>
                     <div className="space-y-2">
                       {primaryReport.risk_register.map((risk: any, rIdx: number) => (
-                        <div key={rIdx} className="p-3 rounded bg-ivory border border-[#EAE6DE] text-xs text-graphite flex items-start space-x-2.5">
+                        <div key={rIdx} className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-graphite flex items-start space-x-2.5">
                           <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
                           <div>
                             <span className="font-semibold text-forest">{risk.primary_risk || "Risk"}: </span>
@@ -3051,7 +3051,7 @@ export default function FlagshipDemoPage() {
                 âœ• Close
               </button>
             </div>
-            <div className="text-xs text-graphite leading-relaxed bg-ivory p-4 rounded border border-[#EAE6DE] font-serif mb-4">
+            <div className="text-xs text-graphite leading-relaxed bg-[#FBF9F4] p-4 rounded border border-[#EAE6DE] font-serif mb-4">
               "{selectedSourceForModal.summary}"
             </div>
             <div className="flex justify-between items-center text-xs font-sans text-neutral">
@@ -3087,7 +3087,7 @@ export default function FlagshipDemoPage() {
               </button>
             </div>
 
-            <div className="p-3 rounded bg-ivory border border-[#EAE6DE] text-xs text-graphite font-serif mb-4 leading-relaxed">
+            <div className="p-3 rounded bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-graphite font-serif mb-4 leading-relaxed">
               "{challengeModalClaim.statement}"
             </div>
 
@@ -3099,7 +3099,7 @@ export default function FlagshipDemoPage() {
                 <select
                   value={challengeChallenger}
                   onChange={(e) => setChallengeChallenger(e.target.value)}
-                  className="w-full bg-ivory border border-[#EAE6DE] text-xs text-graphite rounded p-2 focus:outline-none focus:border-forest"
+                  className="w-full bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-graphite rounded p-2 focus:outline-none focus:border-forest"
                 >
                   <option value="bear_analyst">Inspector Jonathan Cole (Bear-Case Specialist)</option>
                   <option value="forensic_accountant">Marcus Holst, CPA/CFF (Forensic Accountant)</option>
@@ -3116,7 +3116,7 @@ export default function FlagshipDemoPage() {
                   onChange={(e) => setChallengeText(e.target.value)}
                   rows={3}
                   placeholder="Articulate documentary conflict, procurement elongation, or customer concentration risk..."
-                  className="w-full bg-ivory border border-[#EAE6DE] text-xs text-graphite rounded p-2 focus:outline-none focus:border-forest placeholder-[#79756C]"
+                  className="w-full bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-graphite rounded p-2 focus:outline-none focus:border-forest placeholder-[#79756C]"
                 />
               </div>
 
@@ -3145,7 +3145,7 @@ export default function FlagshipDemoPage() {
       {demoSnapshotPreview && (
         <div className="fixed inset-0 bg-forest/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fadeIn">
           <div className="max-w-3xl w-full bg-white border border-[#EAE6DE] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="p-4 border-b border-[#EAE6DE] bg-ivory flex items-center justify-between">
+            <div className="p-4 border-b border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between">
               <div>
                 <span className="text-xs font-sans uppercase text-success font-semibold tracking-wider block">
                   Forensic Provenance Archive  Verified Web Snapshot
@@ -3176,7 +3176,7 @@ export default function FlagshipDemoPage() {
                 }}
               />
             </div>
-            <div className="p-3 border-t border-[#EAE6DE] bg-ivory flex items-center justify-between text-xs font-sans text-neutral">
+            <div className="p-3 border-t border-[#EAE6DE] bg-[#FBF9F4] flex items-center justify-between text-xs font-sans text-neutral">
               <span>SHA-256 Checksum Verified  Full-Page DOM State Archived</span>
               <button aria-label="Action button"
                 onClick={() => setDemoSnapshotPreview(null)}
@@ -3215,7 +3215,7 @@ export default function FlagshipDemoPage() {
                 <select
                   value={counterEvidenceClaimId}
                   onChange={(e) => setCounterEvidenceClaimId(e.target.value)}
-                  className="w-full bg-ivory border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none"
+                  className="w-full bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none"
                 >
                   {claims.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -3234,7 +3234,7 @@ export default function FlagshipDemoPage() {
                   onChange={(e) => setCounterEvidenceText(e.target.value)}
                   rows={3}
                   placeholder="e.g. TSMC increases CoWoS packaging price by 15% due to sub-tier interposer wafer inflation..."
-                  className="w-full bg-ivory border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none focus:border-forest placeholder-[#79756C]"
+                  className="w-full bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none focus:border-forest placeholder-[#79756C]"
                 />
               </div>
 
@@ -3247,7 +3247,7 @@ export default function FlagshipDemoPage() {
                   value={counterEvidenceUrl}
                   onChange={(e) => setCounterEvidenceUrl(e.target.value)}
                   placeholder="https://investor.tsmc.com or SEC 8-K Disclosure reference..."
-                  className="w-full bg-ivory border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none"
+                  className="w-full bg-[#FBF9F4] border border-[#EAE6DE] text-xs text-forest rounded p-2 focus:outline-none"
                 />
               </div>
 
