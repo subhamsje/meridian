@@ -824,7 +824,7 @@ export default function FlagshipDemoPage() {
     <div className="app-shell bg-ivory text-graphite font-sans selection:bg-forest selection:text-ivory">
       {/* GLOBAL TOP NAVIGATION â€” Refined Floating Pill System with Studio Contrast */}
       {/* GLOBAL TOP NAVIGATION — Landing Page Editorial Pill Header */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 select-none">
+      <header className="sticky top-0 inset-x-0 z-50 shrink-0 bg-[#FBF9F4]/90 backdrop-blur-md border-b border-[#EAE6DE] h-20 select-none">
         <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
           {/* Brand & Corporate Identity Group */}
           <div className="flex items-center space-x-3 shrink-0">
@@ -956,7 +956,7 @@ export default function FlagshipDemoPage() {
         
         {/* ================= STAGE 01: Research Seeds & Mandate ================= */}
         {currentStage === 1 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-6 sm:px-10 pt-24 pb-24 max-w-7xl mx-auto w-full">
+          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-6 sm:px-10 pt-8 pb-20 max-w-7xl mx-auto w-full">
             <div className="mb-10 border-b border-[#EAE6DE] pb-8">
               <div className="inline-flex items-center space-x-2.5 mb-3">
                 <span className="w-5 h-[1px] bg-[#111815]"></span>
@@ -972,21 +972,8 @@ export default function FlagshipDemoPage() {
                       ({demoData?.company?.ticker ? `NASDAQ: ${demoData.company.ticker}` : "NASDAQ: NVDA"})
                     </span>
                   </h1>
-                  <p className="text-sm text-[#555E59] mt-2">
-                    {demoData?.company?.sector || "Semiconductors & AI Compute Systems"} · CIK {demoData?.company?.cik || "0001045810"}
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-sans font-medium text-xs">
-                    Primary SEC 10-K Grounded
-                  </span>
                 </div>
               </div>
-              {demoData?.company?.description && (
-                <p className="text-sm text-[#555E59] mt-4 max-w-4xl leading-relaxed">
-                  {demoData.company.description}
-                </p>
-              )}
             </div>
 
             {/* Editable Investigation Mandate Ledger */}
@@ -1080,7 +1067,7 @@ export default function FlagshipDemoPage() {
               </div>
 
               <p className="text-xs text-[#5C5850] mb-4 font-serif leading-relaxed">
-                MERIDIAN binds analytical theses to immutable, falsifiable trigger boundaries. Simulate real-time metric drift to test automated thesis invalidation:
+                
               </p>
 
               {/* Invalidation Trigger Slider */}
@@ -1269,7 +1256,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 02: Knowledge Graph Workstation ================= */}
         {currentStage === 2 && (
-          <div className="flex-1 min-h-0 min-w-0 flex flex-row overflow-hidden divide-x divide-[#EAE6DE] pt-20">
+          <div className="flex-1 min-h-0 min-w-0 flex flex-row overflow-hidden divide-x divide-[#EAE6DE]">
             {/* Left Panel: Entity Directory (Desktop Sidebar or Mobile Overlay Drawer) */}
             {leftPanelCollapsed ? (
               <div className="hidden lg:flex w-10 shrink-0 h-full flex-col items-center py-3 border-r border-[#EAE6DE] bg-white z-20 select-none">
@@ -1675,7 +1662,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 03: Specialist Operations & Interrogation ================= */}
         {currentStage === 3 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4] pt-20">
+          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4]">
             {/* Mobile / Tablet Viewport Switcher */}
             <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
@@ -2293,7 +2280,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 04: Boardroom Adversarial Deliberation Floor ================= */}
         {currentStage === 4 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4] pt-20">
+          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4]">
             {/* Mobile / Tablet Viewport Switcher */}
             <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
