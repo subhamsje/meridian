@@ -1126,8 +1126,8 @@ export default function WorkspaceApp() {
       <aside className={`${sidebarCollapsed ? "hidden" : "hidden lg:flex"} w-80 xl:w-88 border-r border-[#EAE6DE] bg-white flex-col justify-between shrink-0 transition-all`}>
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
-          <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
-            <Link href="/" className="flex items-center space-x-2.5 group">
+          <div className="h-20 border-b border-[#EAE6DE] px-6 flex items-center justify-between shrink-0 bg-[#FBF9F4]">
+            <Link href="/" className="flex items-center space-x-3 group">
               <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>

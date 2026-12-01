@@ -57,10 +57,10 @@ export default function LandingPage() {
           {/* Brand Mark: Solid dark square badge with serif M + refined wordmark */}
           <div className="flex items-center space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
-              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-base font-semibold shadow-xs group-hover:scale-105 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif text-xl font-semibold tracking-tight text-[#111815] group-hover:text-success transition-colors">
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-success transition-colors">
                 Meridian<span className="text-success">.</span>
               </span>
             </Link>
