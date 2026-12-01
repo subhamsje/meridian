@@ -127,6 +127,7 @@ export default function WorkspaceApp() {
   // Stock Intelligence & Dossier Data
   const [stockData, setStockData] = useState<any>(null);
   const [dossierData, setDossierData] = useState<any>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // Analytics Data from Backend
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -1121,8 +1122,8 @@ export default function WorkspaceApp() {
       {/* =========================================================================
           LEFT SIDEBAR: Projects, Simulations & Navigation
          ========================================================================= */}
-      {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-80 xl:w-88 border-r border-[#EAE6DE] bg-white flex-col justify-between shrink-0">
+      {/* Desktop Collapsible Sidebar */}
+      <aside className={`${sidebarCollapsed ? "hidden" : "hidden lg:flex"} w-80 xl:w-88 border-r border-[#EAE6DE] bg-white flex-col justify-between shrink-0 transition-all`}>
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
           <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">

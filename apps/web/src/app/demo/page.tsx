@@ -989,7 +989,7 @@ export default function FlagshipDemoPage() {
               </div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl sm:text-2xl font-serif font-normal text-[#111815] tracking-tight">
+                  <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#111815] tracking-tight">
                     {demoData?.company?.name || "NVIDIA Corporation"}{" "}
                     <span className="text-[#4F46E5] italic">
                       ({demoData?.company?.ticker ? `NASDAQ: ${demoData.company.ticker}` : "NASDAQ: NVDA"})
@@ -1292,7 +1292,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 02: Knowledge Graph Workstation ================= */}
         {currentStage === 2 && (
-          <div className="flex-1 min-h-0 min-w-0 flex flex-row overflow-hidden divide-x divide-[#D6D0C3] pt-12">
+          <div className="flex-1 min-h-0 min-w-0 flex flex-row overflow-hidden divide-x divide-[#EAE6DE] pt-20">
             {/* Left Panel: Entity Directory (Desktop Sidebar or Mobile Overlay Drawer) */}
             {leftPanelCollapsed ? (
               <div className="hidden lg:flex w-10 shrink-0 h-full flex-col items-center py-3 border-r border-[#EAE6DE] bg-white z-20 select-none">
@@ -1698,7 +1698,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 03: Specialist Operations & Interrogation ================= */}
         {currentStage === 3 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#D6D0C3] bg-ivory pt-14">
+          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4] pt-20">
             {/* Mobile / Tablet Viewport Switcher */}
             <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
@@ -2316,7 +2316,7 @@ export default function FlagshipDemoPage() {
 
         {/* ================= STAGE 04: Boardroom Adversarial Deliberation Floor ================= */}
         {currentStage === 4 && (
-          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#D6D0C3] bg-ivory pt-14">
+          <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:divide-x divide-[#EAE6DE] bg-[#FBF9F4] pt-20">
             {/* Mobile / Tablet Viewport Switcher */}
             <div className="lg:hidden shrink-0 p-2 bg-ivory border-b border-[#EAE6DE] flex items-center justify-center overflow-x-auto scrollbar-none">
               <div className="flex rounded bg-white p-0.5 border border-[#EAE6DE] text-xs font-sans">
