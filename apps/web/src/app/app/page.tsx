@@ -1128,10 +1128,10 @@ export default function WorkspaceApp() {
           {/* Header */}
           <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
             <Link href="/" className="flex items-center space-x-2.5 group">
-              <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-semibold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif font-semibold text-sm tracking-tight text-[#111815] group-hover:text-success transition-colors">
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
                 Meridian<span className="text-success">.</span>
               </span>
             </Link>
@@ -1265,10 +1265,10 @@ export default function WorkspaceApp() {
             <div className="flex flex-col flex-1 overflow-hidden">
               <div className="h-16 border-b border-[#EAE6DE] px-4 flex items-center justify-between shrink-0 bg-[#FAF8F5]">
                 <Link href="/" className="flex items-center space-x-2.5 group">
-                  <div className="w-8 h-8 rounded-xl bg-[#111815] flex items-center justify-center font-serif font-semibold text-white text-sm shadow-xs group-hover:scale-105 transition-all">
+                  <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                     M
                   </div>
-                  <span className="font-serif font-semibold text-sm tracking-tight text-[#111815] group-hover:text-success transition-colors">
+                  <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
                     Meridian<span className="text-success">.</span>
                   </span>
                 </Link>

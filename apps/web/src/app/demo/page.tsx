@@ -829,10 +829,10 @@ export default function FlagshipDemoPage() {
           {/* Brand & Corporate Identity Group */}
           <div className="flex items-center space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
-              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-sm font-semibold shadow-xs group-hover:scale-105 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
                 M
               </div>
-              <span className="font-serif text-2xl font-semibold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors hidden sm:inline">
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors hidden sm:inline">
                 Meridian<span className="text-[#4F46E5]">.</span>
               </span>
             </Link>
