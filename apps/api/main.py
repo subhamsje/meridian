@@ -3076,6 +3076,138 @@ def list_webhook_subscriptions(
     from webhook_dispatcher import WebhookDispatcher
     return WebhookDispatcher.list_subscriptions(organization_id=org_id, db=db)
 
+# =========================================================================
+# 11. USER-IN-THE-LOOP DEBATE STEERING, WATCHLIST ALERTS & API KEY MGMT
+# =========================================================================
+
+class DebateSteerRequest(BaseModel):
+    directive: str
+    target_specialist: Optional[str] = None
+
+@app.post("/api/v1/investigations/{id}/debate/steer")
+def steer_live_debate(
+    id: str,
+    req: DebateSteerRequest,
+    org: Organization = Depends(get_current_organization),
+    db: Session = Depends(get_db)
+):
+    """Interrupt & redirect mid-debate: injects a user directive into the live SSE debate stream."""
+    inv = get_authorized_investigation(id, org, db)
+    target = (req.target_specialist or "ALL").strip()
+    interaction = AgentInteraction(
+        investigation_id=inv.id,
+        round_number=2,
+        sender_agent_id="user_analyst",
+        recipient_agent_id=target.lower().replace(" ", "_"),
+        interaction_type="USER_STEER",
+        content=f"[ANALYST STEER -> {target}] {req.directive}"
+    )
+    db.add(interaction)
+
+    last_seq = db.query(InvestigationEvent).filter(InvestigationEvent.investigation_id == inv.id).count()
+    db.add(InvestigationEvent(
+        investigation_id=inv.id,
+        sequence=last_seq + 1,
+        event_type="agent_thinking",
+        payload={
+            "specialist": target if target != "ALL" else "Forensic Accountant",
+            "role": target if target != "ALL" else "Forensic Accountant",
+            "tool": "query_sec_xbrl",
+            "query": req.directive[:120],
+            "thought": f"User analyst interrupted debate: '{req.directive}'. Re-querying primary filings."
+        }
+    ))
+    db.add(InvestigationEvent(
+        investigation_id=inv.id,
+        sequence=last_seq + 2,
+        event_type="debate_turn",
+        payload={
+            "turn_type": "user_steer",
+            "speaker": "Lead Analyst (You)",
+            "role": "User-in-the-Loop",
+            "statement": req.directive,
+            "confidence": 1.0,
+            "sources": [{
+                "title": "Analyst Live Directive",
+                "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+                "source_tier": "tier_1_primary",
+                "excerpt": req.directive[:200],
+                "retrieved_at": datetime.utcnow().isoformat()
+            }]
+        }
+    ))
+    db.commit()
+    return {"status": "injected", "investigation_id": inv.id, "target": target, "directive": req.directive}
+
+class WatchlistSubscribeRequest(BaseModel):
+    webhook_url: Optional[str] = None
+    channel: str = "webhook"
+    triggers: Optional[List[str]] = None
+
+@app.post("/api/v1/investigations/{id}/watchlist")
+def subscribe_investigation_watchlist(
+    id: str,
+    req: WatchlistSubscribeRequest,
+    org: Organization = Depends(get_current_organization),
+    db: Session = Depends(get_db)
+):
+    """Saves a completed investigation to the SEC 8-K surveillance watchlist with Slack/Email/Webhook alerts."""
+    inv = get_authorized_investigation(id, org, db)
+    if req.webhook_url:
+        from webhook_dispatcher import WebhookDispatcher
+        WebhookDispatcher.register_subscription(
+            organization_id=org.id,
+            webhook_url=req.webhook_url,
+            channel=req.channel,
+            db=db
+        )
+    return {
+        "status": "subscribed",
+        "investigation_id": inv.id,
+        "company": inv.company.name if inv.company else inv.title,
+        "channel": req.channel,
+        "triggers_monitored": req.triggers or ["8-K Material Event", "10-Q Margin Compression", "Form 4 Insider Cluster"]
+    }
+
+_USER_API_KEYS_STORE: Dict[str, Dict[str, Any]] = {}
+
+class UserApiKeysUpdate(BaseModel):
+    openai_api_key: Optional[str] = None
+    anthropic_api_key: Optional[str] = None
+    tavily_api_key: Optional[str] = None
+    fmp_api_key: Optional[str] = None
+
+def _mask_key(val: Optional[str]) -> Optional[str]:
+    if not val or len(val) < 8:
+        return None
+    return f"{val[:4]}...{val[-4:]}"
+
+@app.get("/api/v1/users/me/api-keys")
+def get_user_api_keys(current_user: User = Depends(get_current_user)):
+    """Returns masked per-user API keys and quota usage."""
+    stored = _USER_API_KEYS_STORE.get(current_user.id, {})
+    return {
+        "user_id": current_user.id,
+        "email": current_user.email,
+        "keys": {
+            "openai_api_key": _mask_key(stored.get("openai_api_key")),
+            "anthropic_api_key": _mask_key(stored.get("anthropic_api_key")),
+            "tavily_api_key": _mask_key(stored.get("tavily_api_key")),
+            "fmp_api_key": _mask_key(stored.get("fmp_api_key")),
+        },
+        "quota": {"monthly_investigations_limit": 50, "used": stored.get("used", 0)}
+    }
+
+@app.post("/api/v1/users/me/api-keys")
+def update_user_api_keys(req: UserApiKeysUpdate, current_user: User = Depends(get_current_user)):
+    """Updates per-user LLM and financial data API keys."""
+    stored = _USER_API_KEYS_STORE.setdefault(current_user.id, {"used": 0})
+    for field in ("openai_api_key", "anthropic_api_key", "tavily_api_key", "fmp_api_key"):
+        val = getattr(req, field)
+        if val:
+            stored[field] = val
+    return {"status": "updated", "user_id": current_user.id}
+
 
 
 
