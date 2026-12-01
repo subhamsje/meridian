@@ -29,30 +29,30 @@ function InstitutionalNodeComponent({ data, selected }: NodeProps) {
     <div
       className={`px-3 py-2.5 rounded-[4px] border transition-all cursor-pointer shadow-xs select-none ${
         selected
-          ? "border-[#A47B48] bg-[#F4F1E9] ring-1 ring-[#A47B48]"
-          : "border-[#D6D0C3] bg-white hover:border-[#B8B0A0] hover:bg-[#FAF9F5]"
+          ? "border-brass bg-ivory ring-1 ring-brass"
+          : "border-stone bg-white hover:border-stone-dark hover:bg-[#FAF9F5]"
       }`}
       style={{ minWidth: "150px", maxWidth: "220px" }}
     >
-      <Handle type="target" position={Position.Top} className="!bg-[#0F172A] !w-2 !h-2 !border-none" />
+      <Handle type="target" position={Position.Top} className="!bg-forest !w-2 !h-2 !border-none" />
       <div className="flex items-center space-x-1.5 mb-1">
         <span
           className="w-2 h-2 rounded-full inline-block shrink-0"
           style={{ backgroundColor: cat.fill, border: `1px solid ${cat.border}` }}
         />
-        <span className="text-[9px] font-mono uppercase tracking-wider text-[#79756C] truncate">
+        <span className="text-xs font-mono uppercase tracking-wider text-neutral truncate">
           {cat.label}
         </span>
       </div>
-      <div className="font-serif font-bold text-xs text-[#0F172A] truncate">
+      <div className="font-serif font-semibold text-xs text-forest truncate">
         {node.label}
       </div>
       {node.sector && (
-        <div className="text-[10px] text-[#79756C] truncate mt-0.5 font-mono">
+        <div className="text-xs text-neutral truncate mt-0.5 font-mono">
           {node.sector} {node.ticker ? `• ${node.ticker}` : ""}
         </div>
       )}
-      <Handle type="source" position={Position.Bottom} className="!bg-[#0F172A] !w-2 !h-2 !border-none" />
+      <Handle type="source" position={Position.Bottom} className="!bg-forest !w-2 !h-2 !border-none" />
     </div>
   );
 }
@@ -236,18 +236,18 @@ function ReactFlowKnowledgeGraphInner({
   }, [edges, filteredNodeIds, selectedEdge]);
 
   return (
-    <div className="w-full h-full bg-[#F4F1E9] relative select-none">
+    <div className="w-full h-full bg-ivory relative select-none">
       <ReactFlowViewWatcher dependency={filteredNodes.length} />
       
       {/* Top Floating Action Button */}
-      <div className="absolute top-3 right-3 z-20 flex items-center space-x-1 bg-white border border-[#D6D0C3] shadow-xs p-1 rounded-[4px]">
-        <button
+      <div className="absolute top-3 right-3 z-20 flex items-center space-x-1 bg-white border border-stone shadow-xs p-1 rounded-[4px]">
+        <button aria-label="Action button"
           onClick={() => fitView({ padding: 0.25, duration: 400 })}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#303633] transition-colors cursor-pointer flex items-center space-x-1 text-xs"
+          className="p-1.5 rounded hover:bg-ivory text-graphite transition-colors cursor-pointer flex items-center space-x-1 text-xs"
           title="Fit Graph to Viewport"
         >
-          <Maximize2 className="w-3.5 h-3.5 text-[#0F172A]" />
-          <span className="font-mono text-[10px] hidden sm:inline">Fit View</span>
+          <Maximize2 className="w-3.5 h-3.5 text-forest" />
+          <span className="font-mono text-xs hidden sm:inline">Fit View</span>
         </button>
       </div>
 
@@ -276,14 +276,14 @@ function ReactFlowKnowledgeGraphInner({
         maxZoom={2.5}
       >
         <Background color="#D6D0C3" gap={24} size={1} />
-        <Controls className="!bg-white !border-[#D6D0C3] !text-[#303633] [&>button]:!border-[#D6D0C3] [&>button]:!bg-white [&>button:hover]:!bg-[#F4F1E9]" />
+        <Controls className="!bg-white !border-stone !text-graphite [&>button]:!border-stone [&>button]:!bg-white [&>button:hover]:!bg-ivory" />
         <MiniMap
           nodeColor={(n) => {
             const orig = nodes.find(x => x.id === n.id);
             const cat = orig?.type && INSTITUTIONAL_CATEGORIES[orig.type];
             return cat ? cat.border : "#B8B0A0";
           }}
-          className="!bg-white !border !border-[#D6D0C3] !rounded-[4px] shadow-xs"
+          className="!bg-white !border !border-stone !rounded-[4px] shadow-xs"
           maskColor="rgba(244, 241, 233, 0.7)"
         />
       </ReactFlow>

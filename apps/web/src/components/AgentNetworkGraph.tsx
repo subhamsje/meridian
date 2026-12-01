@@ -81,9 +81,9 @@ export function AgentNetworkGraph({
   };
 
   return (
-    <div className="flex h-full bg-[#F4F1E9] divide-x divide-[#D6D0C3]">
+    <div className="flex h-full bg-ivory divide-x divide-[#D6D0C3]">
       {/* Left Center: SVG Network Visualizer */}
-      <div className="flex-1 relative flex items-center justify-center p-4 overflow-hidden select-none bg-[#F4F1E9]">
+      <div className="flex-1 relative flex items-center justify-center p-4 overflow-hidden select-none bg-ivory">
         <svg viewBox="0 0 520 480" className="w-full h-full max-w-xl max-h-[480px]">
           <defs>
             <marker
@@ -204,14 +204,14 @@ export function AgentNetworkGraph({
         </svg>
 
         {/* Legend Overlay */}
-        <div className="absolute bottom-3 left-3 bg-white border border-[#D6D0C3] rounded-[4px] p-2 text-[10px] font-mono shadow-xs space-y-1">
-          <div className="text-[#79756C] uppercase tracking-wider font-semibold">Specialist Roster</div>
-          <div className="flex items-center space-x-2 text-[#303633]">
-            <span className="w-2 h-2 rounded-full bg-[#0F172A]" />
+        <div className="absolute bottom-3 left-3 bg-white border border-stone rounded-[4px] p-2 text-xs font-mono shadow-xs space-y-1">
+          <div className="text-neutral uppercase tracking-wider font-semibold">Specialist Roster</div>
+          <div className="flex items-center space-x-2 text-graphite">
+            <span className="w-2 h-2 rounded-full bg-forest" />
             <span>Systems</span>
-            <span className="w-2 h-2 rounded-full bg-[#64748B]" />
+            <span className="w-2 h-2 rounded-full bg-sage" />
             <span>Financial</span>
-            <span className="w-2 h-2 rounded-full bg-[#8B2834]" />
+            <span className="w-2 h-2 rounded-full bg-error" />
             <span>Adversary</span>
           </div>
         </div>
@@ -222,48 +222,48 @@ export function AgentNetworkGraph({
         {selectedAgent ? (
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="p-4 border-b border-[#D6D0C3] bg-[#F4F1E9]">
+            <div className="p-4 border-b border-stone bg-ivory">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white text-[#0F172A] border border-[#D6D0C3]">
+                <span className="text-xs font-mono uppercase px-2 py-0.5 rounded bg-white text-forest border border-stone">
                   {selectedAgent.role}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#4F46E5]">
+                <span className="text-xs font-mono font-semibold text-success">
                   {Math.round(selectedAgent.confidence * 100)}% Conf
                 </span>
               </div>
-              <h3 className="text-base font-serif font-bold text-[#0F172A]">{selectedAgent.name}</h3>
-              <p className="text-[11px] text-[#79756C] mt-0.5 font-mono">{selectedAgent.specialization || selectedAgent.role}</p>
+              <h3 className="text-base font-serif font-semibold text-forest">{selectedAgent.name}</h3>
+              <p className="text-xs text-neutral mt-0.5 font-mono">{selectedAgent.specialization || selectedAgent.role}</p>
             </div>
 
             {/* Content Body */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
               <div>
-                <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider mb-1">Current Position</div>
-                <p className="text-[#303633] font-serif leading-relaxed p-3 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
+                <div className="text-xs font-mono text-neutral uppercase tracking-wider mb-1">Current Position</div>
+                <p className="text-graphite font-serif leading-relaxed p-3 rounded-[4px] bg-ivory border border-stone">
                   "{selectedAgent.current_position || 'Active in peer debate rounds.'}"
                 </p>
               </div>
 
               <div>
-                <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider mb-1">Debate Engagement</div>
+                <div className="text-xs font-mono text-neutral uppercase tracking-wider mb-1">Debate Engagement</div>
                 <div className="grid grid-cols-2 gap-2 text-center">
-                  <div className="p-2.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-sm font-bold font-mono text-[#0F172A]">{selectedAgent.interaction_count || 12}</div>
-                    <div className="text-[9px] text-[#79756C] uppercase tracking-wider">Exchanges</div>
+                  <div className="p-2.5 rounded-[4px] bg-ivory border border-stone">
+                    <div className="text-sm font-semibold font-mono text-forest">{selectedAgent.interaction_count || 12}</div>
+                    <div className="text-xs text-neutral uppercase tracking-wider">Exchanges</div>
                   </div>
-                  <div className="p-2.5 rounded-[4px] bg-[#F4F1E9] border border-[#D6D0C3]">
-                    <div className="text-sm font-bold font-mono text-[#4F46E5]">Active</div>
-                    <div className="text-[9px] text-[#79756C] uppercase tracking-wider">Epistemic State</div>
+                  <div className="p-2.5 rounded-[4px] bg-ivory border border-stone">
+                    <div className="text-sm font-semibold font-mono text-success">Active</div>
+                    <div className="text-xs text-neutral uppercase tracking-wider">Epistemic State</div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Action Footer */}
-            <div className="p-3 border-t border-[#D6D0C3] bg-[#F4F1E9]">
-              <button
+            <div className="p-3 border-t border-stone bg-ivory">
+              <button aria-label="Action button"
                 onClick={() => onInterviewAgent(selectedAgent)}
-                className="w-full py-2 rounded-[4px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+                className="w-full py-2 rounded-[4px] bg-forest hover:bg-[#1E293B] text-white font-medium text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Interview {selectedAgent.name.split(" ")[0]} 1-on-1</span>
@@ -271,7 +271,7 @@ export function AgentNetworkGraph({
             </div>
           </div>
         ) : (
-          <div className="p-8 text-center text-xs font-mono text-[#79756C]">
+          <div className="p-8 text-center text-xs font-mono text-neutral">
             Select an agent node to inspect relationships and interview them.
           </div>
         )}

@@ -141,27 +141,27 @@ export default function SourceDocumentReader({
   });
 
   return (
-    <div className="flex flex-col lg:flex-row h-full bg-white rounded-lg border border-[#D6D0C3] overflow-hidden shadow-xs">
+    <div className="flex flex-col lg:flex-row h-full bg-white rounded-lg border border-stone overflow-hidden shadow-xs">
       {/* Left 40%: Source Tree & Passage Browser */}
-      <div className="w-full lg:w-[40%] flex flex-col border-b lg:border-b-0 lg:border-r border-[#D6D0C3] bg-[#FAF8F5]">
+      <div className="w-full lg:w-[40%] flex flex-col border-b lg:border-b-0 lg:border-r border-stone bg-[#FAF8F5]">
         {/* Filter Toolbar */}
-        <div className="p-3 border-b border-[#D6D0C3] bg-[#FAF8F5] space-y-2 shrink-0">
+        <div className="p-3 border-b border-stone bg-[#FAF8F5] space-y-2 shrink-0">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="font-semibold text-[#0F172A] flex items-center space-x-1.5">
-              <FileText className="w-3.5 h-3.5 text-[#A47B48]" />
+            <span className="font-semibold text-forest flex items-center space-x-1.5">
+              <FileText className="w-3.5 h-3.5 text-brass" />
               <span>Evidence Repository</span>
             </span>
-            <span className="text-[10px] text-[#79756C]">{filteredSources.length} Sources</span>
+            <span className="text-xs text-neutral">{filteredSources.length} Sources</span>
           </div>
 
-          <div className="flex items-center space-x-2 bg-white px-2.5 py-1.5 rounded border border-[#D6D0C3]">
-            <Search className="w-3.5 h-3.5 text-[#79756C]" />
+          <div className="flex items-center space-x-2 bg-white px-2.5 py-1.5 rounded border border-stone">
+            <Search className="w-3.5 h-3.5 text-neutral" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search filings, 10-K, TSMC, BIS..."
-              className="w-full text-xs text-[#0F172A] bg-transparent focus:outline-none placeholder-[#79756C]"
+              className="w-full text-xs text-forest bg-transparent focus:outline-none placeholder-[#79756C]"
             />
           </div>
 
@@ -173,15 +173,15 @@ export default function SourceDocumentReader({
               { id: "supply_chain_audits", label: "Supply Chain" },
               { id: "regulatory_compliance", label: "Regulatory" }
             ].map(t => (
-              <button
+              <button aria-label="Action button"
                 key={t.id}
                 type="button"
                 onClick={() => setTierFilter(t.id)}
                 aria-label={`Filter evidence by ${t.label}`}
                 className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
                   tierFilter === t.id
-                    ? "bg-[#0F172A] text-white font-medium"
-                    : "bg-white text-[#79756C] hover:text-[#0F172A] border border-[#D6D0C3]"
+                    ? "bg-forest text-white font-medium"
+                    : "bg-white text-neutral hover:text-forest border border-stone"
                 }`}
               >
                 {t.label}
@@ -200,25 +200,25 @@ export default function SourceDocumentReader({
                 onClick={() => setSelectedSource(src)}
                 className={`p-3 rounded-lg border text-xs cursor-pointer transition-all ${
                   isSelected
-                    ? "bg-white border-[#0F172A] shadow-xs ring-1 ring-[#0F172A]/10"
-                    : "bg-white border-[#D6D0C3] hover:border-[#A47B48]"
+                    ? "bg-white border-forest shadow-xs ring-1 ring-forest/10"
+                    : "bg-white border-stone hover:border-brass"
                 }`}
               >
                 <div className="flex items-start justify-between gap-1 mb-1">
-                  <span className="font-serif font-bold text-[#0F172A] leading-snug line-clamp-2">
+                  <span className="font-serif font-semibold text-forest leading-snug line-clamp-2">
                     {src.title}
                   </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-[#4F46E5] border border-[#4F46E5]/20 shrink-0">
+                  <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-success border border-success/20 shrink-0">
                     {Math.round((src.reliability || 0.98) * 100)}%
                   </span>
                 </div>
-                <div className="text-[10px] text-[#79756C] font-mono truncate">{src.publisher}</div>
+                <div className="text-xs text-neutral font-mono truncate">{src.publisher}</div>
 
                 {/* Extracted Passage Pills */}
                 {src.passages && (
-                  <div className="mt-2 pt-2 border-t border-[#D6D0C3]/60 flex flex-wrap gap-1">
+                  <div className="mt-2 pt-2 border-t border-stone/60 flex flex-wrap gap-1">
                     {src.passages.map((p: any) => (
-                      <button
+                      <button aria-label="Action button"
                         key={p.id}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -227,10 +227,10 @@ export default function SourceDocumentReader({
                           const el = document.getElementById(`passage-${p.id}`);
                           if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
                         }}
-                        className={`text-[9.5px] font-mono px-1.5 py-0.5 rounded flex items-center space-x-1 cursor-pointer transition-all ${
+                        className={`text-xs font-mono px-1.5 py-0.5 rounded flex items-center space-x-1 cursor-pointer transition-all ${
                           highlightedPassageId === p.id
-                            ? "bg-amber-100 text-amber-900 border border-amber-400 font-bold"
-                            : "bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] hover:bg-[#EAE5D9]"
+                            ? "bg-amber-100 text-amber-900 border border-amber-400 font-semibold"
+                            : "bg-ivory text-success border border-stone hover:bg-[#EAE5D9]"
                         }`}
                       >
                         <Hash className="w-2.5 h-2.5" />
@@ -248,12 +248,12 @@ export default function SourceDocumentReader({
       {/* Right 60%: High-Fidelity Document Text Reader */}
       <div className="w-full lg:w-[60%] flex flex-col bg-white overflow-hidden">
         {/* Document Header */}
-        <div className="p-3.5 border-b border-[#D6D0C3] bg-white flex items-center justify-between shrink-0">
+        <div className="p-3.5 border-b border-stone bg-white flex items-center justify-between shrink-0">
           <div>
-            <h3 className="font-serif font-bold text-sm text-[#0F172A] truncate max-w-lg">
+            <h3 className="font-serif font-semibold text-sm text-forest truncate max-w-lg">
               {selectedSource?.title || "Primary Filing"}
             </h3>
-            <div className="text-[10px] font-mono text-[#79756C] flex items-center space-x-2 mt-0.5">
+            <div className="text-xs font-mono text-neutral flex items-center space-x-2 mt-0.5">
               <span>{selectedSource?.publisher}</span>
               <span>•</span>
               <span>{selectedSource?.date}</span>
@@ -264,7 +264,7 @@ export default function SourceDocumentReader({
               href={selectedSource.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-[#A47B48] hover:underline flex items-center space-x-1 shrink-0"
+              className="text-xs font-mono text-brass hover:underline flex items-center space-x-1 shrink-0"
             >
               <span>EDGAR Link</span>
               <ExternalLink className="w-3 h-3" />
@@ -273,10 +273,10 @@ export default function SourceDocumentReader({
         </div>
 
         {/* Document Text Body */}
-        <div ref={textContainerRef} className="flex-1 overflow-y-auto p-5 text-xs text-[#303633] space-y-4 font-serif leading-relaxed">
+        <div ref={textContainerRef} className="flex-1 overflow-y-auto p-5 text-xs text-graphite space-y-4 font-serif leading-relaxed">
           {selectedSource?.passages && selectedSource.passages.length > 0 && (
             <div className="space-y-3 mb-4">
-              <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
+              <div className="text-xs font-mono uppercase text-brass font-semibold">
                 Audited Document Passages:
               </div>
               {selectedSource.passages.map((p) => {
@@ -288,14 +288,14 @@ export default function SourceDocumentReader({
                     className={`p-3.5 rounded-lg border transition-all ${
                       isHighlighted
                         ? "bg-amber-50 border-2 border-amber-400 shadow-sm ring-2 ring-amber-400/20"
-                        : "bg-[#FAF8F5] border-[#D6D0C3]"
+                        : "bg-[#FAF8F5] border-stone"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[10px] font-mono mb-1.5">
-                      <span className="font-bold text-[#0F172A]">{p.section}</span>
-                      <span className="text-[#79756C] truncate max-w-[180px]">SHA: {p.sha256}</span>
+                    <div className="flex items-center justify-between text-xs font-mono mb-1.5">
+                      <span className="font-semibold text-forest">{p.section}</span>
+                      <span className="text-neutral truncate max-w-[180px]">SHA: {p.sha256}</span>
                     </div>
-                    <p className="text-xs font-serif leading-relaxed text-[#0F172A] font-medium">
+                    <p className="text-xs font-serif leading-relaxed text-forest font-medium">
                       "{p.text}"
                     </p>
                   </div>
@@ -305,11 +305,11 @@ export default function SourceDocumentReader({
           )}
 
           {/* Full Raw Filing Document Text */}
-          <div className="pt-4 border-t border-[#D6D0C3]">
-            <div className="text-[10px] font-mono uppercase text-[#79756C] font-semibold mb-2">
+          <div className="pt-4 border-t border-stone">
+            <div className="text-xs font-mono uppercase text-neutral font-semibold mb-2">
               Full Authoritative Filing Body:
             </div>
-            <pre className="whitespace-pre-wrap font-serif text-xs leading-relaxed text-[#555046] bg-[#FAF8F5] p-4 rounded border border-[#D6D0C3]">
+            <pre className="whitespace-pre-wrap font-serif text-xs leading-relaxed text-[#555046] bg-[#FAF8F5] p-4 rounded border border-stone">
               {selectedSource?.fullText || "Full regulatory text loaded from secure evidence cache."}
             </pre>
           </div>

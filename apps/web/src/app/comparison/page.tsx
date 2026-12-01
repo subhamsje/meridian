@@ -125,7 +125,7 @@ export default function ComparisonStudioPage() {
           <h1 className="text-sm font-semibold text-white tracking-tight">Multi-Company Comparison Studio</h1>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#818CF8] bg-[#0F172A]/70 border border-[#818CF8]/30 px-2.5 py-0.5 rounded-full font-medium">
+          <span className="text-xs text-sage-light bg-forest/70 border border-sage-light/30 px-2.5 py-0.5 rounded-full font-medium">
             Active Multi-Entity Grid
           </span>
         </div>
@@ -147,7 +147,7 @@ export default function ComparisonStudioPage() {
               className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-indigo-500 font-mono"
             />
           </div>
-          <button
+          <button aria-label="Action button"
             onClick={handleRunComparison}
             disabled={loading}
             className="w-full sm:w-auto px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-semibold transition self-end"
@@ -161,7 +161,7 @@ export default function ComparisonStudioPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl">
               <span className="text-xs text-zinc-400 block mb-1">Gross Margin Leader</span>
-              <span className="text-sm font-semibold text-[#818CF8]">{comparisonData.benchmarks.margin_leader}</span>
+              <span className="text-sm font-semibold text-sage-light">{comparisonData.benchmarks.margin_leader}</span>
             </div>
             <div className="bg-zinc-900/50 border border-zinc-800 p-4 rounded-xl">
               <span className="text-xs text-zinc-400 block mb-1">Highest Conviction Thesis</span>
@@ -195,7 +195,7 @@ export default function ComparisonStudioPage() {
 
                 {/* Financial Health */}
                 <div className="space-y-2 border-t border-zinc-800/80 pt-3">
-                  <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">
+                  <div className="text-xs uppercase tracking-wider text-zinc-500 font-semibold">
                     Financial Performance
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
@@ -220,7 +220,7 @@ export default function ComparisonStudioPage() {
 
                 {/* Valuation */}
                 <div className="space-y-2 border-t border-zinc-800/80 pt-3">
-                  <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">
+                  <div className="text-xs uppercase tracking-wider text-zinc-500 font-semibold">
                     Valuation Multiples
                   </div>
                   <div className="flex items-center justify-between text-xs bg-zinc-900/60 p-2.5 rounded">
@@ -232,11 +232,11 @@ export default function ComparisonStudioPage() {
 
                 {/* Thesis & Triggers */}
                 <div className="space-y-2 border-t border-zinc-800/80 pt-3">
-                  <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold flex items-center justify-between">
+                  <div className="text-xs uppercase tracking-wider text-zinc-500 font-semibold flex items-center justify-between">
                     <span>Investment Thesis</span>
-                    <span className={`text-[10px] px-2 py-0.2 rounded font-medium uppercase ${
+                    <span className={`text-xs px-2 py-0.2 rounded font-medium uppercase ${
                       comp.investment_thesis.conviction === "high_conviction"
-                        ? "bg-[#0F172A] text-[#818CF8] border border-[#818CF8]/30"
+                        ? "bg-forest text-sage-light border border-sage-light/30"
                         : "bg-amber-950 text-amber-400 border border-amber-800/50"
                     }`}>
                       {comp.investment_thesis.conviction}
@@ -245,7 +245,7 @@ export default function ComparisonStudioPage() {
                   <p className="text-xs text-zinc-300 leading-relaxed font-medium">
                     {comp.investment_thesis.title}
                   </p>
-                  <div className="text-[11px] text-zinc-400 space-y-1">
+                  <div className="text-xs text-zinc-400 space-y-1">
                     <span className="text-zinc-500 block">Key Invalidation Triggers:</span>
                     {comp.investment_thesis.key_triggers.map((t: string, idx: number) => (
                       <div key={idx} className="flex items-start gap-1 text-zinc-400">

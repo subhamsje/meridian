@@ -21,7 +21,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#FBF9F4] text-[#111815] font-sans antialiased h-full selection:bg-[#4F46E5] selection:text-white">
+      <body className="bg-[#FBF9F4] text-[#111815] font-sans antialiased h-full selection:bg-success selection:text-white">
         {children}
       </body>
     </html>

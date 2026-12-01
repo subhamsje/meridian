@@ -137,28 +137,28 @@ export default function DemoTourGuide({
 
   return (
     <div className="fixed bottom-10 right-4 sm:right-8 z-50 max-w-lg w-full animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-      <div className="rounded-2xl bg-[#0F172A]/95 border border-[#818CF8]/40 backdrop-blur-2xl shadow-2xl p-6 text-white flex flex-col space-y-4 font-sans select-none ring-4 ring-[#4F46E5]/15">
+      <div className="rounded-2xl bg-forest/95 border border-sage-light/40 backdrop-blur-2xl shadow-2xl p-6 text-white flex flex-col space-y-4 font-sans select-none ring-4 ring-success/15">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center space-x-2.5">
-            <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shadow-xs">
+            <div className="w-7 h-7 rounded-lg bg-success flex items-center justify-center text-white shadow-xs">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#818CF8] font-semibold">
+              <span className="text-xs font-mono uppercase tracking-wider text-sage-light font-semibold">
                 Guided Executive Tour
               </span>
-              <div className="text-sm font-serif font-bold text-white leading-tight mt-0.5">
+              <div className="text-sm font-serif font-semibold text-white leading-tight mt-0.5">
                 {step.title}
               </div>
             </div>
           </div>
           <div className="flex items-center space-x-1.5">
-            <button
+            <button aria-label="Action button"
               onClick={() => setIsAutoPlaying(prev => !prev)}
               aria-label={isAutoPlaying ? "Pause Tour Autoplay" : "Resume Tour Autoplay"}
               className={`p-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
-                isAutoPlaying ? "bg-[#4F46E5]/30 text-[#818CF8]" : "text-white/60 hover:text-white"
+                isAutoPlaying ? "bg-success/30 text-sage-light" : "text-white/60 hover:text-white"
               }`}
               title={isAutoPlaying ? "Pause Autoplay" : "Resume Autoplay"}
             >
@@ -178,10 +178,10 @@ export default function DemoTourGuide({
         {/* Content Body */}
         <div className="space-y-3 text-xs">
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-sans px-2.5 py-1 rounded-full bg-[#4F46E5]/20 text-[#818CF8] border border-[#818CF8]/30 font-medium">
+            <span className="text-xs font-sans px-2.5 py-1 rounded-full bg-success/20 text-sage-light border border-sage-light/30 font-medium">
               {step.badge}
             </span>
-            <span className="text-[11px] text-white/50 font-mono">
+            <span className="text-xs text-white/50 font-mono">
               Stage 0{step.stage} of 05
             </span>
           </div>
@@ -191,7 +191,7 @@ export default function DemoTourGuide({
           </p>
 
           <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-[#CBD5E1] font-sans flex items-start space-x-2">
-            <span className="text-[#818CF8] shrink-0 font-bold font-mono">PRO-TIP:</span>
+            <span className="text-sage-light shrink-0 font-semibold font-mono">PRO-TIP:</span>
             <span>{step.actionNote}</span>
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function DemoTourGuide({
                 key={i}
                 className={`w-2 h-2 rounded-full transition-all ${
                   i === currentStepIdx
-                    ? "bg-[#4F46E5] w-5"
+                    ? "bg-success w-5"
                     : "bg-white/30"
                 }`}
               />
@@ -227,7 +227,7 @@ export default function DemoTourGuide({
             <button
               onClick={handleNext}
               aria-label={currentStepIdx === TOUR_STEPS.length - 1 ? "Finish tour" : "Next tour stage"}
-              className="px-4 py-1.5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium flex items-center space-x-1 cursor-pointer shadow-sm transition-all"
+              className="px-4 py-1.5 rounded-full bg-success hover:bg-[#4338CA] text-white font-medium flex items-center space-x-1 cursor-pointer shadow-sm transition-all"
             >
               <span>{currentStepIdx === TOUR_STEPS.length - 1 ? "Finish Tour" : "Next Stage"}</span>
               <ChevronRight className="w-3.5 h-3.5" />

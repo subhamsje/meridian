@@ -1128,113 +1128,113 @@ export default function LivingKnowledgeGraph({
   };
 
   return (
-    <div ref={containerRef} className="relative w-full h-full flex flex-col bg-[#F4F1E9] select-none overflow-hidden viewport-fixed">
+    <div ref={containerRef} className="relative w-full h-full flex flex-col bg-ivory select-none overflow-hidden viewport-fixed">
       {/* =========================================================================
           FLOATING TOP CONTROLS (Institutional Editorial Paper Style)
          ========================================================================= */}
       
       {/* Top-Left: Mode & Stats Indicator */}
-      <div className="absolute top-3 left-3 md:left-[244px] z-20 flex items-center space-x-2 bg-white border border-[#D6D0C3] shadow-xs px-3 py-1.5 rounded-[4px] text-xs">
-        <div className="flex items-center space-x-1.5 text-[#303633]">
-          <Network className="w-3.5 h-3.5 text-[#0F172A]" />
-          <span className="font-serif font-bold text-[#0F172A] hidden sm:inline">Living Knowledge Graph</span>
+      <div className="absolute top-3 left-3 md:left-[244px] z-20 flex items-center space-x-2 bg-white border border-stone shadow-xs px-3 py-1.5 rounded-[4px] text-xs">
+        <div className="flex items-center space-x-1.5 text-graphite">
+          <Network className="w-3.5 h-3.5 text-forest" />
+          <span className="font-serif font-semibold text-forest hidden sm:inline">Living Knowledge Graph</span>
         </div>
 
-        <div className="h-3 w-px bg-[#D6D0C3]"></div>
+        <div className="h-3 w-px bg-stone"></div>
 
         {/* Layout Switcher */}
-        <div className="flex items-center space-x-1 bg-[#F4F1E9] p-0.5 rounded-[3px] border border-[#D6D0C3] text-[10.5px]">
-          <button
+        <div className="flex items-center space-x-1 bg-ivory p-0.5 rounded-[3px] border border-stone text-xs">
+          <button aria-label="Action button"
             onClick={() => setLayoutMode("force")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "force"
-                ? "bg-[#0F172A] text-white font-medium"
-                : "text-[#79756C] hover:text-[#0F172A]"
+                ? "bg-forest text-white font-medium"
+                : "text-neutral hover:text-forest"
             }`}
           >
             Force
           </button>
-          <button
+          <button aria-label="Action button"
             onClick={() => setLayoutMode("radial")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "radial"
-                ? "bg-[#0F172A] text-white font-medium"
-                : "text-[#79756C] hover:text-[#0F172A]"
+                ? "bg-forest text-white font-medium"
+                : "text-neutral hover:text-forest"
             }`}
           >
             Radial
           </button>
-          <button
+          <button aria-label="Action button"
             onClick={() => setLayoutMode("clustered")}
             className={`px-2 py-0.5 rounded-[3px] transition-colors cursor-pointer ${
               layoutMode === "clustered"
-                ? "bg-[#0F172A] text-white font-medium"
-                : "text-[#79756C] hover:text-[#0F172A]"
+                ? "bg-forest text-white font-medium"
+                : "text-neutral hover:text-forest"
             }`}
           >
             Clusters
           </button>
         </div>
 
-        <div className="h-3 w-px bg-[#D6D0C3] hidden md:block"></div>
+        <div className="h-3 w-px bg-stone hidden md:block"></div>
 
-        <div className="text-[10px] font-mono text-[#79756C] hidden md:flex items-center space-x-2">
-          <span>NODES: <strong className="text-[#0F172A] font-sans">{rawNodes.length}</strong></span>
-          <span>LINKS: <strong className="text-[#0F172A] font-sans">{rawEdges.length}</strong></span>
-          <span>ZOOM: <strong className="text-[#A47B48] font-sans">{(camera.zoom * 100).toFixed(0)}%</strong></span>
+        <div className="text-xs font-mono text-neutral hidden md:flex items-center space-x-2">
+          <span>NODES: <strong className="text-forest font-sans">{rawNodes.length}</strong></span>
+          <span>LINKS: <strong className="text-forest font-sans">{rawEdges.length}</strong></span>
+          <span>ZOOM: <strong className="text-brass font-sans">{(camera.zoom * 100).toFixed(0)}%</strong></span>
         </div>
       </div>
 
       {/* Top-Right: Quick Action Controls */}
-      <div className="absolute top-3 right-3 z-20 flex items-center space-x-1 bg-white border border-[#D6D0C3] shadow-xs p-1 rounded-[4px]">
-        <button
+      <div className="absolute top-3 right-3 z-20 flex items-center space-x-1 bg-white border border-stone shadow-xs p-1 rounded-[4px]">
+        <button aria-label="Action button"
           onClick={() => fitToView()}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-ivory text-neutral hover:text-forest transition-colors cursor-pointer"
           title="Fit Graph to View"
         >
-          <Maximize2 className="w-3.5 h-3.5 text-[#0F172A]" />
+          <Maximize2 className="w-3.5 h-3.5 text-forest" />
         </button>
 
-        <button
+        <button aria-label="Action button"
           onClick={() => setCamera(prev => ({ ...prev, zoom: Math.min(2.4, prev.zoom * 1.15) }))}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-ivory text-neutral hover:text-forest transition-colors cursor-pointer"
           title="Zoom In"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
 
-        <button
+        <button aria-label="Action button"
           onClick={() => setCamera(prev => ({ ...prev, zoom: Math.max(0.35, prev.zoom * 0.85) }))}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-ivory text-neutral hover:text-forest transition-colors cursor-pointer"
           title="Zoom Out"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
 
-        <button
+        <button aria-label="Center Camera View"
           onClick={resetView}
-          className="p-1.5 rounded hover:bg-[#F4F1E9] text-[#79756C] hover:text-[#0F172A] transition-colors cursor-pointer"
+          className="p-1.5 rounded hover:bg-ivory text-neutral hover:text-forest transition-colors cursor-pointer"
           title="Center Camera View"
         >
           <Crosshair className="w-3.5 h-3.5" />
         </button>
 
-        <div className="h-3.5 w-px bg-[#D6D0C3] mx-0.5"></div>
+        <div className="h-3.5 w-px bg-stone mx-0.5"></div>
 
-        <button
+        <button aria-label="Action button"
           onClick={() => setIsSimulating(prev => !prev)}
           className={`p-1.5 rounded transition-colors cursor-pointer ${
-            isSimulating ? "text-[#64748B] hover:bg-[#F4F1E9]" : "text-[#79756C] hover:bg-[#F4F1E9]"
+            isSimulating ? "text-sage hover:bg-ivory" : "text-neutral hover:bg-ivory"
           }`}
           title={isSimulating ? "Pause Physics Simulation" : "Resume Physics Simulation"}
         >
           {isSimulating ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
         </button>
 
-        <button
+        <button aria-label="Action button"
           onClick={() => setShowEdgeLabels(prev => !prev)}
           className={`p-1.5 rounded transition-colors cursor-pointer ${
-            showEdgeLabels ? "text-[#A47B48] hover:bg-[#F4F1E9]" : "text-[#79756C] hover:bg-[#F4F1E9]"
+            showEdgeLabels ? "text-brass hover:bg-ivory" : "text-neutral hover:bg-ivory"
           }`}
           title={showEdgeLabels ? "Hide Edge Labels" : "Show Edge Labels"}
         >
@@ -1261,20 +1261,20 @@ export default function LivingKnowledgeGraph({
 
         {/* Selected Node Notification Chip (Non-intrusive) */}
         {selectedNode && (
-          <div className="absolute top-12 left-3 z-20 flex items-center space-x-2 bg-white border border-[#D6D0C3] shadow-xs px-2.5 py-1 rounded-[4px] text-[11px] pointer-events-none">
-            <span className="w-2 h-2 rounded-full bg-[#A47B48]"></span>
-            <span className="text-[#79756C]">Focused:</span>
-            <span className="text-[#0F172A] font-medium font-serif">{selectedNode.label}</span>
+          <div className="absolute top-12 left-3 z-20 flex items-center space-x-2 bg-white border border-stone shadow-xs px-2.5 py-1 rounded-[4px] text-xs pointer-events-none">
+            <span className="w-2 h-2 rounded-full bg-brass"></span>
+            <span className="text-neutral">Focused:</span>
+            <span className="text-forest font-medium font-serif">{selectedNode.label}</span>
           </div>
         )}
 
         {/* Bottom-Left: Refined Entity Types Legend */}
-        <div className="absolute bottom-3 left-3 z-20 bg-white border border-[#D6D0C3] shadow-sm rounded-[4px] p-2.5 max-w-xs hidden md:block select-none">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-[#0F172A] font-semibold mb-1.5 flex items-center justify-between border-b border-[#D6D0C3] pb-1">
+        <div className="absolute bottom-3 left-3 z-20 bg-white border border-stone shadow-sm rounded-[4px] p-2.5 max-w-xs hidden md:block select-none">
+          <div className="text-xs font-mono uppercase tracking-wider text-forest font-semibold mb-1.5 flex items-center justify-between border-b border-stone pb-1">
             <span>Entity Ontology</span>
-            <span className="text-[#79756C] text-[9px] font-mono">{rawNodes.length} Nodes</span>
+            <span className="text-neutral text-xs font-mono">{rawNodes.length} Nodes</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px]">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
             {Object.entries(INSTITUTIONAL_CATEGORIES).map(([key, cat]) => {
               if (key === "default") return null;
               return (
@@ -1283,7 +1283,7 @@ export default function LivingKnowledgeGraph({
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: cat.fill, border: `1px solid ${cat.border}` }}
                   />
-                  <span className="text-[#303633] truncate text-[9.5px]">{cat.label.split("(")[0].trim()}</span>
+                  <span className="text-graphite truncate text-xs">{cat.label.split("(")[0].trim()}</span>
                 </div>
               );
             })}
@@ -1291,12 +1291,12 @@ export default function LivingKnowledgeGraph({
         </div>
 
         {/* Bottom-Right: Tactical Radar Minimap */}
-        <div className="absolute bottom-3 right-3 z-20 bg-white border border-[#D6D0C3] shadow-sm rounded-[4px] p-2 hidden sm:block select-none">
-          <div className="flex items-center justify-between text-[9px] font-mono uppercase text-[#79756C] mb-1">
+        <div className="absolute bottom-3 right-3 z-20 bg-white border border-stone shadow-sm rounded-[4px] p-2 hidden sm:block select-none">
+          <div className="flex items-center justify-between text-xs font-mono uppercase text-neutral mb-1">
             <span>Spatial Radar</span>
             <span>{(camera.zoom * 100).toFixed(0)}%</span>
           </div>
-          <div className="w-28 h-20 bg-[#F4F1E9] border border-[#D6D0C3] rounded-[3px] relative overflow-hidden">
+          <div className="w-28 h-20 bg-ivory border border-stone rounded-[3px] relative overflow-hidden">
             {/* Draw miniature nodes in minimap */}
             {simNodesRef.current.map(n => {
               const mmScale = 0.08;
@@ -1308,7 +1308,7 @@ export default function LivingKnowledgeGraph({
                 <div
                   key={n.id}
                   className={`absolute rounded-full pointer-events-none ${
-                    isSel ? "w-2 h-2 bg-[#A47B48] -ml-1 -mt-1 ring-1 ring-[#0F172A]" : "w-1 h-1 bg-[#64748B] -ml-0.5 -mt-0.5"
+                    isSel ? "w-2 h-2 bg-brass -ml-1 -mt-1 ring-1 ring-forest" : "w-1 h-1 bg-sage -ml-0.5 -mt-0.5"
                   }`}
                   style={{ left: `${mx}px`, top: `${my}px` }}
                 />

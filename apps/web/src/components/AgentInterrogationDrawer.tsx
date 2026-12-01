@@ -180,20 +180,20 @@ export default function AgentInterrogationDrawer({
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-sm flex justify-end transition-opacity duration-300">
       <div 
-        className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col border-l border-[#D6D0C3] animate-in slide-in-from-right duration-300"
+        className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col border-l border-stone animate-in slide-in-from-right duration-300"
         role="dialog"
         aria-label="Agent Interrogation Drawer"
       >
         {/* Drawer Header */}
-        <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-stone bg-forest text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#A47B48] to-[#694e2b] flex items-center justify-center font-serif font-bold text-white shadow-inner shrink-0 text-base">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-brass to-[#694e2b] flex items-center justify-center font-serif font-semibold text-white shadow-inner shrink-0 text-base">
               {agent.name.charAt(0)}
             </div>
             <div className="overflow-hidden">
               <div className="flex items-center space-x-2">
-                <h2 className="font-serif font-bold text-base text-white truncate">{agent.name}</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/30 shrink-0">
+                <h2 className="font-serif font-semibold text-base text-white truncate">{agent.name}</h2>
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-sage-light border border-sage-light/30 shrink-0">
                   {Math.round((agent.confidence || 0.92) * 100)}% CONFIDENCE
                 </span>
               </div>
@@ -210,14 +210,14 @@ export default function AgentInterrogationDrawer({
         </div>
 
         {/* Tab Navigation */}
-        <div className="h-11 border-b border-[#D6D0C3] bg-[#F4F1E9] px-4 flex items-center space-x-2 shrink-0 text-xs font-mono" role="tablist" aria-label="Interrogation Drawer Tabs">
+        <div className="h-11 border-b border-stone bg-ivory px-4 flex items-center space-x-2 shrink-0 text-xs font-mono" role="tablist" aria-label="Interrogation Drawer Tabs">
           <button
             role="tab"
             aria-selected={activeTab === "ask"}
             aria-label="Interrogate agent tab"
             onClick={() => setActiveTab("ask")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
-              activeTab === "ask" ? "bg-[#0F172A] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#0F172A]"
+              activeTab === "ask" ? "bg-forest text-white font-medium shadow-xs" : "text-neutral hover:text-forest"
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export default function AgentInterrogationDrawer({
             aria-label={`Evidence Vault tab with ${filteredEvidence.length} items`}
             onClick={() => setActiveTab("evidence")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
-              activeTab === "evidence" ? "bg-[#0F172A] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#0F172A]"
+              activeTab === "evidence" ? "bg-forest text-white font-medium shadow-xs" : "text-neutral hover:text-forest"
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -241,7 +241,7 @@ export default function AgentInterrogationDrawer({
             aria-label={`Claims and Challenges tab with ${agentClaims.length} items`}
             onClick={() => setActiveTab("claims")}
             className={`px-3 py-1.5 rounded transition-all flex items-center space-x-1.5 cursor-pointer ${
-              activeTab === "claims" ? "bg-[#0F172A] text-white font-medium shadow-xs" : "text-[#79756C] hover:text-[#0F172A]"
+              activeTab === "claims" ? "bg-forest text-white font-medium shadow-xs" : "text-neutral hover:text-forest"
             }`}
           >
             <Scale className="w-3.5 h-3.5" />
@@ -251,20 +251,20 @@ export default function AgentInterrogationDrawer({
 
         {/* Tab 1: Interrogate / Multi-Turn Chat */}
         {activeTab === "ask" && (
-          <div className="flex-1 flex flex-col min-h-0 bg-[#F4F1E9]/40">
+          <div className="flex-1 flex flex-col min-h-0 bg-ivory/40">
             {/* Quick Suggest Question Chips */}
-            <div className="p-3 bg-white border-b border-[#D6D0C3] shrink-0 space-y-1.5">
-              <div className="text-[10px] font-mono text-[#79756C] uppercase font-semibold flex items-center space-x-1">
-                <Sparkles className="w-3 h-3 text-[#A47B48]" />
+            <div className="p-3 bg-white border-b border-stone shrink-0 space-y-1.5">
+              <div className="text-xs font-mono text-neutral uppercase font-semibold flex items-center space-x-1">
+                <Sparkles className="w-3 h-3 text-brass" />
                 <span>Suggested Analytical Questions:</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {quickQuestions.map((q, idx) => (
-                  <button
+                  <button aria-label="Action button"
                     key={idx}
                     onClick={() => handleSendMessage(q)}
                     disabled={loading}
-                    className="text-[11px] px-2.5 py-1 rounded bg-[#F4F1E9] hover:bg-[#EAE5D9] text-[#0F172A] border border-[#D6D0C3] text-left transition-colors cursor-pointer disabled:opacity-50"
+                    className="text-xs px-2.5 py-1 rounded bg-ivory hover:bg-[#EAE5D9] text-forest border border-stone text-left transition-colors cursor-pointer disabled:opacity-50"
                   >
                     "{q}"
                   </button>
@@ -281,17 +281,17 @@ export default function AgentInterrogationDrawer({
                 >
                   <div className={`max-w-[88%] p-3.5 rounded-lg text-xs leading-relaxed ${
                     m.sender === "user" 
-                      ? "bg-[#0F172A] text-white shadow-sm" 
-                      : "bg-white text-[#303633] border border-[#D6D0C3] shadow-xs"
+                      ? "bg-forest text-white shadow-sm" 
+                      : "bg-white text-graphite border border-stone shadow-xs"
                   }`}>
                     <div className="font-serif leading-relaxed">{m.text}</div>
 
                     {m.evidenceTags && m.evidenceTags.length > 0 && (
-                      <div className="mt-2.5 pt-2 border-t border-[#D6D0C3]/40 flex flex-wrap gap-1">
+                      <div className="mt-2.5 pt-2 border-t border-stone/40 flex flex-wrap gap-1">
                         {m.evidenceTags.map((tag, tIdx) => (
                           <span 
                             key={tIdx}
-                            className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] text-[9.5px] font-mono border border-[#D6D0C3]"
+                            className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-ivory text-success text-xs font-mono border border-stone"
                           >
                             <ShieldCheck className="w-2.5 h-2.5" />
                             <span>{tag}</span>
@@ -300,12 +300,12 @@ export default function AgentInterrogationDrawer({
                       </div>
                     )}
                   </div>
-                  <span className="text-[9px] font-mono text-[#79756C] mt-1 px-1">{m.time}</span>
+                  <span className="text-xs font-mono text-neutral mt-1 px-1">{m.time}</span>
                 </div>
               ))}
               {loading && (
-                <div className="flex items-center space-x-2 text-xs font-mono text-[#79756C] p-2 bg-white rounded border border-[#D6D0C3] w-fit shadow-xs">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#A47B48]" />
+                <div className="flex items-center space-x-2 text-xs font-mono text-neutral p-2 bg-white rounded border border-stone w-fit shadow-xs">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-brass" />
                   <span>Grounding against primary filings & SEC XBRL facts...</span>
                 </div>
               )}
@@ -314,20 +314,20 @@ export default function AgentInterrogationDrawer({
             {/* Input Bar */}
             <form 
               onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
-              className="p-3 bg-white border-t border-[#D6D0C3] flex items-center space-x-2 shrink-0"
+              className="p-3 bg-white border-t border-stone flex items-center space-x-2 shrink-0"
             >
               <input
                 type="text"
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
                 placeholder={`Ask ${agent.name} about evidence, models, or risks...`}
-                className="flex-1 px-3 py-2 rounded bg-[#F4F1E9] border border-[#D6D0C3] text-xs text-[#0F172A] focus:outline-none focus:border-[#0F172A] placeholder-[#79756C]"
+                className="flex-1 px-3 py-2 rounded bg-ivory border border-stone text-xs text-forest focus:outline-none focus:border-forest placeholder-[#79756C]"
               />
               <button
                 type="submit"
                 disabled={loading || !inputPrompt.trim()}
                 aria-label="Send analytical query to agent"
-                className="px-3.5 py-2 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-xs flex items-center space-x-1 cursor-pointer transition-all disabled:opacity-50"
+                className="px-3.5 py-2 rounded bg-forest hover:bg-[#1E293B] text-white font-medium text-xs flex items-center space-x-1 cursor-pointer transition-all disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Ask</span>
@@ -339,34 +339,34 @@ export default function AgentInterrogationDrawer({
         {/* Tab 2: Evidence Vault */}
         {activeTab === "evidence" && (
           <div className="flex-1 flex flex-col min-h-0 bg-white">
-            <div className="p-3 border-b border-[#D6D0C3] bg-[#F4F1E9] flex items-center justify-between gap-2 shrink-0">
+            <div className="p-3 border-b border-stone bg-ivory flex items-center justify-between gap-2 shrink-0">
               <input
                 type="text"
                 value={evidenceFilter}
                 onChange={(e) => setEvidenceFilter(e.target.value)}
                 placeholder="Search raw passages or SHA-256..."
-                className="flex-1 px-2.5 py-1 rounded bg-white border border-[#D6D0C3] text-xs text-[#0F172A] focus:outline-none"
+                className="flex-1 px-2.5 py-1 rounded bg-white border border-stone text-xs text-forest focus:outline-none"
               />
-              <span className="text-[10px] font-mono text-[#79756C] px-2 py-1 rounded bg-white border border-[#D6D0C3]">
+              <span className="text-xs font-mono text-neutral px-2 py-1 rounded bg-white border border-stone">
                 {filteredEvidence.length} Sources
               </span>
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {filteredEvidence.map((ev, idx) => (
-                <div key={idx} className="p-3.5 rounded-lg bg-[#F4F1E9]/60 border border-[#D6D0C3] space-y-2 text-xs">
+                <div key={idx} className="p-3.5 rounded-lg bg-ivory/60 border border-stone space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-serif font-bold text-[#0F172A] leading-snug">{ev.title || "Primary SEC Ingestion"}</h4>
-                    <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-[#4F46E5] border border-[#4F46E5]/30 font-semibold shrink-0">
+                    <h4 className="font-serif font-semibold text-forest leading-snug">{ev.title || "Primary SEC Ingestion"}</h4>
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-50 text-success border border-success/30 font-semibold shrink-0">
                       {Math.round((ev.confidence || 0.98) * 100)}% RELIABLE
                     </span>
                   </div>
                   <p className="font-serif text-[#555046] text-[11.5px] leading-relaxed">
                     "{ev.snippet || ev.content || "Filing disclosure registered in authoritative evidence store."}"
                   </p>
-                  <div className="pt-2 border-t border-[#D6D0C3]/60 flex items-center justify-between text-[10px] font-mono text-[#79756C]">
+                  <div className="pt-2 border-t border-stone/60 flex items-center justify-between text-xs font-mono text-neutral">
                     <div className="flex items-center space-x-1 truncate max-w-[280px]" title={ev.sha256}>
-                      <ShieldCheck className="w-3 h-3 text-[#4F46E5]" />
+                      <ShieldCheck className="w-3 h-3 text-success" />
                       <span className="truncate">SHA: {ev.sha256 || "a1b2c3d4e5f67890..."}</span>
                     </div>
                     {ev.source_url && (
@@ -374,7 +374,7 @@ export default function AgentInterrogationDrawer({
                         href={ev.source_url} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[#A47B48] hover:underline flex items-center space-x-0.5 shrink-0"
+                        className="text-brass hover:underline flex items-center space-x-0.5 shrink-0"
                       >
                         <span>View Source</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -389,30 +389,30 @@ export default function AgentInterrogationDrawer({
 
         {/* Tab 3: Claims & Challenges */}
         {activeTab === "claims" && (
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F1E9]/30">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-ivory/30">
             {agentClaims.length === 0 ? (
-              <div className="p-8 text-center text-[#79756C] font-mono text-xs">
+              <div className="p-8 text-center text-neutral font-mono text-xs">
                 No active claims directly asserted by {agent.name} in this session.
               </div>
             ) : (
               agentClaims.map((claim, cIdx) => (
-                <div key={cIdx} className="p-4 rounded-lg bg-white border border-[#D6D0C3] shadow-xs space-y-2.5 text-xs">
+                <div key={cIdx} className="p-4 rounded-lg bg-white border border-stone shadow-xs space-y-2.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-[#F4F1E9] text-[#0F172A] font-semibold border border-[#D6D0C3]">
+                    <span className="font-mono text-xs uppercase px-2 py-0.5 rounded bg-ivory text-forest font-semibold border border-stone">
                       CLAIM {claim.id?.slice(-4) || `0${cIdx + 1}`}
                     </span>
-                    <span className={`text-[10px] font-mono font-semibold uppercase ${
-                      claim.verdict === "supported" ? "text-[#4F46E5]" : "text-[#94671A]"
+                    <span className={`text-xs font-mono font-semibold uppercase ${
+                      claim.verdict === "supported" ? "text-success" : "text-warning"
                     }`}>
                       Verdict: {claim.verdict || "SUPPORTED"}
                     </span>
                   </div>
-                  <p className="font-serif text-[#0F172A] text-xs leading-relaxed font-medium">
+                  <p className="font-serif text-forest text-xs leading-relaxed font-medium">
                     "{claim.statement || claim.claim_text}"
                   </p>
-                  <div className="pt-2 border-t border-[#D6D0C3] flex items-center justify-between text-[10px] font-mono text-[#79756C]">
+                  <div className="pt-2 border-t border-stone flex items-center justify-between text-xs font-mono text-neutral">
                     <span>Confidence: {Math.round((claim.confidence || 0.9) * 100)}%</span>
-                    <span className="text-[#4F46E5] font-semibold">STATUS: ADJUDICATED</span>
+                    <span className="text-success font-semibold">STATUS: ADJUDICATED</span>
                   </div>
                 </div>
               ))

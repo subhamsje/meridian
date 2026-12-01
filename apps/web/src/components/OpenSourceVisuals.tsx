@@ -44,7 +44,7 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-[8px] border border-[#D6D0C3] bg-white transition-all duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-[8px] border border-stone bg-white transition-all duration-300 ${className}`}
       {...props}
     >
       {/* Background Spotlight Radial Gradient */}
@@ -146,15 +146,15 @@ export function AnimatedGradientBadge({
 }: AnimatedGradientBadgeProps) {
   const colorMap = {
     amber: "from-amber-500/40 via-yellow-400/20 to-amber-600/40 text-amber-200 border-amber-400/30",
-    indigo: "from-[#4F46E5]/40 via-indigo-400/20 to-[#4338CA]/40 text-[#C7D2FE] border-[#818CF8]/30",
+    indigo: "from-success/40 via-indigo-400/20 to-[#4338CA]/40 text-[#C7D2FE] border-sage-light/30",
     rose: "from-rose-500/40 via-pink-400/20 to-rose-600/40 text-rose-200 border-rose-400/30",
-    forest: "from-[#0F172A]/40 via-[#0F172A] to-[#0F172A]/40 text-[#F4F1E9] border-[#818CF8]/30"
+    forest: "from-forest/40 via-forest to-forest/40 text-ivory border-sage-light/30"
   };
 
   return (
-    <div className={`relative inline-flex overflow-hidden rounded-full p-[1px] ${className}`}>
+    <div className={`relative inline-flex overflow-hidden rounded-full p-px ${className}`}>
       <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#B58A4F_0%,#0F172A_50%,#B58A4F_100%)]" />
-      <span className={`inline-flex h-full w-full cursor-default items-center justify-center rounded-full bg-[#0F172A]/90 px-2.5 py-0.5 text-[10px] font-mono backdrop-blur-md ${colorMap[variant]}`}>
+      <span className={`inline-flex h-full w-full cursor-default items-center justify-center rounded-full bg-forest/90 px-2.5 py-0.5 text-xs font-mono backdrop-blur-md ${colorMap[variant]}`}>
         {children}
       </span>
     </div>

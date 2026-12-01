@@ -165,27 +165,27 @@ export default function AnimatedRelationshipGraph() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
   return (
-    <div className="w-full bg-[#F4F1E9] border border-[#D6D0C3] rounded-[4px] p-6 shadow-sm overflow-hidden my-8">
+    <div className="w-full bg-ivory border border-stone rounded-[4px] p-6 shadow-sm overflow-hidden my-8">
       {/* Header Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#D6D0C3] gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
-            <span className="text-[11px] font-mono uppercase text-[#A47B48] font-semibold tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+            <span className="text-xs font-mono uppercase text-brass font-semibold tracking-wider">
               Autonomous Intelligence Topology
             </span>
           </div>
-          <h3 className="font-serif font-bold text-[#0F172A] text-lg">
+          <h3 className="font-serif font-semibold text-forest text-base">
             How MERIDIAN Transforms Raw Disclosures into Adjudicated Conviction
           </h3>
         </div>
-        <div className="text-[10px] font-mono text-[#79756C] bg-white px-2.5 py-1 rounded border border-[#D6D0C3] shrink-0">
+        <div className="text-xs font-mono text-neutral bg-white px-2.5 py-1 rounded border border-stone shrink-0">
           Interactive Flow · Click or Hover Any Entity
         </div>
       </div>
 
       {/* Main SVG Animated Graph */}
-      <div className="relative w-full min-h-[480px] sm:min-h-[520px] bg-white/60 rounded-[3px] border border-[#D6D0C3]/60 mt-4 overflow-hidden flex flex-col justify-between">
+      <div className="relative w-full min-h-[480px] sm:min-h-[520px] bg-white/60 rounded-[3px] border border-stone/60 mt-4 overflow-hidden flex flex-col justify-between">
         {/* Subtle Background Coordinate Grid */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20">
           <defs>
@@ -288,8 +288,8 @@ export default function AnimatedRelationshipGraph() {
                 <text
                   y={isSubject ? 50 : 36}
                   textAnchor="middle"
-                  className={`text-[10px] font-mono font-medium ${
-                    isSelected ? "font-bold fill-[#0F172A]" : "fill-[#5C5850]"
+                  className={`text-xs font-mono font-medium ${
+                    isSelected ? "font-semibold fill-forest" : "fill-[#5C5850]"
                   }`}
                 >
                   {node.label}
@@ -301,7 +301,7 @@ export default function AnimatedRelationshipGraph() {
         </div>
 
         {/* Selected Entity Context Pill (Progressive Inspection) */}
-        <div className="mx-3 mb-3 bg-white/95 backdrop-blur-xs border border-[#D6D0C3] rounded p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs relative z-10">
+        <div className="mx-3 mb-3 bg-white/95 backdrop-blur-xs border border-stone rounded p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs relative z-10">
           <div className="flex items-start sm:items-center space-x-3">
             <div 
               className="w-7 h-7 rounded flex items-center justify-center shrink-0 border"
@@ -311,44 +311,44 @@ export default function AnimatedRelationshipGraph() {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="font-serif font-bold text-[#0F172A]">{selectedNode.label}</span>
+                <span className="font-serif font-semibold text-forest">{selectedNode.label}</span>
                 {selectedNode.inrValuation && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0F172A] text-[#F4F1E9]">
+                  <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-forest text-ivory">
                     Valuation: {selectedNode.inrValuation}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-[#5C5850] mt-0.5">
+              <p className="text-xs text-[#5C5850] mt-0.5">
                 {selectedNode.details}
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-2 font-mono text-[10px] text-[#79756C] shrink-0">
+          <div className="flex items-center space-x-2 font-mono text-xs text-neutral shrink-0">
             <span>Flow: Primary Evidence → Adversarial Red-Team → Adjudicated Memo</span>
           </div>
         </div>
       </div>
 
       {/* 5-Step Pipeline Legend Bar */}
-      <div className="mt-4 pt-3 border-t border-[#D6D0C3] grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono text-[#5C5850]">
+      <div className="mt-4 pt-3 border-t border-stone grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-mono text-[#5C5850]">
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-forest"></span>
           <span>1. Ingest Filings</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-sage"></span>
           <span>2. Specialist Research</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#A47B48]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-brass"></span>
           <span>3. Claim Formation</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#8B2834]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-error"></span>
           <span>4. Adversarial Debate</span>
         </div>
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-success"></span>
           <span>5. Final Dossier</span>
         </div>
       </div>

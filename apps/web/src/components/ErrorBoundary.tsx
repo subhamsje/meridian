@@ -38,12 +38,12 @@ export default class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 bg-[#F4F1E9]/80 border border-[#D6D0C3] rounded-lg text-center space-y-3">
-          <div className="w-10 h-10 rounded-full bg-[#8B2834]/10 text-[#8B2834] flex items-center justify-center">
+        <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 bg-ivory/80 border border-stone rounded-lg text-center space-y-3">
+          <div className="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center">
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="space-y-1 max-w-md">
-            <h4 className="font-serif font-bold text-sm text-[#0F172A]">
+            <h4 className="font-serif font-semibold text-sm text-forest">
               {this.props.fallbackTitle || "Visualization Error"}
             </h4>
             <p className="text-xs text-[#5C5850] leading-relaxed">
@@ -53,7 +53,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.handleReset}
-            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium transition-colors shadow-xs"
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-forest hover:bg-[#1E293B] text-white text-xs font-medium transition-colors shadow-xs"
             aria-label="Reload and retry visualization component"
           >
             <RefreshCw className="w-3.5 h-3.5" />

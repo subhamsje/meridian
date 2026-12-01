@@ -60,7 +60,7 @@ export default function ExportActionMenu({
 
   return (
     <div className="relative inline-block text-left">
-      <button
+      <button aria-label="Action button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Export dossier formats"
         aria-expanded={isOpen}
@@ -77,14 +77,14 @@ export default function ExportActionMenu({
             Enterprise Export Formats
           </div>
 
-          <button
+          <button aria-label="Action button"
             onClick={() => handleDownload("xlsx")}
             disabled={downloading !== null}
             aria-label="Export Financial Model in Excel XLSX format"
             className="w-full text-left px-3 py-2 hover:bg-zinc-900 flex items-center justify-between transition"
           >
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-4 h-4 text-[#818CF8]" />
+              <FileSpreadsheet className="w-4 h-4 text-sage-light" />
               <div>
                 <div className="font-medium">Financial Model (.xlsx)</div>
                 <div className="text-xs text-zinc-500">6-Tab Model with Live Formulas</div>
@@ -93,7 +93,7 @@ export default function ExportActionMenu({
             {downloading === "xlsx" && <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-400" />}
           </button>
 
-          <button
+          <button aria-label="Action button"
             onClick={() => handleDownload("json")}
             disabled={downloading !== null}
             aria-label="Export Cryptographic Ledger in JSON format"
@@ -109,7 +109,7 @@ export default function ExportActionMenu({
             {downloading === "json" && <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-400" />}
           </button>
 
-          <button
+          <button aria-label="Action button"
             onClick={() => handleDownload("csv")}
             disabled={downloading !== null}
             aria-label="Export Tabular Data in CSV format"
@@ -125,7 +125,7 @@ export default function ExportActionMenu({
             {downloading === "csv" && <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-400" />}
           </button>
 
-          <button
+          <button aria-label="Action button"
             onClick={() => handleDownload("jsonld")}
             disabled={downloading !== null}
             aria-label="Export Semantic Graph in JSON-LD format"

@@ -136,17 +136,17 @@ export default function FinancialMarginTrendChart({
   }, [years, revenuesBillion, grossMarginsPct, fcfMarginsPct]);
 
   return (
-    <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#D6D0C3] shadow-xs">
-      <div className="flex items-center justify-between mb-3 border-b border-[#D6D0C3] pb-2.5">
+    <div className="p-4 sm:p-5 rounded-xl bg-white border border-stone shadow-xs">
+      <div className="flex items-center justify-between mb-3 border-b border-stone pb-2.5">
         <div>
-          <span className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
+          <span className="text-xs font-mono uppercase text-brass font-semibold">
             Deterministic Financial Time-Series
           </span>
-          <h3 className="text-sm font-serif font-bold text-[#0F172A] mt-0.5">
+          <h3 className="text-sm font-serif font-semibold text-forest mt-0.5">
             Multi-Year Revenue Velocity & Structural Margin Expansion
           </h3>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F1E9] text-[#4F46E5] border border-[#D6D0C3] font-semibold">
+        <span className="text-xs font-mono px-2 py-0.5 rounded bg-ivory text-success border border-stone font-semibold">
           GAAP DUAL-AXIS TREND
         </span>
       </div>

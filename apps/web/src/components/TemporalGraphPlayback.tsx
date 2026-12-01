@@ -147,7 +147,7 @@ export default function TemporalGraphPlayback({
         <div>
           <div className="flex items-center gap-2">
             <Clock className="w-5 h-5 text-indigo-400" />
-            <h3 className="text-lg font-semibold tracking-tight text-white">Temporal Knowledge Graph & Timeline Playback</h3>
+            <h3 className="text-base font-semibold tracking-tight text-white">Temporal Knowledge Graph & Timeline Playback</h3>
           </div>
           <p className="text-xs text-zinc-400 mt-1">
             Historical relationship dynamics, contract entrances, and terminations for <span className="text-zinc-200 font-medium">{companyName}</span>.
@@ -156,14 +156,14 @@ export default function TemporalGraphPlayback({
 
         {/* Playback Button Group */}
         <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-700/60 p-1.5 rounded-lg">
-          <button
+          <button aria-label="Action button"
             onClick={() => setIsPlaying(!isPlaying)}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium transition"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             {isPlaying ? "Pause" : "Play Timeline"}
           </button>
-          <button
+          <button aria-label="Action button"
             onClick={() => {
               setIsPlaying(false);
               setSelectedYear(availableYears[0]);
@@ -186,7 +186,7 @@ export default function TemporalGraphPlayback({
         </div>
         <div className="flex items-center gap-2">
           {availableYears.map((yr) => (
-            <button
+            <button aria-label="Action button"
               key={yr}
               onClick={() => {
                 setIsPlaying(false);
@@ -208,7 +208,7 @@ export default function TemporalGraphPlayback({
       <div className="flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-1.5 bg-zinc-900 p-1 rounded-lg border border-zinc-800">
           {["all", "supplier", "customer", "partner"].map((cat) => (
-            <button
+            <button aria-label="Action button"
               key={cat}
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1 rounded text-xs capitalize transition ${
@@ -247,19 +247,19 @@ export default function TemporalGraphPlayback({
                   <div className="font-medium text-sm text-zinc-100 flex items-center gap-1.5">
                     {rel.target_entity_name}
                     {rel.target_entity_ticker && (
-                      <span className="text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">
+                      <span className="text-xs bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">
                         {rel.target_entity_ticker}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-indigo-400 capitalize flex items-center gap-1 mt-0.5">
+                  <div className="text-xs text-indigo-400 capitalize flex items-center gap-1 mt-0.5">
                     <span>{rel.target_entity_category}</span>
                     <span className="text-zinc-600">•</span>
                     <span>{rel.relationship_type.replace(/_/g, " ")}</span>
                   </div>
                 </div>
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded font-medium uppercase border ${
+                  className={`text-xs px-2 py-0.5 rounded font-medium uppercase border ${
                     rel.materiality === "critical"
                       ? "bg-rose-950/60 text-rose-400 border-rose-800/40"
                       : "bg-amber-950/60 text-amber-400 border-amber-800/40"
@@ -273,7 +273,7 @@ export default function TemporalGraphPlayback({
                 {rel.description}
               </p>
 
-              <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1 border-t border-zinc-800/60">
+              <div className="flex items-center justify-between text-xs text-zinc-500 pt-1 border-t border-zinc-800/60">
                 <div className="flex items-center gap-1">
                   <span>Tenure:</span>
                   <span className="text-zinc-400">
@@ -281,8 +281,8 @@ export default function TemporalGraphPlayback({
                   </span>
                 </div>
                 <span
-                  className={`px-1.5 py-0.2 rounded text-[10px] ${
-                    rel.historical_status === "active" ? "text-[#818CF8]" : "text-zinc-500 line-through"
+                  className={`px-1.5 py-0.2 rounded text-xs ${
+                    rel.historical_status === "active" ? "text-sage-light" : "text-zinc-500 line-through"
                   }`}
                 >
                   {rel.historical_status}

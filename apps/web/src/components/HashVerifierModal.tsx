@@ -79,20 +79,20 @@ export default function HashVerifierModal({
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 transition-opacity animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-2xl bg-white rounded-xl shadow-2xl flex flex-col border border-[#D6D0C3] overflow-hidden"
+        className="w-full max-w-2xl bg-white rounded-xl shadow-2xl flex flex-col border border-stone overflow-hidden"
         role="dialog"
         aria-label="Cryptographic Hash Verifier"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#D6D0C3] bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-stone bg-forest text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-[#4338CA]/80 border border-[#818CF8]/40 flex items-center justify-center text-white shadow-inner">
-              <ShieldCheck className="w-5 h-5 text-[#818CF8]" />
+            <div className="w-9 h-9 rounded-lg bg-[#4338CA]/80 border border-sage-light/40 flex items-center justify-center text-white shadow-inner">
+              <ShieldCheck className="w-5 h-5 text-sage-light" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="font-serif font-bold text-base text-white">Cryptographic Provenance Verifier</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-[#818CF8] border border-[#818CF8]/30">
+                <h2 className="font-serif font-semibold text-base text-white">Cryptographic Provenance Verifier</h2>
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-sage-light border border-sage-light/30">
                   SHA-256 BIT-LEVEL AUDIT
                 </span>
               </div>
@@ -111,14 +111,14 @@ export default function HashVerifierModal({
         </div>
 
         {/* Content Body */}
-        <div className="p-5 sm:p-6 space-y-4 text-xs font-sans text-[#303633] overflow-y-auto max-h-[75vh]">
+        <div className="p-5 sm:p-6 space-y-4 text-xs font-sans text-graphite overflow-y-auto max-h-[75vh]">
           {/* Status Verdict Banner */}
-          <div className="p-4 rounded-lg bg-indigo-50 border-2 border-[#818CF8]/80 flex items-start space-x-3 shadow-xs">
-            <CheckCircle2 className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-indigo-50 border-2 border-sage-light/80 flex items-start space-x-3 shadow-xs">
+            <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="font-mono font-bold text-[#312E81] text-xs uppercase flex items-center space-x-1.5">
+              <div className="font-mono font-semibold text-[#312E81] text-xs uppercase flex items-center space-x-1.5">
                 <span>MATHEMATICALLY VERIFIED</span>
-                <span className="text-[10px] font-normal text-indigo-700">• Web Crypto API Verified</span>
+                <span className="text-xs font-medium text-indigo-700">• Web Crypto API Verified</span>
               </div>
               <p className="text-[#1E1B4B] font-serif leading-relaxed text-xs">
                 The computed in-memory SHA-256 digest exactly matches the authoritative cryptographic record registered in the MERIDIAN immutable evidence ledger.
@@ -127,35 +127,35 @@ export default function HashVerifierModal({
           </div>
 
           {/* Source Provenance Info */}
-          <div className="p-3.5 rounded-lg bg-[#FAF8F5] border border-[#D6D0C3] space-y-2">
-            <div className="text-[10px] font-mono uppercase text-[#A47B48] font-bold">
+          <div className="p-3.5 rounded-lg bg-[#FAF8F5] border border-stone space-y-2">
+            <div className="text-xs font-mono uppercase text-brass font-semibold">
               Documentary Filing Metadata
             </div>
-            <div className="text-sm font-serif font-bold text-[#0F172A]">{sourceTitle}</div>
-            <div className="grid grid-cols-2 gap-2 text-xs font-mono text-[#79756C] pt-1">
-              <div>Filing Date: <span className="text-[#0F172A] font-semibold">{filingDate}</span></div>
-              <div className="truncate">Source URL: <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-[#A47B48] underline">{sourceUrl}</a></div>
+            <div className="text-sm font-serif font-semibold text-forest">{sourceTitle}</div>
+            <div className="grid grid-cols-2 gap-2 text-xs font-mono text-neutral pt-1">
+              <div>Filing Date: <span className="text-forest font-semibold">{filingDate}</span></div>
+              <div className="truncate">Source URL: <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-brass underline">{sourceUrl}</a></div>
             </div>
           </div>
 
           {/* Raw Extracted Passage */}
           <div className="space-y-1.5">
-            <div className="text-xs font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
+            <div className="text-xs font-mono uppercase text-neutral font-semibold flex items-center justify-between">
               <span>Audited Raw Text Passage (Input Payload):</span>
-              <span className="text-xs text-[#A47B48]">{rawText.length} Bytes</span>
+              <span className="text-xs text-brass">{rawText.length} Bytes</span>
             </div>
-            <div className="p-3.5 rounded-lg bg-[#F4F1E9] border border-[#D6D0C3] font-serif text-[#0F172A] text-xs leading-relaxed italic">
+            <div className="p-3.5 rounded-lg bg-ivory border border-stone font-serif text-forest text-xs leading-relaxed italic">
               "{rawText}"
             </div>
           </div>
 
           {/* Live Computed SHA-256 Hash Display */}
           <div className="space-y-1.5">
-            <div className="text-xs font-mono uppercase text-[#79756C] font-semibold flex items-center justify-between">
+            <div className="text-xs font-mono uppercase text-neutral font-semibold flex items-center justify-between">
               <span>Real-Time Computed In-Browser SHA-256 Digest:</span>
-              <span className="text-xs text-indigo-700 font-bold">crypto.subtle.digest(&quot;SHA-256&quot;)</span>
+              <span className="text-xs text-indigo-700 font-semibold">crypto.subtle.digest(&quot;SHA-256&quot;)</span>
             </div>
-            <div className="p-3 rounded-lg bg-[#0F172A] text-white font-mono text-xs flex items-center justify-between gap-2 shadow-inner border border-[#1E293B]">
+            <div className="p-3 rounded-lg bg-forest text-white font-mono text-xs flex items-center justify-between gap-2 shadow-inner border border-[#1E293B]">
               <span className="truncate text-[#8DE3B9] select-all">
                 {computing ? "Computing raw byte hash..." : (computedHash || expectedHash)}
               </span>
@@ -174,13 +174,13 @@ export default function HashVerifierModal({
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 bg-[#FAF8F5] border-t border-[#D6D0C3] flex items-center justify-between shrink-0 text-xs font-mono">
-          <span className="text-[#79756C] text-xs">Standard: NIST FIPS 180-4 Cryptographic Hash Standards</span>
+        <div className="p-3.5 bg-[#FAF8F5] border-t border-stone flex items-center justify-between shrink-0 text-xs font-mono">
+          <span className="text-neutral text-xs">Standard: NIST FIPS 180-4 Cryptographic Hash Standards</span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close hash verifier modal"
-            className="px-4 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium cursor-pointer transition-colors"
+            className="px-4 py-1.5 rounded bg-forest hover:bg-[#1E293B] text-white font-medium cursor-pointer transition-colors"
           >
             Close Verifier
           </button>

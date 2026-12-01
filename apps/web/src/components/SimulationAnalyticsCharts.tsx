@@ -94,40 +94,40 @@ export function SimulationAnalyticsCharts({
     <div className="space-y-4">
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
-          <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Consensus Index</div>
-          <div className="text-xl font-serif font-bold text-[#0F172A] mt-1 tabular-nums">{consensusIndex}%</div>
-          <div className="text-[10px] text-[#79756C] mt-0.5">Calibrated Epistemic Agreement</div>
+        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+          <div className="text-xs font-mono text-neutral uppercase tracking-wider">Consensus Index</div>
+          <div className="text-xl font-serif font-semibold text-forest mt-1 tabular-nums">{consensusIndex}%</div>
+          <div className="text-xs text-neutral mt-0.5">Calibrated Epistemic Agreement</div>
         </div>
-        <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
-          <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Active Specialists</div>
-          <div className="text-xl font-serif font-bold text-[#64748B] mt-1 tabular-nums">{confidenceSeries.length}</div>
-          <div className="text-[10px] text-[#79756C] mt-0.5">Multi-perspective debate</div>
+        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+          <div className="text-xs font-mono text-neutral uppercase tracking-wider">Active Specialists</div>
+          <div className="text-xl font-serif font-semibold text-sage mt-1 tabular-nums">{confidenceSeries.length}</div>
+          <div className="text-xs text-neutral mt-0.5">Multi-perspective debate</div>
         </div>
-        <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
-          <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Tokens Consumed</div>
-          <div className="text-xl font-serif font-bold text-[#303633] mt-1 tabular-nums">{totalTokens.toLocaleString()}</div>
-          <div className="text-[10px] text-[#79756C] mt-0.5">Input & reasoning budget</div>
+        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+          <div className="text-xs font-mono text-neutral uppercase tracking-wider">Tokens Consumed</div>
+          <div className="text-xl font-serif font-semibold text-graphite mt-1 tabular-nums">{totalTokens.toLocaleString()}</div>
+          <div className="text-xs text-neutral mt-0.5">Input & reasoning budget</div>
         </div>
-        <div className="p-3.5 rounded bg-white border border-[#D6D0C3] shadow-xs">
-          <div className="text-[10px] font-mono text-[#79756C] uppercase tracking-wider">Estimated Compute Cost</div>
-          <div className="text-xl font-serif font-bold text-[#A47B48] mt-1 tabular-nums">${totalCostUsd.toFixed(4)}</div>
-          <div className="text-[10px] text-[#79756C] mt-0.5">LiteLLM accounted USD</div>
+        <div className="p-3.5 rounded bg-white border border-stone shadow-xs">
+          <div className="text-xs font-mono text-neutral uppercase tracking-wider">Estimated Compute Cost</div>
+          <div className="text-xl font-serif font-semibold text-brass mt-1 tabular-nums">${totalCostUsd.toFixed(4)}</div>
+          <div className="text-xs text-neutral mt-0.5">LiteLLM accounted USD</div>
         </div>
       </div>
 
       {/* Main Trajectory Chart */}
-      <div className="p-4 rounded bg-white border border-[#D6D0C3] shadow-xs">
-        <div className="flex items-center justify-between mb-3 border-b border-[#D6D0C3] pb-2.5">
+      <div className="p-4 rounded bg-white border border-stone shadow-xs">
+        <div className="flex items-center justify-between mb-3 border-b border-stone pb-2.5">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] font-mono">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-forest font-mono">
               Epistemic Confidence Trajectories Across Rounds
             </h3>
-            <p className="text-[11px] text-[#79756C] mt-0.5">
+            <p className="text-xs text-neutral mt-0.5">
               Tracks how specialist confidence drifts through cross-examination, evidence retrieval, and consensus revisions.
             </p>
           </div>
-          <span className="text-[10px] font-mono text-[#0F172A] bg-[#E8E3D7] px-2 py-0.5 rounded border border-[#D6D0C3]">
+          <span className="text-xs font-mono text-forest bg-stone-light px-2 py-0.5 rounded border border-stone">
             6 Debate Rounds
           </span>
         </div>
