@@ -1122,6 +1122,14 @@ export default function WorkspaceApp() {
       {/* UNIFIED FULL-WIDTH TOPBAR (Matches Landing & Demo) */}
       <header className="h-20 shrink-0 bg-[#FBF9F4] border-b border-[#EAE6DE] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 z-40">
         <div className="flex items-center space-x-3 shrink-0">
+          <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
+            <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
+              M
+            </div>
+            <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
+              Meridian<span className="text-[#4F46E5]">.</span>
+            </span>
+          </Link>
           <button
             onClick={() => setMobileSidebarOpen(true)}
             className="lg:hidden p-2 rounded-full text-[#6B726F] hover:text-[#111815] bg-white border border-[#EAE6DE] transition-colors cursor-pointer shrink-0"
@@ -1137,14 +1145,6 @@ export default function WorkspaceApp() {
           >
             <Columns className="w-4 h-4" />
           </button>
-          <Link href="/" className="flex items-center space-x-3 group whitespace-nowrap">
-            <div className="w-9 h-9 rounded-xl bg-[#111815] flex items-center justify-center font-serif text-white text-lg font-bold shadow-xs group-hover:scale-105 transition-all">
-              M
-            </div>
-            <span className="font-serif text-2xl font-bold tracking-tight text-[#111815] group-hover:text-[#4F46E5] transition-colors">
-              Meridian<span className="text-[#4F46E5]">.</span>
-            </span>
-          </Link>
         </div>
 
         <div className="flex items-center space-x-2 shrink-0 overflow-x-auto scrollbar-none">
